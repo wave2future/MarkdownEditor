@@ -616,10 +616,33 @@ const inlineMath = {
   renderer(token) { return renderMath(token.text, false); }
 };
 
+// 支持直接粘贴以分数开头的独立算式。只接续等号行，避免吞掉后面的正文。
+const fractionMath = {
+  name: 'fractionMath',
+  level: 'block',
+  start(src) {
+    const i = src.search(/\n {0,3}\\frac(?=[{\d])/);
+    if (i >= 0) return i + 1;
+  },
+  tokenizer(src) {
+    const match = /^ {0,3}\\frac(?=[{\d])[^\n]*(?:\n {0,3}=[^\n]*)*/.exec(src);
+    if (!match) return;
+    const text = match[0].trim();
+    if (!/^(?:\\(?:frac|times|div|cdot)|[\d\s{}()+*/.=^-])+$/.test(text)) return;
+    try {
+      const html = katex.renderToString(text, { displayMode: true });
+      return { type: 'fractionMath', raw: match[0], html };
+    } catch {
+      // 未写完或无效的算式仍按普通 Markdown 显示。
+    }
+  },
+  renderer(token) { return token.html; }
+};
+
 marked.use({
   breaks: true,
   gfm: true,
-  extensions: [blockMath, inlineMath],
+  extensions: [blockMath, inlineMath, fractionMath],
   renderer: {
     // 不可信 Markdown 中的原始 HTML 仅作为文本显示，阻止事件属性和脚本进入预览区。
     html(token) {
