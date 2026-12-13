@@ -36,3 +36,61 @@ test('code, prose and incomplete fractions stay literal', () => {
     assert.ok(html.includes('\\frac'));
   }
 });
+
+const formulas = [
+  String.raw`\frac14+\frac34=1`, String.raw`\frac{x+1}{2}`,
+  String.raw`\frac{1}{\sqrt{2}}`, String.raw`\dfrac12`, String.raw`1+\frac12`,
+  String.raw`\sqrt{9}=3`, 'x^2+y^2=z^2', 'a_{n+1}=a_n+1',
+  String.raw`\sum_{i=1}^n i`, String.raw`\int_0^1 x\,dx`,
+  String.raw`\sin^2 x+\cos^2 x=1`, String.raw`\lim_{x\to0}\frac{\sin x}{x}=1`,
+  String.raw`\begin{pmatrix}1&2\\3&4\end{pmatrix}`,
+  String.raw`\begin{bmatrix}
+1 & 2 \\
+3 & 4
+\end{bmatrix}`,
+  String.raw`\frac12
++\frac12=1`,
+  String.raw`\frac12
+=0.5`
+];
+
+test('standalone formulas work with and without display delimiters', () => {
+  for (const tex of formulas) {
+    const expected = katex.renderToString(tex, { displayMode: true });
+    for (const input of [tex, '  $$\n' + tex + '\n$$  ']) {
+      const html = marked.parse('计算\n' + input + '\n结果');
+      assert.ok(html.includes(expected), input);
+      assert.match(html, /<p>结果<\/p>/);
+    }
+  }
+});
+
+test('inline math allows padding, line breaks and double dollars inside prose', () => {
+  assert.ok(marked.parse('$\nx^2\n$').includes(katex.renderToString('x^2')));
+  for (const delim of ['$', '$$']) {
+    for (const tex of ['x^2', '2x', '2xy+3', 'x\n+\\frac12\n=y', equation, 'x^2\n+y^2=z^2', '\\sqrt{2}\n+\\sqrt{3}']) {
+      const html = marked.parse('答案 ' + delim + ' ' + tex + ' ' + delim + ' 如上');
+      assert.ok(html.includes(katex.renderToString(tex)), delim + tex);
+    }
+  }
+});
+
+test('prices, identifiers, lists, prose and escaped dollars are preserved', () => {
+  for (const input of ['花了 $5 和 $10', '$5 and $10', '$ 5 到 $ 10', 'cost $5.00, then $12',
+    'a_b.md', 'a_b.txt', 'user_id=42', 'v1_2', 'example: x^2', '普通文字 x^2', '\\$x^2\\$',
+    '    x^2', '`x^2`', '~~~tex\nx^2\n~~~', 'C:\\sqrt\\file', '## x^2']) {
+    assert.doesNotMatch(marked.parse(input), /katex/, input);
+  }
+  const html = marked.parse('价格 $5，公式 $x^2$。');
+  assert.ok(html.includes('价格 $5，公式 '));
+  assert.ok(html.includes(katex.renderToString('x^2')));
+  assert.match(marked.parse('- x^2'), /<ul>/);
+});
+
+test('adjacent displays stay separate and sample document still renders', () => {
+  const html = marked.parse('$$x^2$$  \n$$y^2$$\n');
+  assert.equal(html.match(/katex-display/g)?.length, 2);
+  const sample = marked.parse(fs.readFileSync(require.resolve('../sample.md'), 'utf8'));
+  assert.equal(sample.match(/katex-display/g)?.length, 3);
+  assert.doesNotMatch(sample, /katex-error/);
+});

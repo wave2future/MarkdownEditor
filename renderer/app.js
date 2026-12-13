@@ -595,9 +595,9 @@ function renderMath(tex, displayMode) {
 const blockMath = {
   name: 'blockMath',
   level: 'block',
-  start(src) { const i = src.indexOf('$$'); return i < 0 ? undefined : i; },
+  start(src) { const i = src.search(/\n(?= {0,3}\$\$(?:[^\n]*\$\$)?[ \t]*(?:\n|$))/); return i < 0 ? undefined : i + 1; },
   tokenizer(src) {
-    const m = /^\$\$([\s\S]+?)\$\$(?:\n+|$)/.exec(src);
+    const m = /^ {0,3}\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+)\$\$[ \t]*(?:\n+|$)/.exec(src);
     if (m) return { type: 'blockMath', raw: m[0], text: m[1].trim() };
   },
   renderer(token) { return renderMath(token.text, true); }
@@ -608,30 +608,77 @@ const inlineMath = {
   level: 'inline',
   start(src) { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
   tokenizer(src) {
-    // Pandoc 风格：开 $ 后不接空白，闭 $ 前不接空白且后面不接数字，
-    // 这样 "花了 $5 和 $10" 这类货币写法不会被当成公式
-    const m = /^\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$(?!\d)/.exec(src);
-    if (m) return { type: 'inlineMath', raw: m[0], text: m[1].trim() };
+    // 正文中的双美元符号使用行内排版。价格中的美元符号不能作为闭合标记。
+    const m = /^\$\$((?:\\[^\n]|[^\\$]|\$(?!\$))+)\$\$/.exec(src)
+      ?? /^\$(?!\$)((?:\\[^\n]|[^\\$])+)\$(?![\d$])/.exec(src);
+    if (!m) return;
+    const text = m[1].trim();
+    if (!text) return;
+    // 防止 “$5，公式 $x$” 和 “$5 and $ 10” 中的价格吞掉后续内容。
+    if (/^\$(?!\$)/.test(src) && /^\d[\d,.]*(?:\s+[a-zA-Z]{2,}|\s*[，。；：、\u4e00-\u9fff])/.test(text)) return;
+    return { type: 'inlineMath', raw: m[0], text };
   },
   renderer(token) { return renderMath(token.text, false); }
 };
 
-// 支持直接粘贴以分数开头的独立算式。只接续等号行，避免吞掉后面的正文。
-const fractionMath = {
-  name: 'fractionMath',
+// KaTeX 也能排版普通英文，先检查独立行是否有明确的数学特征。
+const mathCommand = /\\(?:[dt]?frac|sqrt|sum|prod|i{1,3}nt|oint|lim|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|log|ln|exp|infty|pi|alpha|beta|gamma|theta|Delta|sigma|vec|overline|binom|times|div|cdot|pm|approx|leq|geq)(?![a-zA-Z])/;
+const mathEnvironment = /^ {0,3}\\begin\{(matrix|[pbBvV]matrix|cases|aligned|gathered|array)\}/;
+
+function isMathLine(line) {
+  if (!/^ {0,3}\S/.test(line) || /^ {0,3}(?:[-+*] |[|<]|\d+[.)] )/.test(line)) return false;
+  if (!mathCommand.test(line) && !/(?:^|[^a-zA-Z])[a-zA-Z0-9][_^](?:\{|\d|[a-zA-Z](?![a-zA-Z]))/.test(line)) return false;
+  if (/\||\.[a-zA-Z]{1,5}\s*$|^[A-Za-z]:\\/.test(line)) return false;
+  const plain = line.replace(/\\(?:[a-zA-Z]+|[,;! ])/g, ' ');
+  return /^[\da-zA-Z\s{}()[\]+*/.=^_<>!,:-]*$/.test(plain) && !/[a-zA-Z]{3}|[a-zA-Z]{2}_/.test(plain);
+}
+
+function bareFormula(src) {
+  const env = mathEnvironment.exec(src);
+  if (env) {
+    const end = '\\end{' + env[1] + '}';
+    const i = src.indexOf(end);
+    if (i < 0) return;
+    const raw = src.slice(0, i + end.length);
+    if (/\n\s*\n|`/.test(raw) || !/^[ \t]*(?:\n|$)/.test(src.slice(raw.length))) return;
+    return raw;
+  }
+
+  const first = /^[^\n]+/.exec(src)?.[0];
+  if (!first || !isMathLine(first)) return;
+  let length = first.length;
+  const continuation = /\n {0,3}(?:[=+\-]|\\(?:times|div|cdot|approx)\b)[^\n]+/y;
+  continuation.lastIndex = length;
+  let next;
+  while ((next = continuation.exec(src))) {
+    const line = next[0].slice(1);
+    if (!isMathLine(line) && !/^ *(?:= *|[+\-](?! ))(?:[a-zA-Z]|[\d.()+*/ -]+)$/.test(line)) break;
+    length = continuation.lastIndex;
+  }
+  return src.slice(0, length);
+}
+
+const bareMath = {
+  name: 'bareMath',
   level: 'block',
   start(src) {
-    const i = src.search(/\n {0,3}\\frac(?=[{\d])/);
-    if (i >= 0) return i + 1;
+    // 仅在新行打断正文，避免把行内的 LaTeX 示例拆成独立公式。
+    const boundary = src.indexOf('\n\n');
+    const paragraph = boundary < 0 ? src : src.slice(0, boundary);
+    for (const m of paragraph.matchAll(/\n([^\n]+)/g)) {
+      if (!mathEnvironment.test(m[1]) && !isMathLine(m[1])) continue;
+      // 多行行内公式的结束标记留给 inlineMath 处理。
+      const rest = paragraph.slice(m.index + m[0].length);
+      if (/^[^$]*\${1,2}(?![\w\\$])/.test(rest)) continue;
+      return m.index + 1;
+    }
   },
   tokenizer(src) {
-    const match = /^ {0,3}\\frac(?=[{\d])[^\n]*(?:\n {0,3}=[^\n]*)*/.exec(src);
-    if (!match) return;
-    const text = match[0].trim();
-    if (!/^(?:\\(?:frac|times|div|cdot)|[\d\s{}()+*/.=^-])+$/.test(text)) return;
+    const raw = bareFormula(src);
+    if (!raw) return;
     try {
-      const html = katex.renderToString(text, { displayMode: true });
-      return { type: 'fractionMath', raw: match[0], html };
+      const html = katex.renderToString(raw.trim(), { displayMode: true });
+      return { type: 'bareMath', raw, html };
     } catch {
       // 未写完或无效的算式仍按普通 Markdown 显示。
     }
@@ -642,7 +689,7 @@ const fractionMath = {
 marked.use({
   breaks: true,
   gfm: true,
-  extensions: [blockMath, inlineMath, fractionMath],
+  extensions: [blockMath, inlineMath, bareMath],
   renderer: {
     // 不可信 Markdown 中的原始 HTML 仅作为文本显示，阻止事件属性和脚本进入预览区。
     html(token) {
