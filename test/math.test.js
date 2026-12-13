@@ -136,3 +136,12 @@ test('boxed answers with Chinese units stay in the same derivation', () => {
     assert.ok(html.endsWith('<p>答：5天。</p>\n'));
   }
 });
+
+test('LaTeX parentheses and brackets survive Markdown escaping', () => {
+  const tex = String.raw`\frac{a_1}{b_2}`;
+  const inline = marked.parse('答案 \\(' + tex + '\\) 如上');
+  assert.equal(inline, '<p>答案 ' + katex.renderToString(tex) + ' 如上</p>\n');
+  const block = marked.parse('计算\n\\[\n' + tex + '\n\\]  \n结果');
+  assert.ok(block.includes(katex.renderToString(tex, { displayMode: true })));
+  assert.doesNotMatch(marked.parse('`\\(x\\)`'), /katex/);
+});

@@ -52,14 +52,17 @@ function renderMath(tex, displayMode) {
   }
 }
 
-// 用 marked 扩展在其它内联规则之前拦截 $...$ / $$...$$，
-// 否则公式里的下划线、星号会被当成 Markdown 强调语法处理。
+// 在 Markdown 处理反斜杠转义和强调语法之前识别公式。
 const blockMath = {
   name: 'blockMath',
   level: 'block',
-  start(src) { const i = src.search(/\n(?= {0,3}\$\$(?:[^\n]*\$\$)?[ \t]*(?:\n|$))/); return i < 0 ? undefined : i + 1; },
+  start(src) {
+    const i = src.search(/\n(?= {0,3}(?:\$\$(?:[^\n]*\$\$)?[ \t]*(?:\n|$)|\\\[))/);
+    if (i >= 0) return i + 1;
+  },
   tokenizer(src) {
-    const m = /^ {0,3}\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+)\$\$[ \t]*(?:\n+|$)/.exec(src);
+    const m = /^ {0,3}\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+)\$\$[ \t]*(?:\n+|$)/.exec(src)
+      ?? /^ {0,3}\\\[((?:\\(?![\[\]])[\s\S]|[^\\])+)\\\][ \t]*(?:\n+|$)/.exec(src);
     if (m) return { type: 'blockMath', raw: m[0], text: m[1].trim() };
   },
   renderer(token) { return renderMath(token.text, true); }
@@ -68,11 +71,12 @@ const blockMath = {
 const inlineMath = {
   name: 'inlineMath',
   level: 'inline',
-  start(src) { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
+  start(src) { const i = src.search(/\$|\\\(/); return i < 0 ? undefined : i; },
   tokenizer(src) {
     // 正文中的双美元符号使用行内排版。价格中的美元符号不能作为闭合标记。
     const m = /^\$\$((?:\\[^\n]|[^\\$]|\$(?!\$))+)\$\$/.exec(src)
-      ?? /^\$(?!\$)((?:\\[^\n]|[^\\$])+)\$(?![\d$])/.exec(src);
+      ?? /^\$(?!\$)((?:\\[^\n]|[^\\$])+)\$(?![\d$])/.exec(src)
+      ?? /^\\\(((?:\\(?![()])[^\n]|[^\\\n])+)\\\)/.exec(src);
     if (!m) return;
     const text = m[1].trim();
     if (!text) return;
