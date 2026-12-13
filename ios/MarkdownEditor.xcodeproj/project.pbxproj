@@ -8,13 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		15FE9AD5E0C17C887BFD1A34 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0DEF525E0D0F3982B907226 /* Assets.xcassets */; };
+		32C6FFAA1C7C499DC64B7542 /* DocumentNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */; };
 		861727684DD451994DF63815 /* MarkdownEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90D03655D2603CDE7411146 /* MarkdownEditor.swift */; };
 		B0EE4AAAF250D8A389680042 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF5E3AD5CA8376F3B6177D01 /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DocumentNames.swift; sourceTree = "<group>"; };
 		22E0869A5CCC669641919190 /* bundle-preview.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "bundle-preview.sh"; sourceTree = "<group>"; };
 		266BB8640F1FA98BFDE1EC2A /* MarkdownEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkdownEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9035A4FF2419D604707A0CEB /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		CF29EB6C548C9D5AFDE84C22 /* preview.html */ = {isa = PBXFileReference; includeInIndex = 1; path = preview.html; sourceTree = "<group>"; };
 		F0DEF525E0D0F3982B907226 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F90D03655D2603CDE7411146 /* MarkdownEditor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MarkdownEditor.swift; sourceTree = "<group>"; };
@@ -58,6 +61,8 @@
 				F0DEF525E0D0F3982B907226 /* Assets.xcassets */,
 				CF29EB6C548C9D5AFDE84C22 /* preview.html */,
 				22E0869A5CCC669641919190 /* bundle-preview.sh */,
+				18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */,
+				9035A4FF2419D604707A0CEB /* Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -158,6 +163,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				861727684DD451994DF63815 /* MarkdownEditor.swift in Sources */,
+				32C6FFAA1C7C499DC64B7542 /* DocumentNames.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -232,10 +238,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = WWT3T9JUN6;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Markdown Editor";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -311,10 +318,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = WWT3T9JUN6;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Markdown Editor";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

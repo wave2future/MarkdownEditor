@@ -116,11 +116,20 @@ struct LibraryView: View {
     }
 
     private func save() throws {
-        if let current { try text.write(to: current, atomically: true, encoding: .utf8) }
+        guard let url = current else { return }
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        let renamed = try DocumentNames.rename(url, for: text)
+        if renamed != url {
+            current = renamed
+            lastFile = renamed.lastPathComponent
+            try refresh()
+        }
     }
 
     private func open(_ url: URL) throws {
+        let reopen = url == current
         if editing { try save() }
+        let url = reopen ? (current ?? url) : url
         let content = try String(contentsOf: url, encoding: .utf8)
         editing = false
         current = url
@@ -129,12 +138,10 @@ struct LibraryView: View {
     }
 
     private func create(_ name: String, content: String, edit: Bool = false) throws {
-        var url = folder.appendingPathComponent(name + ".md")
-        var suffix = 2
-        while FileManager.default.fileExists(atPath: url.path) {
-            url = folder.appendingPathComponent("\(name) \(suffix).md")
-            suffix += 1
-        }
+        let title = DocumentNames.title(content)
+        let fallback = DocumentNames.clean(name[...])
+        let base = title.isEmpty ? fallback : title
+        let url = DocumentNames.available(base.isEmpty ? "未命名" : base, in: folder)
         try Data(content.utf8).write(to: url, options: .withoutOverwriting)
         try refresh()
         try open(url)
@@ -142,10 +149,19 @@ struct LibraryView: View {
     }
 
     private func importCopy(_ url: URL) throws {
+        if url.deletingLastPathComponent().standardizedFileURL == folder.standardizedFileURL {
+            try open(url)
+            return
+        }
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let content = try String(contentsOf: url, encoding: .utf8)
         try create(url.deletingPathExtension().lastPathComponent, content: content)
+        // iOS supplies a temporary copy for Open In. Never remove a provider's original.
+        let inbox = folder.appendingPathComponent("Inbox", isDirectory: true)
+        if url.deletingLastPathComponent().standardizedFileURL == inbox.standardizedFileURL {
+            try? FileManager.default.removeItem(at: url)
+        }
     }
 
     private static let example = #"""
