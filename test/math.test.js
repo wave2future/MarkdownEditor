@@ -29,8 +29,8 @@ test('explicit math keeps its display or inline formatting', () => {
   assert.ok(marked.parse('$\\frac14$').includes(katex.renderToString('\\frac14')));
 });
 
-test('code, prose and incomplete fractions stay literal', () => {
-  for (const input of ['```\n' + equation + '\n```', '`\\frac14`', '    \\frac14', '\\frac14 是四分之一', '\\frac1{']) {
+test('code and incomplete fractions stay literal', () => {
+  for (const input of ['```\n' + equation + '\n```', '`\\frac14`', '    \\frac14', '\\frac1{']) {
     const html = marked.parse(input);
     assert.doesNotMatch(html, /katex/);
     assert.ok(html.includes('\\frac'));
@@ -93,4 +93,30 @@ test('adjacent displays stay separate and sample document still renders', () => 
   const sample = marked.parse(fs.readFileSync(require.resolve('../sample.md'), 'utf8'));
   assert.equal(sample.match(/katex-display/g)?.length, 3);
   assert.doesNotMatch(sample, /katex-error/);
+});
+
+test('numbered answers render ten inline fractions without consuming units or feedback', () => {
+  const answers = String.raw`（1）	\frac1{20}、\frac1{12}、\frac1{15}	✅
+（2）	5天	✅
+（3）	\frac52 天	✅ 答语不完整
+（4）	\frac35	✅
+（5）	\frac{15}4 天	✅
+（6）	12天	✅
+（7）	\frac{44}9 天	✅
+（8）	\frac{17}4 天	✅
+（9）	\frac{46}5 天	✅
+（10）	\frac32 天	❌ 正确答案为5天`;
+  const html = marked.parse(answers);
+  assert.equal(html.match(/<mfrac>/g)?.length, 10);
+  assert.doesNotMatch(html, /katex-display|katex-error/);
+  const restored = answers.replace(/\\frac(?:\d|\{\d+\})(?:\d|\{\d+\})/g, tex => katex.renderToString(tex));
+  assert.equal(html, '<p>' + restored.replaceAll('\n', '<br>') + '</p>\n');
+});
+
+test('inline fractions work in tables and respect escapes, code and incomplete input', () => {
+  const html = marked.parse('|答案|备注|\n|---|---|\n|\\frac{15}{4}天|✅|');
+  assert.ok(html.includes('<td>' + katex.renderToString('\\frac{15}{4}') + '天</td>'));
+  for (const text of ['输入 \\\\frac12', '输入 `\\frac12`', '输入 \\frac1{', '输入 \\frac1', 'C:\\frac12.txt']) {
+    assert.doesNotMatch(marked.parse(text), /katex/, text);
+  }
 });

@@ -686,10 +686,25 @@ const bareMath = {
   renderer(token) { return token.html; }
 };
 
+// 正文和表格中只取分数的两个数字参数，题号、单位和标点交给 Markdown。
+const inlineFraction = {
+  name: 'inlineFraction',
+  level: 'inline',
+  start(src) {
+    const i = src.search(/\\[dt]?frac(?=[\d{ \t])/);
+    if (i >= 0) return i;
+  },
+  tokenizer(src) {
+    const m = /^\\[dt]?frac[ \t]*(?:\d|\{\d+\})[ \t]*(?:\d|\{\d+\})(?!\d|\.\w)/.exec(src);
+    if (m) return { type: 'inlineFraction', raw: m[0] };
+  },
+  renderer(token) { return renderMath(token.raw, false); }
+};
+
 marked.use({
   breaks: true,
   gfm: true,
-  extensions: [blockMath, inlineMath, bareMath],
+  extensions: [blockMath, inlineMath, bareMath, inlineFraction],
   renderer: {
     // 不可信 Markdown 中的原始 HTML 仅作为文本显示，阻止事件属性和脚本进入预览区。
     html(token) {
