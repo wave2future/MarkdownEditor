@@ -1,0 +1,209 @@
+// ---- Markdown 渲染（代码块用 highlight.js 高亮，hljs 在 preload 中加载） ----
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/"/g, '&quot;');
+}
+
+// 当前文档所在位置的 file:// URL，用来把 Markdown 里的相对图片路径解析成绝对路径。
+// 预览页面本身是 renderer/index.html，相对路径默认相对它解析，所以必须重写。
+let docBaseUrl = null;
+
+function setDocBaseUrl(filePath) {
+  docBaseUrl = filePath ? window.api.pathToFileUrl(filePath) : null;
+}
+
+function resolveSrc(src) {
+  if (!src || !docBaseUrl) return src;
+  // 已是绝对 URL（http(s):、file:、data: 等）或协议相对路径时不处理
+  if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return src;
+  try {
+    return new URL(src, docBaseUrl).href;
+  } catch {
+    return src;
+  }
+}
+
+function safeUrl(raw, kind) {
+  if (!raw) return null;
+  if (kind === 'image' && /^data:image\/(?:png|gif|jpe?g|webp|svg\+xml);/i.test(raw)) return raw;
+  try {
+    const resolved = new URL(raw, docBaseUrl || location.href);
+    const allowed = kind === 'image'
+      ? ['file:', 'http:', 'https:']
+      : ['file:', 'http:', 'https:', 'mailto:'];
+    return allowed.includes(resolved.protocol) ? resolved.href : null;
+  } catch {
+    return null;
+  }
+}
+
+// ---- 数学公式（KaTeX，katex 全局变量由 index.html 的 script 标签提供） ----
+
+function renderMath(tex, displayMode) {
+  try {
+    // throwOnError:false 时 KaTeX 会把出错的公式渲染成红色提示，而不是抛异常
+    return katex.renderToString(tex, { displayMode, throwOnError: false });
+  } catch {
+    return `<code class="math-error">${escapeHtml(tex)}</code>`;
+  }
+}
+
+// 用 marked 扩展在其它内联规则之前拦截 $...$ / $$...$$，
+// 否则公式里的下划线、星号会被当成 Markdown 强调语法处理。
+const blockMath = {
+  name: 'blockMath',
+  level: 'block',
+  start(src) { const i = src.search(/\n(?= {0,3}\$\$(?:[^\n]*\$\$)?[ \t]*(?:\n|$))/); return i < 0 ? undefined : i + 1; },
+  tokenizer(src) {
+    const m = /^ {0,3}\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+)\$\$[ \t]*(?:\n+|$)/.exec(src);
+    if (m) return { type: 'blockMath', raw: m[0], text: m[1].trim() };
+  },
+  renderer(token) { return renderMath(token.text, true); }
+};
+
+const inlineMath = {
+  name: 'inlineMath',
+  level: 'inline',
+  start(src) { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
+  tokenizer(src) {
+    // 正文中的双美元符号使用行内排版。价格中的美元符号不能作为闭合标记。
+    const m = /^\$\$((?:\\[^\n]|[^\\$]|\$(?!\$))+)\$\$/.exec(src)
+      ?? /^\$(?!\$)((?:\\[^\n]|[^\\$])+)\$(?![\d$])/.exec(src);
+    if (!m) return;
+    const text = m[1].trim();
+    if (!text) return;
+    // 防止 “$5，公式 $x$” 和 “$5 and $ 10” 中的价格吞掉后续内容。
+    if (/^\$(?!\$)/.test(src) && /^\d[\d,.]*(?:\s+[a-zA-Z]{2,}|\s*[，。；：、\u4e00-\u9fff])/.test(text)) return;
+    return { type: 'inlineMath', raw: m[0], text };
+  },
+  renderer(token) { return renderMath(token.text, false); }
+};
+
+// KaTeX 也能排版普通英文，先检查独立行是否有明确的数学特征。
+const mathCommand = /\\(?:boxed|[dt]?frac|sqrt|sum|prod|i{1,3}nt|oint|lim|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|log|ln|exp|infty|pi|alpha|beta|gamma|theta|Delta|sigma|vec|overline|binom|times|div|cdot|pm|approx|leq|geq)(?![a-zA-Z])/;
+const mathEnvironment = /^ {0,3}\\begin\{(matrix|[pbBvV]matrix|cases|aligned|gathered|array)\}/;
+
+const boxedUnit = /(\\boxed\s*\{[^{}]*?)(（[\p{Script=Han}]{1,12}）)(?=\s*\})/gu;
+
+function isMathLine(line) {
+  if (!/^ {0,3}\S/.test(line) || /^ {0,3}(?:[-+*] |[|<]|\d+[.)] )/.test(line)) return false;
+  if (!mathCommand.test(line) && !/(?:^|[^a-zA-Z])[a-zA-Z0-9][_^](?:\{|\d|[a-zA-Z](?![a-zA-Z]))/.test(line)) return false;
+  if (/\||\.[a-zA-Z]{1,5}\s*$|^[A-Za-z]:\\/.test(line)) return false;
+  // 允许框内使用中文量词，但不把公式外的中文说明并入算式。
+  const plain = line.replace(boxedUnit, '$1')
+    .replace(/\\(?:[a-zA-Z]+|[,;! ])/g, ' ');
+  return /^[\da-zA-Z\s{}()[\]+*/.=^_<>!,:-]*$/.test(plain) && !/[a-zA-Z]{3}|[a-zA-Z]{2}_/.test(plain);
+}
+
+function bareFormula(src) {
+  const env = mathEnvironment.exec(src);
+  if (env) {
+    const end = '\\end{' + env[1] + '}';
+    const i = src.indexOf(end);
+    if (i < 0) return;
+    const raw = src.slice(0, i + end.length);
+    if (/\n\s*\n|`/.test(raw) || !/^[ \t]*(?:\n|$)/.test(src.slice(raw.length))) return;
+    return raw;
+  }
+
+  const first = /^[^\n]+/.exec(src)?.[0];
+  if (!first || !isMathLine(first)) return;
+  let length = first.length;
+  const continuation = /\n {0,3}(?:[=+\-]|\\(?:times|div|cdot|approx)\b)[^\n]+/y;
+  continuation.lastIndex = length;
+  let next;
+  while ((next = continuation.exec(src))) {
+    const line = next[0].slice(1);
+    if (!isMathLine(line) && !/^ *(?:= *|[+\-](?! ))(?:[a-zA-Z]|[\d.()+*/ -]+)$/.test(line)) break;
+    length = continuation.lastIndex;
+  }
+  return src.slice(0, length);
+}
+
+const bareMath = {
+  name: 'bareMath',
+  level: 'block',
+  start(src) {
+    // 仅在新行打断正文，避免把行内的 LaTeX 示例拆成独立公式。
+    const boundary = src.indexOf('\n\n');
+    const paragraph = boundary < 0 ? src : src.slice(0, boundary);
+    for (const m of paragraph.matchAll(/\n([^\n]+)/g)) {
+      if (!mathEnvironment.test(m[1]) && !isMathLine(m[1])) continue;
+      // 多行行内公式的结束标记留给 inlineMath 处理。
+      const rest = paragraph.slice(m.index + m[0].length);
+      if (/^[^$]*\${1,2}(?![\w\\$])/.test(rest)) continue;
+      return m.index + 1;
+    }
+  },
+  tokenizer(src) {
+    const raw = bareFormula(src);
+    if (!raw) return;
+    try {
+      let tex = raw.trim().replace(boxedUnit, '$1\\text{$2}');
+      // 长推导按原文分行，在窄屏上也能看到最后一行。
+      const lines = tex.split('\n');
+      if (lines.length >= 3 && lines.slice(1).every(line => line.trimStart().startsWith('='))) {
+        tex = '\\begin{aligned}&' + lines.join(' \\\\ &') + '\\end{aligned}';
+      }
+      const html = katex.renderToString(tex, { displayMode: true });
+      return { type: 'bareMath', raw, html };
+    } catch {
+      // 未写完或无效的算式仍按普通 Markdown 显示。
+    }
+  },
+  renderer(token) { return token.html; }
+};
+
+// 正文和表格中只取分数的两个数字参数，题号、单位和标点交给 Markdown。
+const inlineFraction = {
+  name: 'inlineFraction',
+  level: 'inline',
+  start(src) {
+    const i = src.search(/\\[dt]?frac(?=[\d{ \t])/);
+    if (i >= 0) return i;
+  },
+  tokenizer(src) {
+    const m = /^\\[dt]?frac[ \t]*(?:\d|\{\d+\})[ \t]*(?:\d|\{\d+\})(?!\d|\.\w)/.exec(src);
+    if (m) return { type: 'inlineFraction', raw: m[0] };
+  },
+  renderer(token) { return renderMath(token.raw, false); }
+};
+
+marked.use({
+  breaks: true,
+  gfm: true,
+  extensions: [blockMath, inlineMath, bareMath, inlineFraction],
+  renderer: {
+    // 不可信 Markdown 中的原始 HTML 仅作为文本显示，阻止事件属性和脚本进入预览区。
+    html(token) {
+      return escapeHtml(token.text || token.raw || '');
+    },
+    code(token) {
+      const langName = (token.lang || '').match(/^\S*/)[0];
+      if (langName.toLowerCase() === 'mermaid') {
+        return `<pre><code class="hljs language-mermaid">${escapeHtml(token.text)}</code></pre>\n`;
+      }
+      const highlighted = window.api?.highlight(token.text, langName) ?? escapeHtml(token.text);
+      return `<pre><code class="hljs">${highlighted}</code></pre>\n`;
+    },
+    image(token) {
+      const safeSrc = safeUrl(resolveSrc(token.href || ''), 'image');
+      const alt = escapeAttr(token.text || '');
+      if (!safeSrc) return alt;
+      const src = escapeAttr(safeSrc);
+      const title = token.title ? ` title="${escapeAttr(token.title)}"` : '';
+      return `<img src="${src}" alt="${alt}"${title}>`;
+    },
+    link(token) {
+      const href = safeUrl(token.href || '', 'link');
+      const text = this.parser.parseInline(token.tokens || []);
+      if (!href) return text;
+      const title = token.title ? ` title="${escapeAttr(token.title)}"` : '';
+      return `<a href="${escapeAttr(href)}"${title}>${text}</a>`;
+    }
+  }
+});

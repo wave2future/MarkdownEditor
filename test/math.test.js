@@ -6,9 +6,9 @@ const { Marked } = require('marked');
 const katex = require('katex');
 
 // Load the preview's Markdown configuration without starting Electron.
-const source = fs.readFileSync(require.resolve('../renderer/app.js'), 'utf8');
+const source = fs.readFileSync(require.resolve('../renderer/markdown.js'), 'utf8');
 const marked = new Marked();
-vm.runInNewContext(source.slice(source.indexOf('function renderMath('), source.indexOf('function renderMarkdown(')), {
+vm.runInNewContext(source, {
   marked, katex, window: { api: { highlight: text => text } }
 });
 
@@ -118,5 +118,21 @@ test('inline fractions work in tables and respect escapes, code and incomplete i
   assert.ok(html.includes('<td>' + katex.renderToString('\\frac{15}{4}') + '天</td>'));
   for (const text of ['输入 \\\\frac12', '输入 `\\frac12`', '输入 \\frac1{', '输入 \\frac1', 'C:\\frac12.txt']) {
     assert.doesNotMatch(marked.parse(text), /katex/, text);
+  }
+});
+
+test('boxed answers with Chinese units stay in the same derivation', () => {
+  const calculation = String.raw`\frac23\div\left(\frac1{20}+\frac1{12}\right)
+=\frac23\div\frac2{15}
+=\frac23\times\frac{15}2
+=\boxed{5（天）}`;
+  for (const input of [calculation, '=\\boxed{5（天）}', '\\boxed{5}']) {
+    const html = marked.parse('计算过程\n' + input + '\n答：5天。');
+    assert.equal(html.match(/katex-display/g)?.length, 1);
+    assert.match(html, /<menclose notation="box">/);
+    assert.doesNotMatch(html, /katex-error/);
+    if (input === calculation) assert.equal(html.match(/<mtr>/g)?.length, 4);
+    if (input.includes('天')) assert.match(html, /<mtext>（天）<\/mtext>/);
+    assert.ok(html.endsWith('<p>答：5天。</p>\n'));
   }
 });
