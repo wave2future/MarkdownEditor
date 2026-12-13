@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$SRCROOT/.."
+dest="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Preview"
+mkdir -p "$dest/fonts"
+cp ios/preview.html renderer/markdown.js renderer/export.css node_modules/marked/lib/marked.umd.js node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css "$dest/"
+cp node_modules/katex/dist/fonts/*.woff2 "$dest/fonts/"
+cp node_modules/katex/LICENSE "$dest/KaTeX-LICENSE"
+cp node_modules/marked/LICENSE "$dest/Marked-LICENSE"

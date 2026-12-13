@@ -1,0 +1,218 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import WebKit
+
+@main
+struct MarkdownEditorApp: App {
+    var body: some Scene {
+        WindowGroup { LibraryView() }
+    }
+}
+
+struct LibraryView: View {
+    @AppStorage("lastFile") private var lastFile = ""
+    @State private var files: [URL] = []
+    @State private var current: URL?
+    @State private var text = ""
+    @State private var editing = false
+    @State private var importing = false
+    @State private var errorMessage: String?
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var focused: Bool
+    private let folder = URL.documentsDirectory
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if editing {
+                    TextEditor(text: $text)
+                        .font(.system(.body, design: .monospaced))
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .padding(.horizontal, 12)
+                        .focused($focused)
+                        .onAppear { focused = true }
+                } else if text.isEmpty {
+                    ContentUnavailableView("空白文档", systemImage: "doc.text",
+                                           description: Text("轻点右上角的编辑按钮开始写作"))
+                } else {
+                    MarkdownPreview(source: text).id(current)
+                }
+            }
+            .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Markdown")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button("新建文档", systemImage: "square.and.pencil") {
+                            attempt { try create("未命名", content: "", edit: true) }
+                        }
+                        Button("导入副本", systemImage: "folder") { importing = true }
+                        Section("本机文档") {
+                            ForEach(files, id: \.self) { url in
+                                Button(url.deletingPathExtension().lastPathComponent,
+                                       systemImage: url == current ? "checkmark" : "doc.text") {
+                                    attempt { try open(url) }
+                                }
+                            }
+                        }
+                    } label: { Label("文档", systemImage: "folder") }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if let current, !editing {
+                        ShareLink(item: current)
+                    }
+                    Button {
+                        attempt {
+                            if editing { try save() }
+                            editing.toggle()
+                        }
+                    } label: {
+                        if editing { Text("预览") }
+                        else { Label("编辑", systemImage: "square.and.pencil") }
+                    }
+                }
+            }
+        }
+        .onAppear {
+            guard current == nil else { return }
+            attempt {
+                try refresh()
+                if let url = files.first(where: { $0.lastPathComponent == lastFile }) ?? files.first {
+                    try open(url)
+                } else {
+                    try create("公式示例", content: Self.example)
+                }
+            }
+        }
+        .onChange(of: phase) { _, value in
+            if value != .active && editing { attempt { try save() } }
+        }
+        .task(id: text) {
+            guard editing else { return }
+            do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
+            if editing { attempt { try save() } }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, UTType(filenameExtension: "md") ?? .text, UTType(filenameExtension: "markdown") ?? .text]) { result in
+            attempt { try importCopy(result.get()) }
+        }
+        .onOpenURL { url in
+            if url.isFileURL { attempt { try importCopy(url) } }
+        }
+        .alert("文档操作失败", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+            Button("好") { errorMessage = nil }
+        } message: { Text(errorMessage ?? "") }
+    }
+
+    private func attempt(_ operation: () throws -> Void) {
+        do { try operation() } catch { errorMessage = error.localizedDescription }
+    }
+
+    private func refresh() throws {
+        files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
+                                                            options: .skipsHiddenFiles)
+            .filter { $0.pathExtension.lowercased() == "md" }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    }
+
+    private func save() throws {
+        if let current { try text.write(to: current, atomically: true, encoding: .utf8) }
+    }
+
+    private func open(_ url: URL) throws {
+        if editing { try save() }
+        let content = try String(contentsOf: url, encoding: .utf8)
+        editing = false
+        current = url
+        lastFile = url.lastPathComponent
+        text = content
+    }
+
+    private func create(_ name: String, content: String, edit: Bool = false) throws {
+        var url = folder.appendingPathComponent(name + ".md")
+        var suffix = 2
+        while FileManager.default.fileExists(atPath: url.path) {
+            url = folder.appendingPathComponent("\(name) \(suffix).md")
+            suffix += 1
+        }
+        try Data(content.utf8).write(to: url, options: .withoutOverwriting)
+        try refresh()
+        try open(url)
+        editing = edit
+    }
+
+    private func importCopy(_ url: URL) throws {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        let content = try String(contentsOf: url, encoding: .utf8)
+        try create(url.deletingPathExtension().lastPathComponent, content: content)
+    }
+
+    private static let example = #"""
+    # 工程问题
+
+    剩余工作量为 \frac23，甲、乙每天分别完成 \frac1{20} 和 \frac1{12}。两人合作还需几天？
+
+    ## 计算过程
+
+    \frac23\div\left(\frac1{20}+\frac1{12}\right)
+    =\frac23\div\frac2{15}
+    =\frac23\times\frac{15}2
+    =\boxed{5（天）}
+
+    **答：** 两人合作还需 5 天。
+    """#
+}
+
+struct MarkdownPreview: UIViewRepresentable {
+    let source: String
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let view = WKWebView()
+        view.navigationDelegate = context.coordinator
+        view.isOpaque = false
+        view.scrollView.alwaysBounceVertical = true
+        let root = Bundle.main.bundleURL.appendingPathComponent("Preview")
+        view.loadFileURL(root.appendingPathComponent("preview.html"), allowingReadAccessTo: root)
+        return view
+    }
+
+    func updateUIView(_ view: WKWebView, context: Context) {
+        context.coordinator.source = source
+        if context.coordinator.ready { context.coordinator.render(view) }
+    }
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        var source = ""
+        var ready = false
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            ready = true
+            render(webView)
+        }
+
+        func render(_ view: WKWebView) {
+            view.callAsyncJavaScript("document.body.innerHTML = marked.parse(source); return true",
+                                     arguments: ["source": source], in: nil, in: .page) { result in
+                if case .failure = result {
+                    view.callAsyncJavaScript("document.body.innerText = source", arguments: ["source": self.source],
+                                             in: nil, in: .page, completionHandler: nil)
+                }
+            }
+        }
+
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if action.navigationType == .linkActivated {
+                if let url = action.request.url, ["https", "http", "mailto"].contains(url.scheme ?? "") {
+                    UIApplication.shared.open(url)
+                }
+                decisionHandler(.cancel)
+            } else {
+                decisionHandler(action.request.url?.isFileURL == true ? .allow : .cancel)
+            }
+        }
+    }
+}
