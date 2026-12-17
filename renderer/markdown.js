@@ -91,15 +91,16 @@ const inlineMath = {
 const mathCommand = /\\(?:boxed|[dt]?frac|sqrt|sum|prod|i{1,3}nt|oint|lim|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|log|ln|exp|infty|pi|alpha|beta|gamma|theta|Delta|sigma|vec|overline|binom|times|div|cdot|pm|approx|leq|geq)(?![a-zA-Z])/;
 const mathEnvironment = /^ {0,3}\\begin\{(matrix|[pbBvV]matrix|cases|aligned|gathered|array)\}/;
 
-const boxedUnit = /(\\boxed\s*\{[^{}]*?)(（[\p{Script=Han}]{1,12}）)(?=\s*\})/gu;
+// 单位可以写在答案框内，也可以跟在一行算式的末尾。
+const mathUnit = /(\\boxed\s*\{[^{}\n]*?|[\d)}] *)(（[\p{Script=Han}]{1,12}）)(?=[ \t]*(?:\}|$))/gmu;
 
 function isMathLine(line) {
   if (!/^ {0,3}\S/.test(line) || /^ {0,3}(?:[-+*] |[|<]|\d+[.)] )/.test(line)) return false;
   if (!mathCommand.test(line) && !/(?:^|[^a-zA-Z])[a-zA-Z0-9][_^](?:\{|\d|[a-zA-Z](?![a-zA-Z]))/.test(line)) return false;
-  if (/\||\.[a-zA-Z]{1,5}\s*$|^[A-Za-z]:\\/.test(line)) return false;
-  // 允许框内使用中文量词，但不把公式外的中文说明并入算式。
-  const plain = line.replace(boxedUnit, '$1')
-    .replace(/\\(?:[a-zA-Z]+|[,;! ])/g, ' ');
+  // 制表符分隔的多列数据交给行内解析，避免把题号或答案并入算式。
+  if (line.trimEnd().includes('\t') || /\||\.[a-zA-Z]{1,5}\s*$|^[A-Za-z]:\\/.test(line)) return false;
+  const plain = line.replace(mathUnit, '$1')
+    .replace(/\\(?:[a-zA-Z]+|[,;!% ])/g, ' ');
   return /^[\da-zA-Z\s{}()[\]+*/.=^_<>!,:-]*$/.test(plain) && !/[a-zA-Z]{3}|[a-zA-Z]{2}_/.test(plain);
 }
 
@@ -117,7 +118,7 @@ function bareFormula(src) {
   const first = /^[^\n]+/.exec(src)?.[0];
   if (!first || !isMathLine(first)) return;
   let length = first.length;
-  const continuation = /\n {0,3}(?:[=+\-]|\\(?:times|div|cdot|approx)\b)[^\n]+/y;
+  const continuation = /\n {0,3}(?:[=+\-]|\\(?:times|div|cdot|approx)(?![a-zA-Z]))[^\n]+/y;
   continuation.lastIndex = length;
   let next;
   while ((next = continuation.exec(src))) {
@@ -147,7 +148,7 @@ const bareMath = {
     const raw = bareFormula(src);
     if (!raw) return;
     try {
-      let tex = raw.trim().replace(boxedUnit, '$1\\text{$2}');
+      let tex = raw.trim().replace(mathUnit, '$1\\text{$2}');
       // 长推导按原文分行，在窄屏上也能看到最后一行。
       const lines = tex.split('\n');
       if (lines.length >= 3 && lines.slice(1).every(line => line.trimStart().startsWith('='))) {
@@ -162,17 +163,61 @@ const bareMath = {
   renderer(token) { return token.html; }
 };
 
-// 正文和表格中只取分数的两个数字参数，题号、单位和标点交给 Markdown。
-const inlineFraction = {
-  name: 'inlineFraction',
+// 正文和表格中只识别含 LaTeX 分数或乘除号的数字算式。空格可以出现在
+// 运算符两侧，但不跨制表符、换行或相邻的两个数字（例如算式与答案）。
+const arithmeticCommand = /\\(?:[dt]?frac|times|div|cdot)(?![a-zA-Z])/;
+const arithmeticOperand = /[+-]?(?:\d+(?:\.\d+)?|\\[dt]?frac *(?:\d|\{\d+\}) *(?:\d|\{\d+\})(?!\d))(?:\\%)?/y;
+const arithmeticOperator = /(?:[=+\-]|\\(?:times|div|cdot)(?![a-zA-Z]))/y;
+
+function inlineCalculation(src, start) {
+  let pos = start, depth = 0, end = start;
+  let needsOperand = true;
+  while (pos < src.length) {
+    if (needsOperand && src[pos] === '(') {
+      depth++;
+      pos++;
+    } else if (!needsOperand && depth && src[pos] === ')') {
+      depth--;
+      pos++;
+    } else {
+      const part = needsOperand ? arithmeticOperand : arithmeticOperator;
+      part.lastIndex = pos;
+      if (!part.test(src)) break;
+      pos = part.lastIndex;
+      needsOperand = !needsOperand;
+    }
+    // 只接受括号配对、末尾有操作数的部分，后面的标点或未写完的片段留给 Markdown。
+    if (!depth && !needsOperand) end = pos;
+    while (src[pos] === ' ') pos++;
+  }
+  const raw = src.slice(start, end);
+  const valid = arithmeticCommand.test(raw) && !/^\.\w/.test(src.slice(end));
+  return { raw: valid ? raw : null, next: pos };
+}
+
+const inlineArithmetic = {
+  name: 'inlineArithmetic',
   level: 'inline',
   start(src) {
-    const i = src.search(/\\[dt]?frac(?=[\d{ \t])/);
-    if (i >= 0) return i;
+    if (!arithmeticCommand.test(src)) return;
+    // 从左操作数开始截取。跳过已经检查过的数字串，避免逐个数字重复扫描。
+    const candidate = /[\d(]|[+-](?=\d)|\\[dt]?frac/g;
+    let match;
+    while ((match = candidate.exec(src))) {
+      const { raw, next } = inlineCalculation(src, match.index);
+      if (raw) return match.index;
+      candidate.lastIndex = Math.max(candidate.lastIndex, next);
+    }
   },
-  tokenizer(src) {
-    const m = /^\\[dt]?frac[ \t]*(?:\d|\{\d+\})[ \t]*(?:\d|\{\d+\})(?!\d|\.\w)/.exec(src);
-    if (m) return { type: 'inlineFraction', raw: m[0] };
+  tokenizer(src, tokens) {
+    const { raw } = inlineCalculation(src, 0);
+    if (!raw) return;
+    // 路径和标识符内的数字不作为左操作数，也不要从下一个数字重新尝试。
+    const previous = tokens.at(-1);
+    if (raw[0] !== '\\' && previous?.type === 'text' && /[\w.\\/]$/.test(previous.raw)) {
+      return { type: 'text', raw, text: raw };
+    }
+    return { type: 'inlineArithmetic', raw };
   },
   renderer(token) { return renderMath(token.raw, false); }
 };
@@ -180,7 +225,7 @@ const inlineFraction = {
 marked.use({
   breaks: true,
   gfm: true,
-  extensions: [blockMath, inlineMath, bareMath, inlineFraction],
+  extensions: [blockMath, inlineMath, bareMath, inlineArithmetic],
   renderer: {
     // 不可信 Markdown 中的原始 HTML 仅作为文本显示，阻止事件属性和脚本进入预览区。
     html(token) {

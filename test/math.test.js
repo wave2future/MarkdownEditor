@@ -121,6 +121,56 @@ test('inline fractions work in tables and respect escapes, code and incomplete i
   }
 });
 
+test('calculations with trailing Chinese units render as complete display equations', () => {
+  for (const [tex, unit] of [
+    [String.raw`=240\times\frac34=180`, '米'],
+    [String.raw`7\times3=21`, '枚'],
+    [String.raw`18\div(1+\frac12)=12`, '小时'],
+    [String.raw`80\times12.5\%=10`, '人']
+  ]) {
+    const input = tex + '（' + unit + '）';
+    const expected = katex.renderToString(tex + '\\text{（' + unit + '）}', { displayMode: true });
+    assert.equal(marked.parse(input), expected, input);
+  }
+});
+
+test('tab-separated answers keep each calculation, answer and comment in its own column', () => {
+  const rows = [
+    [String.raw`90\div(1-\frac14)`, '120只'],
+    [String.raw`1.5\times(\frac56-\frac13)`, '0.75'],
+    [String.raw`(25\%+\frac38+\frac1{16})\times16`, '11'],
+    [String.raw`(\frac14+\frac1{20})\times2\times5`, '3'],
+    [String.raw`\frac25\times0.5+\frac25\times\frac12`, String.raw`\frac25`],
+    [String.raw`200\times30\%-0.5\times20`, '50']
+  ];
+  const line = (index, formula, answer) => '题' + index + '\t' + formula + '\t' + answer + '\t✅';
+  const input = rows.map(([tex, answer], i) => line(i, tex, answer)).join('\n');
+  const expected = rows.map(([tex, answer], i) =>
+    line(i, katex.renderToString(tex), answer.startsWith('\\') ? katex.renderToString(answer) : answer));
+  assert.equal(marked.parse(input), '<p>' + expected.join('<br>') + '</p>\n');
+});
+
+test('inline calculations respect prose, Markdown table cells, escapes and code', () => {
+  const tex = String.raw`30 \div (1 + \frac12) \times 2`;
+  const math = katex.renderToString(tex);
+  assert.equal(marked.parse('计算：' + tex + '（人），正确。'), '<p>计算：' + math + '（人），正确。</p>\n');
+  assert.ok(marked.parse('|算式|结果|\n|---|---|\n|' + tex + '|40|').includes('<td>' + math + '</td>'));
+  assert.equal(marked.parse('说明 $' + tex + '$。'), '<p>说明 ' + math + '。</p>\n');
+  for (const input of ['示例 `' + tex + '`', '~~~\n' + tex + '\n~~~', '输入 2\\\\times3',
+    '输入 2\\times', '输入 3\\divider4', '输入 3\\timesheet', 'C:\\times2.txt', '第2题 12+3=15',
+    'C:\\tmp\\12\\times3', 'C:\\2025\\div2.txt', 'file12\\times3', '示例 4\\div(2+1']) {
+    assert.doesNotMatch(marked.parse(input), /katex/, input);
+  }
+});
+
+test('numeric columns, continued calculations and nested parentheses retain their boundaries', () => {
+  const tex = '48\\div(2\\times(1+\\frac12))';
+  assert.equal(marked.parse('2\t' + tex + '\t16'), '<p>2\t' + katex.renderToString(tex) + '\t16</p>\n');
+  assert.equal(marked.parse('结果 ' + tex + ' 16'), '<p>结果 ' + katex.renderToString(tex) + ' 16</p>\n');
+  const continued = '\\frac34\n\\times8\n\\div2\n=3';
+  assert.equal(marked.parse(continued), katex.renderToString(continued, { displayMode: true }));
+});
+
 test('boxed answers with Chinese units stay in the same derivation', () => {
   const calculation = String.raw`\frac23\div\left(\frac1{20}+\frac1{12}\right)
 =\frac23\div\frac2{15}
