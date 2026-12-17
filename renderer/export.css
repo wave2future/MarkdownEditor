@@ -48,3 +48,17 @@ body.markdown-body {
 .markdown-body a { color: #0969da; }
 .markdown-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .markdown-body .math-error { color: #cf222e; }
+
+/* macOS 上 Chromium 打印时可能丢失默认回退到苹方的汉字。
+   PDF 和打印都用可嵌入的中文字体，保留屏幕字体和公式本身的字形。 */
+@media print {
+  body.markdown-body {
+    --print-cjk: "Heiti SC", "Hiragino Sans GB", "Songti SC";
+  }
+  body.markdown-body, .markdown-body .katex .cjk_fallback {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", Helvetica, var(--print-cjk), sans-serif;
+  }
+  .markdown-body code {
+    font-family: "Cascadia Code", Consolas, Menlo, var(--print-cjk), monospace;
+  }
+}
