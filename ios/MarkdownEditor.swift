@@ -139,14 +139,6 @@ struct LibraryView: View {
                             attempt { try create("未命名", content: "", edit: true) }
                         }
                         Button("导入副本", systemImage: "folder") { importing = true }
-                        Section("本机文档") {
-                            ForEach(files, id: \.self) { url in
-                                Button(url.deletingPathExtension().lastPathComponent,
-                                       systemImage: url == current ? "checkmark" : "doc.text") {
-                                    attempt { try open(url) }
-                                }
-                            }
-                        }
                     } label: { Label("文档", systemImage: "folder") }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -172,10 +164,16 @@ struct LibraryView: View {
     }
 
     private func refresh() throws {
-        files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
+        files = try FileManager.default.contentsOfDirectory(at: folder,
+                                                            includingPropertiesForKeys: [.contentModificationDateKey],
                                                             options: .skipsHiddenFiles)
             .filter { $0.pathExtension.lowercased() == "md" }
-            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+            .sorted {
+                let left = (try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+                let right = (try? $1.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+                if left != right { return left > right }
+                return $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending
+            }
     }
 
     private func save() throws {
