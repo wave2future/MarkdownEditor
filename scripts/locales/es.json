@@ -50,10 +50,11 @@
     "App Store submission pending": "Pendiente de envío a App Store",
     "Learn how to open files, save a copy and troubleshoot previews.": "Aprende a abrir archivos, guardar copias y corregir la vista previa.",
     "Offline Markdown editor for notes, math and diagrams": "Editor Markdown sin conexión para notas y diagramas",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Escribe sin conexión con Bo Markdown, KaTeX y Mermaid. Prueba la demo o descarga el instalador de Windows y el APK de Android.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Respuestas sobre descargas, archivos locales, PDF, fórmulas y diagramas.",
     "Bo Markdown local Markdown editor": "Editor local Bo Markdown",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Sobre las nubes\n\nGuía para **observar las estrellas** desde la cima.\n\n## Qué llevar\n\n- [x] Abrigo\n- [x] Prismáticos\n- [ ] Linterna roja\n\n> Deja que tus ojos se adapten a la oscuridad."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Sobre las nubes\n\nGuía para **observar las estrellas** desde la cima.\n\n## Qué llevar\n\n- [x] Abrigo\n- [x] Prismáticos\n- [ ] Linterna roja\n\n> Deja que tus ojos se adapten a la oscuridad.",
+    "Free and open source Markdown editor": "Editor Markdown gratuito y de código abierto",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Escribe sin conexión con Bo Markdown, KaTeX y Mermaid. Prueba la demo o descarga el instalador de Windows y el APK de Android."
   },
   "faq": {
     "what-is-bo-markdown": [

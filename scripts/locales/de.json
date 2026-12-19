@@ -50,10 +50,11 @@
     "App Store submission pending": "Noch nicht im App Store eingereicht",
     "Learn how to open files, save a copy and troubleshoot previews.": "So öffnest du Dateien, sicherst Kopien und behebst Vorschauprobleme.",
     "Offline Markdown editor for notes, math and diagrams": "Offline-Markdown-Editor für Formeln und Diagramme",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Schreibe offline mit Bo Markdown, KaTeX und Mermaid. Probiere die Demo aus oder lade die Windows-Version oder die Android-APK herunter.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Antworten zu Downloads, lokaler Speicherung, PDF-Export, Formeln und Diagrammen.",
     "Bo Markdown local Markdown editor": "Lokaler Editor Bo Markdown",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Über den Wolken\n\nVom Grat aus **Sterne beobachten**.\n\n## Packliste\n\n- [x] Warme Jacke\n- [x] Fernglas\n- [ ] Rote Taschenlampe\n\n> Gewöhne deine Augen an die Dunkelheit."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Über den Wolken\n\nVom Grat aus **Sterne beobachten**.\n\n## Packliste\n\n- [x] Warme Jacke\n- [x] Fernglas\n- [ ] Rote Taschenlampe\n\n> Gewöhne deine Augen an die Dunkelheit.",
+    "Free and open source Markdown editor": "Kostenloser Open-Source-Editor für Markdown",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Schreibe offline mit Bo Markdown, KaTeX und Mermaid. Probiere die Demo aus oder lade die Windows-Version oder die Android-APK herunter."
   },
   "faq": {
     "what-is-bo-markdown": [

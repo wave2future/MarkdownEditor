@@ -50,10 +50,11 @@
     "App Store submission pending": "App Store 제출 전",
     "Learn how to open files, save a copy and troubleshoot previews.": "파일 열기, 사본 저장, 미리보기 문제 해결 방법을 확인하세요.",
     "Offline Markdown editor for notes, math and diagrams": "수식과 도표를 지원하는 오프라인 Markdown 편집기",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Bo Markdown으로 오프라인에서 작성하고 KaTeX 수식과 Mermaid 도표를 확인하세요. 온라인 체험, Windows 설치 파일과 Android APK를 제공합니다.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "다운로드, 로컬 저장, PDF 내보내기와 수식 및 도표 사용 안내입니다.",
     "Bo Markdown local Markdown editor": "Bo Markdown 로컬 편집기",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 구름 위에서\n\n능선에서 **별을 관찰**하기 위한 메모.\n\n## 준비물\n\n- [x] 따뜻한 외투\n- [x] 쌍안경\n- [ ] 빨간 손전등\n\n> 눈이 어둠에 적응할 때까지 기다리세요."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 구름 위에서\n\n능선에서 **별을 관찰**하기 위한 메모.\n\n## 준비물\n\n- [x] 따뜻한 외투\n- [x] 쌍안경\n- [ ] 빨간 손전등\n\n> 눈이 어둠에 적응할 때까지 기다리세요.",
+    "Free and open source Markdown editor": "무료 오픈 소스 Markdown 편집기",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Bo Markdown으로 오프라인에서 작성하고 KaTeX 수식과 Mermaid 도표를 확인하세요. 온라인 체험, Windows 설치 파일과 Android APK를 제공합니다."
   },
   "faq": {
     "what-is-bo-markdown": [

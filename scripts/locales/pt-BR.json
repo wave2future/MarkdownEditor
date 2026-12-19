@@ -50,10 +50,11 @@
     "App Store submission pending": "Ainda não enviado à App Store",
     "Learn how to open files, save a copy and troubleshoot previews.": "Saiba como abrir arquivos, salvar cópias e corrigir problemas de visualização.",
     "Offline Markdown editor for notes, math and diagrams": "Editor Markdown offline com fórmulas e diagramas",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Escreva offline com Bo Markdown, KaTeX e Mermaid. Experimente a demonstração ou baixe o instalador para Windows e o APK para Android.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Respostas sobre downloads, arquivos locais, exportação em PDF, fórmulas e diagramas.",
     "Bo Markdown local Markdown editor": "Editor local Bo Markdown",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Acima das nuvens\n\nGuia para **observar as estrelas** do alto da serra.\n\n## O que levar\n\n- [x] Casaco\n- [x] Binóculos\n- [ ] Lanterna vermelha\n\n> Deixe os olhos se acostumarem ao escuro."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Acima das nuvens\n\nGuia para **observar as estrelas** do alto da serra.\n\n## O que levar\n\n- [x] Casaco\n- [x] Binóculos\n- [ ] Lanterna vermelha\n\n> Deixe os olhos se acostumarem ao escuro.",
+    "Free and open source Markdown editor": "Editor Markdown gratuito e de código aberto",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Escreva offline com Bo Markdown, KaTeX e Mermaid. Experimente a demonstração ou baixe o instalador para Windows e o APK para Android."
   },
   "faq": {
     "what-is-bo-markdown": [

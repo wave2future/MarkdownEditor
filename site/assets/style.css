@@ -106,3 +106,9 @@ footer>div{gap:14px 20px}footer .brand{width:100%}footer a{font-size:13px}
 @media(max-width:450px){nav{width:94%;gap:9px}.brand{font-size:16px}.brand img{width:31px;height:31px}nav .btn{font-size:12px;padding:8px}.languages>div{right:-44px}.bar button{padding:5px 7px;font-size:12px}.bar b{font-size:12px}.status>span{display:none}.hero h1{overflow-wrap:anywhere}}
 @media(max-width:365px){nav .btn{font-size:11px;padding:7px 5px}.brand{font-size:15px}.brand img{width:28px;height:28px}.languages summary:after{display:none}.bar b{display:none}.bar{justify-content:center}}
 .home-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;color:var(--blue)}
+
+.open-source{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:92%;margin-bottom:20px;padding:6px 14px;border-radius:24px;background:#eef1ff;color:#2340b9;border:1px solid #d7defd;font-size:14px;line-height:1.45;font-weight:600}
+.open-source svg{width:15px;height:15px}
+.open-source:hover{background:#e1e8ff}
+.hero{padding-top:34px}
+@media(max-width:600px){.open-source{font-size:13px;margin-bottom:18px}.hero{padding-top:28px}}

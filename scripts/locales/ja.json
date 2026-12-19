@@ -50,10 +50,11 @@
     "App Store submission pending": "App Store 未申請",
     "Learn how to open files, save a copy and troubleshoot previews.": "ファイルの開き方、保存やプレビューの問題を確認できます。",
     "Offline Markdown editor for notes, math and diagrams": "数式と図表に対応したオフライン Markdown エディタ",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Bo Markdown でオフライン執筆。KaTeX 数式と Mermaid 図表に対応。デモ、Windows 版、Android APK はこちら。",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "ダウンロード、ローカル保存、PDF 出力、数式や図の表示に関する質問。",
     "Bo Markdown local Markdown editor": "Bo Markdown エディタ",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲の上で\n\n尾根から**星空を観察**するためのメモ。\n\n## 持ち物\n\n- [x] 防寒着\n- [x] 双眼鏡\n- [ ] 赤いライト\n\n> 暗さに目が慣れるまで待ちましょう。"
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲の上で\n\n尾根から**星空を観察**するためのメモ。\n\n## 持ち物\n\n- [x] 防寒着\n- [x] 双眼鏡\n- [ ] 赤いライト\n\n> 暗さに目が慣れるまで待ちましょう。",
+    "Free and open source Markdown editor": "無料のオープンソース Markdown エディタ",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Bo Markdown でオフライン執筆。KaTeX 数式と Mermaid 図表に対応。デモ、Windows 版、Android APK はこちら。"
   },
   "faq": {
     "what-is-bo-markdown": [

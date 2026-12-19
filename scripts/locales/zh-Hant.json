@@ -50,10 +50,11 @@
     "App Store submission pending": "尚未提交至 App Store",
     "Learn how to open files, save a copy and troubleshoot previews.": "了解如何開啟文件、匯出副本和排除預覽問題。",
     "Offline Markdown editor for notes, math and diagrams": "離線 Markdown 編輯器，支援公式與圖表",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "用 Bo Markdown 離線寫作，預覽 KaTeX 公式和 Mermaid 流程圖。線上體驗或下載 Windows 安裝程式與 Android APK。",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "了解下載方式、本機儲存、PDF 匯出、數學公式及流程圖。",
     "Bo Markdown local Markdown editor": "Bo Markdown 本機編輯器",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲端之上\n\n在山脊上**觀星**的旅行筆記。\n\n## 出發前的清單\n\n- [x] 保暖外套\n- [x] 雙筒望遠鏡\n- [ ] 紅光手電筒\n\n> 讓眼睛慢慢適應黑暗。"
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲端之上\n\n在山脊上**觀星**的旅行筆記。\n\n## 出發前的清單\n\n- [x] 保暖外套\n- [x] 雙筒望遠鏡\n- [ ] 紅光手電筒\n\n> 讓眼睛慢慢適應黑暗。",
+    "Free and open source Markdown editor": "免費開源的 Markdown 編輯器",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "用 Bo Markdown 離線寫作，預覽 KaTeX 公式和 Mermaid 流程圖。線上體驗或下載 Windows 安裝程式與 Android APK。"
   },
   "faq": {
     "what-is-bo-markdown": [

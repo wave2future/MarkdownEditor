@@ -50,10 +50,11 @@
     "App Store submission pending": "Ещё не отправлено в App Store",
     "Learn how to open files, save a copy and troubleshoot previews.": "Как открыть файл, сохранить копию и устранить проблемы с просмотром.",
     "Offline Markdown editor for notes, math and diagrams": "Редактор Markdown для работы без интернета",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Пишите в Bo Markdown без интернета, используйте KaTeX и Mermaid. Попробуйте демо или скачайте установщик Windows и APK для Android.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Ответы о загрузке, локальных файлах, экспорте PDF, формулах и схемах.",
     "Bo Markdown local Markdown editor": "Локальный редактор Bo Markdown",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Над облаками\n\nКак **наблюдать за звёздами** с вершины.\n\n## Что взять\n\n- [x] Куртка\n- [x] Бинокль\n- [ ] Красный фонарь\n\n> Дайте глазам привыкнуть к темноте."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Над облаками\n\nКак **наблюдать за звёздами** с вершины.\n\n## Что взять\n\n- [x] Куртка\n- [x] Бинокль\n- [ ] Красный фонарь\n\n> Дайте глазам привыкнуть к темноте.",
+    "Free and open source Markdown editor": "Бесплатный Markdown-редактор с открытым кодом",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Пишите в Bo Markdown без интернета, используйте KaTeX и Mermaid. Попробуйте демо или скачайте установщик Windows и APK для Android."
   },
   "faq": {
     "what-is-bo-markdown": [

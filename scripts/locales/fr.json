@@ -50,10 +50,11 @@
     "App Store submission pending": "Pas encore soumis à l’App Store",
     "Learn how to open files, save a copy and troubleshoot previews.": "Découvrez comment ouvrir un fichier, enregistrer une copie ou corriger un problème d’aperçu.",
     "Offline Markdown editor for notes, math and diagrams": "Éditeur Markdown hors ligne avec formules et schémas",
-    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Rédigez hors ligne avec Bo Markdown, KaTeX et Mermaid. Essayez la démo ou téléchargez la version Windows ou l’APK Android.",
     "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Aide sur les fichiers locaux, le téléchargement, l’export PDF, les formules et Mermaid.",
     "Bo Markdown local Markdown editor": "Éditeur local Bo Markdown",
-    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Au-dessus des nuages\n\nPetit guide pour **observer les étoiles** sur la crête.\n\n## À emporter\n\n- [x] Une veste chaude\n- [x] Des jumelles\n- [ ] Une lampe rouge\n\n> Laissez vos yeux s’habituer à la nuit."
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Au-dessus des nuages\n\nPetit guide pour **observer les étoiles** sur la crête.\n\n## À emporter\n\n- [x] Une veste chaude\n- [x] Des jumelles\n- [ ] Une lampe rouge\n\n> Laissez vos yeux s’habituer à la nuit.",
+    "Free and open source Markdown editor": "Éditeur Markdown gratuit et open source",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Rédigez hors ligne avec Bo Markdown, KaTeX et Mermaid. Essayez la démo ou téléchargez la version Windows ou l’APK Android."
   },
   "faq": {
     "what-is-bo-markdown": [

@@ -11,7 +11,7 @@ sha = 'b1060a0ab6ee8ffa24a147b7dc88e19de868c6f169b981315030040670990fb8'
 origin = 'https://bomarkdown.com'
 questions = json.loads(Path(__file__).with_name('faq.json').read_text(encoding='utf-8'))
 sitemap = []
-guide = ['# Bo Markdown', '', '> A local Markdown editor with offline math and Mermaid previews. The browser demo is temporary.', '']
+guide = ['# Bo Markdown', '', '> A free and open source Markdown editor with offline math and Mermaid previews. The browser demo is temporary.', '']
 icons = {
 'down':'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
 'file':'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h6',
@@ -40,6 +40,7 @@ for lang,(home,native,locale) in languages.items():
             return catalog['ui'][en]
         return cn if zh else en
     guide.append('\n## '+native+'\n')
+    tagline=t('Free and open source Markdown editor','免费开源的 Markdown 编辑器')
     download=t('Download','下载')
     support=t('Support','支持')
     terms=t('Terms of Service','服务条款')
@@ -59,6 +60,8 @@ for lang,(home,native,locale) in languages.items():
         picker=f'<details class="languages"><summary aria-label="{t("Language","语言")} · {native}">{icon("globe")}<span>{lang.upper()}</span></summary><div>{choices}</div></details>'
         locales=''.join(f'<meta property="og:locale:alternate" content="{region}">' for _,_,region in languages.values() if region!=locale)
         demo=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','demo')) if not slug else ''
+        if not slug:
+            desc=tagline+('。' if lang in ('zh-Hans','zh-Hant','ja') else '. ')+desc
         url=origin+home+suffix
         variants={code:origin+value[0]+suffix for code,value in languages.items()}
         variants['x-default']=variants['en']
@@ -79,6 +82,7 @@ for lang,(home,native,locale) in languages.items():
             graph.append({'@type':'SoftwareApplication','@id':app_id,'name':'Bo Markdown',
                 'url':origin+'/','applicationCategory':'ProductivityApplication','description':desc,
                 'operatingSystem':['Windows','Android 8.0+','macOS','iOS','iPadOS'],
+                'isAccessibleForFree':True,'license':'https://opensource.org/license/mit/',
                 'image':image,'downloadUrl':url+'#download','sameAs':repo,
                 'featureList':[row[1] for row in cards]})
         else:
@@ -136,6 +140,7 @@ A field guide to **watching the stars** from the ridge.
     modes=''.join(f'<button data-mode="{mode}">{label}</button>' for mode,label in [('edit',t('Edit','编辑')),('split',t('Split','分栏')),('preview',t('Preview','预览'))])
     intro=t('Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.','用纯文本写作，随时预览公式与图表。Markdown 文档保存在你的设备上。')
     hero=f'''<section class="hero">
+<a class="open-source" href="{repo}" rel="noopener">{tagline} {icon('arrow')}</a>
 <h1>{t("Write in Markdown.<br><em>See it take shape.</em>","用 Markdown 写作，<br><em>让想法成形。</em>")}</h1>
 <p>{intro}</p><div class="actions"><a class="btn" href="#download">{icon("down")}{t("Get Bo Markdown","下载 Bo Markdown")}</a><a class="btn plain" href="#demo">{t("Try the editor","在线体验")} ↘</a></div>
 <div class="demo" id="demo" data-view="split">
@@ -165,8 +170,8 @@ A field guide to **watching the stars** from the ridge.
     body+=f'''<section class="wrap faq"><h2>{faq_heading}</h2>{answers(items[:4])}
 <a href="{home}faq/">{t("See all questions","查看全部问题")} →</a></section>'''
     page('',t('Offline Markdown editor for notes, math and diagrams','本地 Markdown 编辑器，支持公式与流程图'),
-         t('Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.',
-           'Bo Markdown 是一款本地 Markdown 编辑器，支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验 Markdown 排版，下载 Windows 安装包和 Android APK。'),hero+body)
+         t('Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.',
+           'Bo Markdown 支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验或下载 Windows 安装包和 Android APK。'),hero+body)
     groups=[(0,4,t('Writing and exporting','写作与导出')),(4,8,t('Downloads and local files','下载与本地文件')),(8,12,t('Formatting and compatibility','排版与兼容性'))]
     content=f'<article class="doc faq"><a href="{home}">← Bo Markdown</a><h1>{faq_heading}</h1>'
     for start,end,group in groups:

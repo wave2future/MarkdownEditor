@@ -31,3 +31,9 @@
 编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前四条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
 
 发布后检查正式域名的 robots.txt、sitemap.xml 和两种语言的分享图片可访问。在 Google Search Console 和 Bing Webmaster Tools 验证域名后提交 https://bomarkdown.com/sitemap.xml 。检查 Cloudflare 访问策略是否符合对搜索及 AI 抓取的预期。可在站长工具中检查索引和查询表现，结构化数据及机器索引不保证排名或被引用。
+
+## 当前 Cloudflare Pages 生产发布
+
+项目名称为 bomarkdown，生产分支为 main，使用 Direct Upload。当前公开地址为 https://bomarkdown.pages.dev/ 。提交代码后需要单独上传。执行 `python3 scripts/build-site.py` 和 `python3 scripts/pages-preview.py` 后，使用 `wrangler pages deploy dist/pages-dev --project-name bomarkdown --branch main`。该副本使用 pages.dev 的规范链接、分享图和站点地图。只上传生成目录。
+
+确认 bomarkdown.com 已绑定且 HTTPS 生效后，用 `wrangler pages deploy site --project-name bomarkdown --branch main` 切换到正式域名版本。dist/Bo-Markdown-Pages.zip 同样使用正式域名。届时更新主域跳转及搜索平台的站点地图。
