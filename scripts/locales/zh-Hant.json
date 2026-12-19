@@ -1,0 +1,174 @@
+{
+  "ui": {
+    "Download": "下載",
+    "Support": "支援",
+    "Terms of Service": "服務條款",
+    "Privacy Policy": "隱私權政策",
+    "Features": "產品功能",
+    "FAQ": "常見問題",
+    "Edit": "編輯",
+    "Split": "分欄",
+    "Preview": "預覽",
+    "Get Bo Markdown": "下載 Bo Markdown",
+    "Try the editor": "線上體驗",
+    "Stargazing.md": "觀星筆記.md",
+    "Markdown source": "Markdown 原始碼",
+    "Reset example": "還原範例",
+    "Interactive demo · Changes are temporary": "線上體驗 · 不會儲存內容",
+    "characters": "字",
+    "Edit and preview": "編輯與預覽",
+    "Draw with text": "用文字畫圖",
+    "Keep the original": "保留原稿",
+    "From rough notes to a finished page.": "從隨手筆記到完整文稿。",
+    "GitHub Release": "前往 GitHub 下載",
+    "Download APK": "下載 APK",
+    "Coming soon": "尚未上架",
+    "Choose your device.": "選擇你的裝置。",
+    "Android release notes": "Android 版本說明",
+    "Verify the APK": "驗證 APK",
+    "Need a hand?": "需要協助嗎？",
+    "Visit support": "前往支援中心",
+    "Frequently asked questions": "常見問題",
+    "See all questions": "查看所有問題",
+    "Writing and exporting": "寫作與匯出",
+    "Downloads and local files": "下載與本機檔案",
+    "Formatting and compatibility": "排版與相容性",
+    "Downloads": "下載中心",
+    "Markdown editor FAQ": "Markdown 編輯器常見問題",
+    "Open GitHub Issues": "開啟 GitHub Issues",
+    "Updated December 19, 2026": "更新於 2026 年 12 月 19 日",
+    "Language": "語言",
+    "card": "離線寫作 · 數學公式 · 流程圖",
+    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "用純文字寫作，預覽公式與圖表，將 Markdown 文件保存在自己的裝置上。",
+    "Write in Markdown.<br><em>See it take shape.</em>": "用 Markdown 寫作，<br><em>讓想法成形。</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "電腦上可並排顯示原始碼與排版結果。手機上輕點預覽，即可專心閱讀。",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "用 Mermaid 畫流程圖，用 KaTeX 排版數學公式。最新電腦與行動版本都能離線預覽。",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "用一般 .md 檔保留原稿。電腦可匯出 PDF 或 HTML，手機可分享 Markdown 副本。",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · 原名 Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0 以上",
+    "Mac App Store submission pending": "尚未提交至 Mac App Store",
+    "App Store submission pending": "尚未提交至 App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "了解如何開啟文件、匯出副本和排除預覽問題。",
+    "Offline Markdown editor for notes, math and diagrams": "離線 Markdown 編輯器，支援公式與圖表",
+    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "用 Bo Markdown 離線寫作，預覽 KaTeX 公式和 Mermaid 流程圖。線上體驗或下載 Windows 安裝程式與 Android APK。",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "了解下載方式、本機儲存、PDF 匯出、數學公式及流程圖。",
+    "Bo Markdown local Markdown editor": "Bo Markdown 本機編輯器",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲端之上\n\n在山脊上**觀星**的旅行筆記。\n\n## 出發前的清單\n\n- [x] 保暖外套\n- [x] 雙筒望遠鏡\n- [ ] 紅光手電筒\n\n> 讓眼睛慢慢適應黑暗。"
+  },
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown 是什麼？",
+      "這是一款本機 Markdown 編輯器，用來編寫和預覽 .md 純文字檔，適合會議記錄、技術文件與學習筆記。"
+    ],
+    "offline": [
+      "沒有網路也能用嗎？",
+      "安裝後不用登入即可離線寫作、儲存和預覽公式與圖表。外部連結和遠端圖片可能需要網路。"
+    ],
+    "sync": [
+      "裝置之間會同步嗎？",
+      "不會自動同步。Android 選「Export Markdown」，iPhone 或 iPad 使用分享，將副本存入另一台裝置可存取的資料夾。"
+    ],
+    "export": [
+      "如何匯出 PDF 或 HTML？",
+      "在電腦版的「檔案」選單選擇匯出 PDF 或 HTML，並保留 .md 原稿。行動版可分享 Markdown 副本。"
+    ],
+    "downloads": [
+      "哪裡可以下載？",
+      "下載區提供 Windows 安裝程式和適用於 Android 8.0 以上的簽署版 APK。Apple 各版本尚未提交審核。"
+    ],
+    "windows": [
+      "Windows 要選哪個檔案？",
+      "在 GitHub 的 Assets 選擇 Markdown.Editor.Setup.2.2.2.Windows.exe。原始碼壓縮檔並非安裝程式。"
+    ],
+    "android": [
+      "Android 匯入會修改原檔嗎？",
+      "不會。Import a copy 會建立副本，支援最大 4 MiB 的 UTF-8 文字檔。移除應用程式前請先匯出。"
+    ],
+    "local-files": [
+      "筆記存在哪裡？",
+      "電腦檔案由你指定位置，行動版副本儲存在應用程式中。編輯器不會將筆記上傳至 Bo Markdown 伺服器。"
+    ],
+    "math": [
+      "如何輸入數學公式？",
+      "行內公式可寫成 $E=mc^2$。獨立公式的前後各用一行 $$，再切換到預覽。"
+    ],
+    "mermaid": [
+      "如何畫 Mermaid 流程圖？",
+      "第一行寫三個反引號和 mermaid，接著分行寫 flowchart TD 和 A[草稿] --> B[審閱]，最後用三個反引號結束並預覽。"
+    ],
+    "web-demo": [
+      "線上體驗會儲存內容嗎？",
+      "不會。重新整理、還原範例或切換語言前請先複製文字。公式與圖表請使用安裝版。"
+    ],
+    "file-compatibility": [
+      "可用其他編輯器開啟嗎？",
+      "可以。.md 是純文字檔，不同工具對表格、公式和圖表的支援可能不同。"
+    ]
+  },
+  "support": [
+    [
+      "快速入門",
+      "開啟 Welcome to Bo Markdown 查看範例。Windows 2.2.2 使用舊名 Markdown Editor，操作可能不同。"
+    ],
+    [
+      "匯入與備份",
+      "電腦選「檔案 → 開啟」。手機匯入副本，移除應用程式前先分享或匯出重要筆記。"
+    ],
+    [
+      "預覽疑難排解",
+      "若圖表只顯示原始碼，請確認已進入預覽模式並檢查 mermaid 程式碼區塊的起訖標記。"
+    ],
+    [
+      "回報問題",
+      "透過 GitHub Issues 提供系統、版本與重現步驟。內容公開，請移除個資、筆記和金鑰。"
+    ]
+  ],
+  "privacy": [
+    [
+      "文件",
+      "不需帳號。筆記不會傳送到 Bo Markdown 伺服器。電腦可在本機保留草稿、路徑和歷史版本，行動版儲存副本。"
+    ],
+    [
+      "儲存與備份",
+      "檔案和設定會保留到修改或刪除為止。系統或雲端服務可能另行備份。刪除原稿後歷史版本仍可能存在。"
+    ],
+    [
+      "網站與體驗",
+      "文字在瀏覽器內處理。本站不使用廣告、分析指令碼或追蹤 Cookie。主機服務商可能為營運與安全處理 IP、瀏覽器及請求路徑。"
+    ],
+    [
+      "外部服務",
+      "連結與遠端圖片可能向第三方發出請求。GitHub 下載與公開問題、檔案服務各依其隱私政策運作。"
+    ],
+    [
+      "你的選擇",
+      "清除資料前先匯出檔案。可用裝置的檔案管理功能刪除文件。請勿在公開問題中提供敏感資訊。"
+    ]
+  ],
+  "terms": [
+    [
+      "適用範圍",
+      "條款適用於 Bo Markdown 網站、線上體驗和下載。請合法使用並尊重他人權利。"
+    ],
+    [
+      "作品",
+      "你保留作品權利，並對開啟、編輯、分享與發布的內容負責。請備份重要文件並核對匯出結果。"
+    ],
+    [
+      "授權",
+      "專案採用 MIT 授權，隨附元件各有授權條款。這些條款不影響原有授權賦予的權利。"
+    ],
+    [
+      "版本與服務",
+      "功能因平台和版本而異，尚未上架的版本不保證發布日期。第三方服務與商店另有條款。"
+    ],
+    [
+      "服務限制",
+      "依現況提供服務，無法保證持續可用、排版無誤或資料可復原。法律保障的不可拋棄權利不受影響。"
+    ],
+    [
+      "更新與聯絡",
+      "條款可能隨產品更新，頁首列出更新日期。請透過 GitHub Issues 聯絡。"
+    ]
+  ]
+}

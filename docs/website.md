@@ -1,6 +1,6 @@
 # Bo Markdown 官网
 
-静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。两种语言均有 faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
+静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
 
 ## 本地预览和 Cloudflare Pages
 
@@ -8,19 +8,25 @@
 
 - Git 集成选择 main 分支，根目录为仓库根目录，框架预设 None，构建命令留空，输出目录为 `site`。HTML 已提交，不需要安装 Electron 或 Android SDK。
 - 直接上传时使用 `dist/Bo-Markdown-Pages.zip` 或 site 文件夹。重建 ZIP 可在 site 目录执行 `zip -X -r ../dist/Bo-Markdown-Pages.zip . -x '*.DS_Store'`。ZIP 根目录应含 index.html、404.html、_headers 和 assets。
-- 部署后检查 /、/zh/、两种语言下的支持和政策页、404、浏览器控制台及 Android 下载。参考 [Pages 构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/) 和 [直接上传](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
+- 部署后检查 /、/zh/、各语言下的支持和政策页、404、浏览器控制台及 Android 下载。参考 [Pages 构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/) 和 [直接上传](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
+
+## 语言版本
+
+语言菜单、静态路径和分享区域代码由 `scripts/languages.json` 定义。英文 /、简体中文 /zh/、繁体中文 /zh-tw/、日本語 /ja/、한국어 /ko/、Français /fr/、Deutsch /de/、Español /es/、Português (Brasil) /pt-br/、Italiano /it/、Русский /ru/。切换语言会保留页面及链接中的 FAQ 问题 ID，演示内容不会跨页面保存。
+
+英文、简体中文沿用基础文案。其余语言在 `scripts/locales/<语言代码>.json`，ui 以英文原文为键，faq 以固定 ID 为键。修改英文键或新增 FAQ 时同步更新各语言文件，再运行生成器。支持和政策页按语言独立组织，正式上线前应复核政策译文。每种语言有 5 个页面，共 55 个网址。分享图使用各语言 ui.card 文案。
 
 ## 后续维护
 
 修改 `scripts/build-site.py` 的下载区、首页和导航，政策与支持正文在 `scripts/site-copy.json`。用 Python 3.9+ 运行 `python3 scripts/build-site.py` 后将脚本和 site 一起提交。样式、在线演示和 404 页面直接维护。更新 Marked 或 DOMPurify 时同步 assets 中的浏览器脚本和 licenses.txt。
 
 - Windows 固定到包含 Windows 安装包的 v2.2.2，更新时换成验证过的发行页。Android 目前为 android-v1.0.0，更新时同步下载链接、版本、发布说明和 APK 的 SHA-256，签名恢复见 [Android 签名](android-signing.md)。
-- Apple 平台通过审核后，将 platforms 中对应的 None 改为商店 URL，更新按钮与说明。GitHub Issues 是公开渠道，若增加私人邮箱需同步两种语言的支持及隐私页面。
+- Apple 平台通过审核后，将 platforms 中对应的 None 改为商店 URL，更新按钮与说明。GitHub Issues 是公开渠道，若增加私人邮箱需同步各语言的支持及隐私页面。
 - 上线前确认条款日期和文案符合实际运营方式。当前不启用统计、表单、自动语言跳转或 Cookie 跟踪。
 
 ## 搜索与问答内容
 
-官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、en、zh-Hans 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
+官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、11 个 hreflang 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
 
 编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前四条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
 

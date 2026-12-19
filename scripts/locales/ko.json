@@ -1,0 +1,174 @@
+{
+  "ui": {
+    "Download": "다운로드",
+    "Support": "지원",
+    "Terms of Service": "이용약관",
+    "Privacy Policy": "개인정보 처리방침",
+    "Features": "기능",
+    "FAQ": "자주 묻는 질문",
+    "Edit": "편집",
+    "Split": "분할",
+    "Preview": "미리보기",
+    "Get Bo Markdown": "앱 다운로드",
+    "Try the editor": "체험하기",
+    "Stargazing.md": "별 관찰.md",
+    "Markdown source": "Markdown 원문",
+    "Reset example": "예제 복원",
+    "Interactive demo · Changes are temporary": "체험 내용은 저장되지 않습니다",
+    "characters": "자",
+    "Edit and preview": "편집과 미리보기",
+    "Draw with text": "텍스트로 그리기",
+    "Keep the original": "원본 보관",
+    "From rough notes to a finished page.": "짧은 메모에서 완성된 문서까지",
+    "GitHub Release": "GitHub에서 받기",
+    "Download APK": "APK 받기",
+    "Coming soon": "출시 준비 중",
+    "Choose your device.": "기기를 선택하세요",
+    "Android release notes": "Android 출시 노트",
+    "Verify the APK": "APK 확인",
+    "Need a hand?": "도움이 필요하신가요?",
+    "Visit support": "지원 센터",
+    "Frequently asked questions": "자주 묻는 질문",
+    "See all questions": "전체 질문 보기",
+    "Writing and exporting": "작성 및 내보내기",
+    "Downloads and local files": "다운로드와 로컬 파일",
+    "Formatting and compatibility": "서식과 호환성",
+    "Downloads": "다운로드",
+    "Markdown editor FAQ": "Markdown 편집기 도움말",
+    "Open GitHub Issues": "GitHub Issues 열기",
+    "Updated December 19, 2026": "2026년 12월 19일 업데이트",
+    "Language": "언어",
+    "card": "오프라인 작성 · 수식 · 다이어그램",
+    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "일반 텍스트로 작성하고 수식과 도표를 미리 보세요. Markdown 파일은 내 기기에 저장됩니다.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Markdown으로 쓰고<br><em>바로 확인하세요.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "컴퓨터에서는 원문과 결과를 나란히 보고, 휴대폰에서는 미리보기로 읽을 수 있습니다.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Mermaid로 흐름도를 그리고 KaTeX로 수식을 표시하세요. 최신 앱에서는 오프라인으로도 가능합니다.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": ".md 파일로 원본을 보관하세요. 컴퓨터에서는 PDF나 HTML로 내보내고 휴대폰에서는 Markdown 사본을 공유할 수 있습니다.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · 기존 이름 Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0 이상",
+    "Mac App Store submission pending": "Mac App Store 제출 전",
+    "App Store submission pending": "App Store 제출 전",
+    "Learn how to open files, save a copy and troubleshoot previews.": "파일 열기, 사본 저장, 미리보기 문제 해결 방법을 확인하세요.",
+    "Offline Markdown editor for notes, math and diagrams": "수식과 도표를 지원하는 오프라인 Markdown 편집기",
+    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Bo Markdown으로 오프라인에서 작성하고 KaTeX 수식과 Mermaid 도표를 확인하세요. 온라인 체험, Windows 설치 파일과 Android APK를 제공합니다.",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "다운로드, 로컬 저장, PDF 내보내기와 수식 및 도표 사용 안내입니다.",
+    "Bo Markdown local Markdown editor": "Bo Markdown 로컬 편집기",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 구름 위에서\n\n능선에서 **별을 관찰**하기 위한 메모.\n\n## 준비물\n\n- [x] 따뜻한 외투\n- [x] 쌍안경\n- [ ] 빨간 손전등\n\n> 눈이 어둠에 적응할 때까지 기다리세요."
+  },
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown은 무엇인가요?",
+      "기기에서 .md 파일을 작성하고 미리 보는 Markdown 편집기입니다. 회의록, 기술 문서, 학습 노트에 적합합니다."
+    ],
+    "offline": [
+      "오프라인에서도 쓸 수 있나요?",
+      "로그인 없이 작성, 저장, 수식과 도표 미리보기가 가능합니다. 외부 링크와 온라인 이미지는 연결이 필요할 수 있습니다."
+    ],
+    "sync": [
+      "기기 간 자동 동기화가 되나요?",
+      "자동 동기화는 없습니다. Android에서는 Export Markdown, iPhone 및 iPad에서는 공유를 이용해 다른 기기에서 열 수 있는 폴더에 저장하세요."
+    ],
+    "export": [
+      "PDF나 HTML로 내보내려면 어떻게 하나요?",
+      "컴퓨터에서 파일 메뉴의 PDF 또는 HTML 내보내기를 선택하세요. .md 원본은 보관하세요. 모바일에서는 Markdown 사본을 공유합니다."
+    ],
+    "downloads": [
+      "어디서 다운로드하나요?",
+      "다운로드 영역에서 Windows 설치 파일과 Android 8.0 이상용 서명된 APK를 받으세요. Apple 버전은 심사 제출 전입니다."
+    ],
+    "windows": [
+      "Windows 설치 파일은 무엇인가요?",
+      "GitHub의 Assets에서 Markdown.Editor.Setup.2.2.2.Windows.exe를 선택하세요. ZIP에는 소스 코드가 들어 있습니다."
+    ],
+    "android": [
+      "Android에서 가져오면 원본이 바뀌나요?",
+      "아니요. Import a copy로 별도 사본을 만듭니다. 최대 4 MiB의 UTF-8 텍스트를 지원하며 앱 삭제 전 내보내야 합니다."
+    ],
+    "local-files": [
+      "노트는 어디에 저장되나요?",
+      "컴퓨터는 지정한 폴더, 모바일은 앱 내부에 저장합니다. Bo Markdown 서버로 노트를 보내지 않습니다."
+    ],
+    "math": [
+      "수식을 입력하려면 어떻게 하나요?",
+      "문장 내에서는 $E=mc^2$처럼 쓰세요. 독립된 수식은 앞뒤 줄에 $$를 넣고 미리보세요."
+    ],
+    "mermaid": [
+      "Mermaid 흐름도는 어떻게 그리나요?",
+      "백틱 세 개와 mermaid로 시작합니다. 다음 두 줄에 flowchart TD와 A[초안] --> B[검토]를 입력하고 백틱 세 개로 닫은 뒤 미리보세요."
+    ],
+    "web-demo": [
+      "온라인 체험 내용이 저장되나요?",
+      "아니요. 새로고침, 초기화, 언어 변경 전에 복사하세요. 수식과 도표는 설치한 앱에서 지원합니다."
+    ],
+    "file-compatibility": [
+      "다른 편집기에서도 열 수 있나요?",
+      "네. .md는 일반 텍스트 파일입니다. 표, 수식과 도표 표시는 편집기마다 다를 수 있습니다."
+    ]
+  },
+  "support": [
+    [
+      "시작하기",
+      "Welcome to Bo Markdown에서 예제를 확인하세요. Windows 2.2.2는 기존 이름인 Markdown Editor를 사용하며 일부 조작이 다릅니다."
+    ],
+    [
+      "파일과 백업",
+      "컴퓨터에서는 파일 메뉴에서 열고 모바일에서는 사본을 가져오세요. 앱을 삭제하기 전에 중요한 문서를 내보내거나 공유하세요."
+    ],
+    [
+      "미리보기 문제",
+      "미리보기 모드와 mermaid 코드 블록의 시작, 끝 표시 및 문법을 확인하세요."
+    ],
+    [
+      "문제 신고",
+      "GitHub Issues에 운영체제, 버전과 재현 방법을 남겨 주세요. 공개되므로 개인정보, 비밀 키와 개인 노트는 제외하세요."
+    ]
+  ],
+  "privacy": [
+    [
+      "문서",
+      "계정이 필요 없으며 노트를 당사 서버에 보내지 않습니다. 초안, 최근 경로, 기록과 모바일 사본은 기기에 저장됩니다."
+    ],
+    [
+      "저장과 백업",
+      "파일과 설정은 변경하거나 지울 때까지 남습니다. 운영체제나 서비스가 별도로 백업할 수 있습니다. 원본 삭제 후 기록이 남을 수 있습니다."
+    ],
+    [
+      "웹사이트",
+      "체험은 브라우저에서 처리되며 광고, 분석 스크립트와 추적 쿠키는 없습니다. 호스팅 업체는 제공 및 보호를 위해 IP, 브라우저, 요청 경로를 처리할 수 있습니다."
+    ],
+    [
+      "외부 서비스",
+      "링크 및 외부 이미지가 요청을 보낼 수 있습니다. GitHub 다운로드와 공개 문의, 파일 서비스에는 해당 업체의 방침이 적용됩니다."
+    ],
+    [
+      "관리",
+      "삭제 전 문서를 내보내세요. 기기의 파일 관리 기능으로 삭제할 수 있습니다. 공개 문의에는 민감한 정보를 올리지 마세요."
+    ]
+  ],
+  "terms": [
+    [
+      "적용 범위",
+      "사이트, 체험 및 앱 다운로드에 적용됩니다. 법률 및 타인의 권리를 존중하세요."
+    ],
+    [
+      "저작물",
+      "작성물의 권리는 사용자에게 있습니다. 열거나 편집, 공유, 게시하는 내용은 사용자의 책임입니다. 백업과 내보내기 결과를 확인하세요."
+    ],
+    [
+      "라이선스",
+      "프로젝트는 MIT 라이선스를 사용합니다. 포함된 구성 요소의 개별 라이선스와 해당 권리는 유지됩니다."
+    ],
+    [
+      "서비스",
+      "플랫폼과 버전에 따라 기능이 다릅니다. 출시일은 보장되지 않습니다. 외부 사이트와 스토어에는 별도 약관이 적용됩니다."
+    ],
+    [
+      "제한",
+      "현재 상태로 제공되며 지속적인 작동, 정확한 표시나 복구를 보장하지 않습니다. 법률상 포기할 수 없는 권리는 유지됩니다."
+    ],
+    [
+      "변경과 문의",
+      "제품이 바뀌면 약관을 갱신할 수 있습니다. 상단에 갱신 날짜가 표시됩니다. 문의는 GitHub Issues를 이용하세요."
+    ]
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "ui": {
+    "Download": "ダウンロード",
+    "Support": "サポート",
+    "Terms of Service": "利用規約",
+    "Privacy Policy": "プライバシーポリシー",
+    "Features": "機能",
+    "FAQ": "よくある質問",
+    "Edit": "編集",
+    "Split": "分割",
+    "Preview": "プレビュー",
+    "Get Bo Markdown": "入手する",
+    "Try the editor": "試してみる",
+    "Stargazing.md": "星空観察.md",
+    "Markdown source": "Markdown ソース",
+    "Reset example": "例に戻す",
+    "Interactive demo · Changes are temporary": "デモの内容は保存されません",
+    "characters": "文字",
+    "Edit and preview": "編集とプレビュー",
+    "Draw with text": "テキストで作図",
+    "Keep the original": "原稿を手元に",
+    "From rough notes to a finished page.": "メモから読みやすい文書へ。",
+    "GitHub Release": "GitHub で入手",
+    "Download APK": "APK を入手",
+    "Coming soon": "公開準備中",
+    "Choose your device.": "デバイスを選択",
+    "Android release notes": "Android リリースノート",
+    "Verify the APK": "APK を検証",
+    "Need a hand?": "お困りですか？",
+    "Visit support": "サポートへ",
+    "Frequently asked questions": "よくある質問",
+    "See all questions": "すべての質問を見る",
+    "Writing and exporting": "執筆と書き出し",
+    "Downloads and local files": "入手とファイル管理",
+    "Formatting and compatibility": "書式と互換性",
+    "Downloads": "ダウンロード",
+    "Markdown editor FAQ": "Markdown エディタのよくある質問",
+    "Open GitHub Issues": "GitHub Issues を開く",
+    "Updated December 19, 2026": "更新日 2026年12月19日",
+    "Language": "言語",
+    "card": "オフライン執筆・数式・図表",
+    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "プレーンテキストで書き、数式や図を確認。Markdown ファイルは端末に保存できます。",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Markdown で書く。<br><em>その場で形になる。</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "パソコンでは原稿と仕上がりを並べて表示。スマホではプレビューをタップして読めます。",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Mermaid でフローチャートを、KaTeX で数式を表示。最新版ではどちらもオフラインで使えます。",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "原稿は .md 形式。パソコンでは PDF や HTML に書き出し、スマホでは Markdown のコピーを共有できます。",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · 旧名 Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0 以降",
+    "Mac App Store submission pending": "Mac App Store 未申請",
+    "App Store submission pending": "App Store 未申請",
+    "Learn how to open files, save a copy and troubleshoot previews.": "ファイルの開き方、保存やプレビューの問題を確認できます。",
+    "Offline Markdown editor for notes, math and diagrams": "数式と図表に対応したオフライン Markdown エディタ",
+    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Bo Markdown でオフライン執筆。KaTeX 数式と Mermaid 図表に対応。デモ、Windows 版、Android APK はこちら。",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "ダウンロード、ローカル保存、PDF 出力、数式や図の表示に関する質問。",
+    "Bo Markdown local Markdown editor": "Bo Markdown エディタ",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# 雲の上で\n\n尾根から**星空を観察**するためのメモ。\n\n## 持ち物\n\n- [x] 防寒着\n- [x] 双眼鏡\n- [ ] 赤いライト\n\n> 暗さに目が慣れるまで待ちましょう。"
+  },
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown とは？",
+      "端末上の .md ファイルを編集、プレビューできる Markdown エディタです。議事録や技術文書、学習ノートに使えます。"
+    ],
+    "offline": [
+      "オフラインでも使えますか？",
+      "ログイン不要で執筆、保存、数式や図の表示ができます。外部リンクやリモート画像には通信が必要な場合があります。"
+    ],
+    "sync": [
+      "自動同期されますか？",
+      "自動同期はありません。Android では Export Markdown、iPhone や iPad では共有を使い、別の端末から開ける場所に保存してください。"
+    ],
+    "export": [
+      "PDF や HTML に書き出すには？",
+      "パソコン版のファイルメニューから形式を選んで書き出します。編集用の .md 原稿も保管してください。モバイル版では Markdown を共有できます。"
+    ],
+    "downloads": [
+      "どこで入手できますか？",
+      "ダウンロード欄に Windows 版と Android 8.0 以降用の署名済み APK があります。Apple 向けは審査申請前です。"
+    ],
+    "windows": [
+      "Windows 用はどのファイルですか？",
+      "GitHub の Assets から Markdown.Editor.Setup.2.2.2.Windows.exe を選びます。ZIP はソースコードです。"
+    ],
+    "android": [
+      "Android で元のファイルは変わりますか？",
+      "Import a copy で別のコピーを作成します。UTF-8 で最大 4 MiB まで。アンインストール前に書き出してください。"
+    ],
+    "local-files": [
+      "保存先はどこですか？",
+      "パソコンでは選択したフォルダ、モバイルではアプリ内です。ノートは Bo Markdown のサーバーに送信されません。"
+    ],
+    "math": [
+      "数式を書くには？",
+      "文中では $E=mc^2$ のように書きます。独立した式は前後の行に $$ を置いてプレビューします。"
+    ],
+    "mermaid": [
+      "Mermaid で図を書くには？",
+      "バッククォート3個と mermaid で始め、次の2行に flowchart TD と A[下書き] --> B[確認] を記入。バッククォート3個で閉じてプレビューします。"
+    ],
+    "web-demo": [
+      "デモの入力は保存されますか？",
+      "保存されません。再読み込み、リセット、言語変更の前にコピーしてください。数式や図はアプリで使えます。"
+    ],
+    "file-compatibility": [
+      "他のエディタでも開けますか？",
+      "はい。.md はプレーンテキストです。表や数式、図の表示はアプリにより異なります。"
+    ]
+  },
+  "support": [
+    [
+      "はじめに",
+      "Welcome to Bo Markdown に例があります。Windows 2.2.2 は旧名 Markdown Editor で、一部の操作が異なります。"
+    ],
+    [
+      "読み込みとバックアップ",
+      "パソコンではファイルメニューから開きます。スマホではコピーを読み込み、アプリ削除前に共有または書き出してください。"
+    ],
+    [
+      "図が表示されない場合",
+      "プレビューに切り替え、mermaid ブロックの開始と終了の記号、構文を確認してください。"
+    ],
+    [
+      "問題を報告",
+      "GitHub Issues で OS、バージョン、再現手順をお知らせください。公開されるため個人情報や秘密鍵、私的なノートは除いてください。"
+    ]
+  ],
+  "privacy": [
+    [
+      "文書",
+      "アカウントは不要です。ノートは当社のサーバーに送信されません。下書き、パス、履歴やモバイルのコピーは端末に保存されます。"
+    ],
+    [
+      "保存とバックアップ",
+      "ファイルや設定は変更または削除まで残ります。OS や外部サービスが別途バックアップする場合があります。元のファイルを削除しても履歴が残る場合があります。"
+    ],
+    [
+      "ウェブサイト",
+      "デモはブラウザ内で処理し、広告、アクセス解析、追跡 Cookie は使用しません。ホストは運用と保護のため IP、ブラウザ、要求パスを処理する場合があります。"
+    ],
+    [
+      "外部サービス",
+      "リンクや外部画像により通信が発生します。GitHub のダウンロード、公開の報告、ファイルサービスには各社の方針が適用されます。"
+    ],
+    [
+      "データ管理",
+      "削除前に書き出し、端末のファイル管理機能で削除できます。公開の質問には機密情報を含めないでください。"
+    ]
+  ],
+  "terms": [
+    [
+      "適用範囲",
+      "本規約はサイト、デモ、ダウンロードに適用されます。法令と他者の権利を尊重してください。"
+    ],
+    [
+      "著作物",
+      "権利は作成者に帰属します。開く、編集、共有、公開する内容は利用者の責任です。バックアップと出力結果の確認をお願いします。"
+    ],
+    [
+      "ライセンス",
+      "本プロジェクトは MIT ライセンスです。同梱物には各ライセンスが適用され、その権利は本規約で制限されません。"
+    ],
+    [
+      "提供状況",
+      "機能は環境とバージョンで異なり、公開予定日は保証されません。外部サイトやストアには別の規約があります。"
+    ],
+    [
+      "制限",
+      "現状のまま提供し、継続稼働、正確な表示、復旧は保証できません。法律上放棄できない権利は保護されます。"
+    ],
+    [
+      "変更と連絡",
+      "製品の変更に伴い規約を更新する場合があります。更新日は上部に記載しています。ご質問は GitHub Issues へ。"
+    ]
+  ]
+}

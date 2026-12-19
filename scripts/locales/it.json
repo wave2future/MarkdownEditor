@@ -1,0 +1,174 @@
+{
+  "ui": {
+    "Download": "Scarica",
+    "Support": "Assistenza",
+    "Terms of Service": "Termini di servizio",
+    "Privacy Policy": "Privacy",
+    "Features": "Funzioni",
+    "FAQ": "FAQ",
+    "Edit": "Modifica",
+    "Split": "Dividi",
+    "Preview": "Anteprima",
+    "Get Bo Markdown": "Scarica",
+    "Try the editor": "Prova",
+    "Stargazing.md": "Stelle.md",
+    "Markdown source": "Sorgente Markdown",
+    "Reset example": "Ripristina",
+    "Interactive demo · Changes are temporary": "Demo senza salvataggio",
+    "characters": "caratteri",
+    "Edit and preview": "Scrivi e rileggi",
+    "Draw with text": "Disegna con il testo",
+    "Keep the original": "Conserva l’originale",
+    "From rough notes to a finished page.": "Dagli appunti al documento finale.",
+    "GitHub Release": "Vai a GitHub",
+    "Download APK": "Scarica APK",
+    "Coming soon": "In arrivo",
+    "Choose your device.": "Scegli il dispositivo",
+    "Android release notes": "Novità per Android",
+    "Verify the APK": "Verifica APK",
+    "Need a hand?": "Serve aiuto?",
+    "Visit support": "Vai all’assistenza",
+    "Frequently asked questions": "Domande frequenti",
+    "See all questions": "Tutte le domande",
+    "Writing and exporting": "Scrittura ed esportazione",
+    "Downloads and local files": "Download e file",
+    "Formatting and compatibility": "Formattazione e compatibilità",
+    "Downloads": "Download",
+    "Markdown editor FAQ": "Domande sull’editor Markdown",
+    "Open GitHub Issues": "Apri GitHub Issues",
+    "Updated December 19, 2026": "Aggiornato il 19 dicembre 2026",
+    "Language": "Lingua",
+    "card": "Scrittura offline, formule e diagrammi",
+    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "Scrivi in testo semplice, visualizza formule e diagrammi e conserva i file Markdown sul dispositivo.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Scrivi in Markdown.<br><em>Guarda il risultato.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Sul computer affianca sorgente e anteprima. Sul telefono tocca l’anteprima per leggere.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Le versioni attuali mostrano i diagrammi Mermaid e le formule KaTeX anche offline.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Conserva i file .md. Esporta in PDF o HTML dal computer e condividi copie Markdown dal telefono.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Pubblicato come Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Da Android 8.0",
+    "Mac App Store submission pending": "Invio al Mac App Store in attesa",
+    "App Store submission pending": "Invio all’App Store in attesa",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Scopri come aprire file, salvare copie e risolvere problemi di anteprima.",
+    "Offline Markdown editor for notes, math and diagrams": "Editor Markdown offline con formule e diagrammi",
+    "Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.": "Scrivi offline con Bo Markdown, KaTeX e Mermaid. Prova la demo o scarica il programma per Windows o l’APK Android.",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Risposte su download, file locali, esportazione PDF, formule e diagrammi.",
+    "Bo Markdown local Markdown editor": "Editor locale Bo Markdown",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Sopra le nuvole\n\nUna guida per **osservare le stelle** dalla vetta.\n\n## Cosa portare\n\n- [x] Giacca pesante\n- [x] Binocolo\n- [ ] Torcia rossa\n\n> Lascia che gli occhi si abituino al buio."
+  },
+  "faq": {
+    "what-is-bo-markdown": [
+      "Cos’è Bo Markdown?",
+      "Un editor locale per scrivere e visualizzare file .md, come appunti, verbali e documenti tecnici."
+    ],
+    "offline": [
+      "Funziona offline senza account?",
+      "Sì, anche per formule e diagrammi. I link esterni e le immagini remote possono richiedere Internet."
+    ],
+    "sync": [
+      "Le note si sincronizzano?",
+      "Non automaticamente. Usa Export Markdown su Android o Condividi su iPhone e iPad. Apri la copia sull’altro dispositivo."
+    ],
+    "export": [
+      "Come esporto in PDF o HTML?",
+      "Scegli il formato nel menu File del computer. Conserva il file .md originale. Sul telefono puoi condividere una copia Markdown."
+    ],
+    "downloads": [
+      "Dove si scarica?",
+      "La sezione Download offre Windows e l’APK firmato per Android 8.0 o successivi. Le versioni Apple non sono ancora state inviate."
+    ],
+    "windows": [
+      "Quale file scelgo per Windows?",
+      "In Assets su GitHub scegli Markdown.Editor.Setup.2.2.2.Windows.exe. Lo ZIP contiene il codice sorgente."
+    ],
+    "android": [
+      "L’importazione su Android modifica l’originale?",
+      "No. Import a copy crea una copia del testo UTF-8 fino a 4 MiB. Esportala prima di disinstallare."
+    ],
+    "local-files": [
+      "Dove sono le mie note?",
+      "Nella cartella scelta sul computer o nell’app mobile. Le note non vengono inviate ai server di Bo Markdown."
+    ],
+    "math": [
+      "Come scrivo una formula?",
+      "Usa $E=mc^2$ nel testo oppure inserisci $$ su righe separate prima e dopo la formula. Apri l’anteprima."
+    ],
+    "mermaid": [
+      "Come creo un diagramma Mermaid?",
+      "Inizia con tre accenti gravi e mermaid. Scrivi flowchart TD e A[Bozza] --> B[Revisione] su due righe. Chiudi con tre accenti gravi e apri l’anteprima."
+    ],
+    "web-demo": [
+      "La demo salva il testo?",
+      "No. Copialo prima di ricaricare, ripristinare o cambiare lingua. Per formule e diagrammi usa l’app."
+    ],
+    "file-compatibility": [
+      "Posso usare altri editor?",
+      "Sì, .md è testo semplice. Tabelle, formule e diagrammi possono apparire diversi."
+    ]
+  },
+  "support": [
+    [
+      "Primi passi",
+      "Apri Welcome to Bo Markdown per gli esempi. Windows 2.2.2 usa il nome Markdown Editor e alcuni comandi diversi."
+    ],
+    [
+      "File e backup",
+      "Sul computer usa File → Apri. Sul telefono importa una copia ed esporta le note prima di disinstallare."
+    ],
+    [
+      "Anteprima",
+      "Se vedi il codice, controlla la modalità di anteprima, la sintassi e i delimitatori del blocco mermaid."
+    ],
+    [
+      "Segnala un problema",
+      "Indica sistema, versione e passaggi su GitHub Issues. I messaggi sono pubblici. Rimuovi dati personali, chiavi e note private."
+    ]
+  ],
+  "privacy": [
+    [
+      "Documenti",
+      "Nessun account richiesto. Le note non vengono inviate ai nostri server. Bozze, percorsi, cronologia e copie mobili possono restare sul dispositivo."
+    ],
+    [
+      "Conservazione",
+      "File e impostazioni restano fino a modifica o eliminazione. Il sistema o il fornitore può fare backup. La cronologia può restare dopo la rimozione dell’originale."
+    ],
+    [
+      "Sito e demo",
+      "Il browser elabora il testo senza pubblicità, analisi o cookie di tracciamento. L’hosting può trattare IP, browser e percorso richiesto per gestire e proteggere il sito."
+    ],
+    [
+      "Terze parti",
+      "Link e immagini esterne possono inviare richieste. GitHub e i servizi di archiviazione applicano le proprie informative a download, segnalazioni e file."
+    ],
+    [
+      "Le tue scelte",
+      "Esporta prima di cancellare i dati. Rimuovi i documenti dal gestore file. Non pubblicare dati sensibili."
+    ]
+  ],
+  "terms": [
+    [
+      "Ambito",
+      "I termini coprono sito, demo e download. Rispetta la legge e i diritti altrui."
+    ],
+    [
+      "I tuoi contenuti",
+      "Mantieni i diritti e rispondi dei contenuti aperti, modificati, condivisi e pubblicati. Fai backup e verifica le esportazioni."
+    ],
+    [
+      "Licenze",
+      "Il progetto dichiara la licenza MIT. I componenti mantengono le rispettive licenze e i diritti concessi."
+    ],
+    [
+      "Disponibilità",
+      "Le funzioni variano per piattaforma e versione. Le date di uscita non sono garantite. Store e terze parti hanno condizioni proprie."
+    ],
+    [
+      "Limiti",
+      "Servizio fornito così com’è, senza garanzia di continuità, resa perfetta o recupero. Restano i diritti inderogabili."
+    ],
+    [
+      "Modifiche",
+      "I termini possono cambiare con il prodotto. La data è indicata sopra. Per domande usa GitHub Issues."
+    ]
+  ]
+}

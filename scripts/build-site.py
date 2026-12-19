@@ -28,10 +28,18 @@ icons = {
 def icon(name):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icons[name]}"/></svg>'
 
-for zh in (False,True):
-    def t(en,cn): return cn if zh else en
-    home=t('/','/zh/')
-    lang=t('en','zh-Hans')
+scripts=Path(__file__).parent
+languages=json.loads((scripts/'languages.json').read_text(encoding='utf-8'))
+base_copy=json.loads((scripts/'site-copy.json').read_text(encoding='utf-8'))
+for lang,(home,native,locale) in languages.items():
+    zh=lang=='zh-Hans'
+    catalog=None if lang in ('en','zh-Hans') else json.loads(
+        (scripts/'locales'/f'{lang}.json').read_text(encoding='utf-8'))
+    def t(en,cn):
+        if catalog:
+            return catalog['ui'][en]
+        return cn if zh else en
+    guide.append('\n## '+native+'\n')
     download=t('Download','下载')
     support=t('Support','支持')
     terms=t('Terms of Service','服务条款')
@@ -39,28 +47,33 @@ for zh in (False,True):
     features=t('Features','产品功能')
     brand=f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="44" height="44" alt="">Bo Markdown</a>'
     faq=t('FAQ','常见问题')
-    items = [(row[0], *row[1+int(zh)]) for row in questions]
+    items = [(row[0], *(catalog['faq'][row[0]] if catalog else row[1+int(zh)])) for row in questions]
 
     def page(slug,title,desc,html):
         folder=out/home.strip('/')/slug
         folder.mkdir(parents=True,exist_ok=True)
         suffix=slug+'/' if slug else ''
-        other=t('/zh/','/')+suffix
+        choices=''.join(f'<a lang="{code}" hreflang="{code}" href="{path}{suffix}"'+
+                        (' aria-current="page"' if code==lang else '')+f'>{label}</a>'
+                        for code,(path,label,_) in languages.items())
+        picker=f'<details class="languages"><summary aria-label="{t("Language","语言")} · {native}">{icon("globe")}<span>{lang.upper()}</span></summary><div>{choices}</div></details>'
+        locales=''.join(f'<meta property="og:locale:alternate" content="{region}">' for _,_,region in languages.values() if region!=locale)
         demo=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','demo')) if not slug else ''
         url=origin+home+suffix
-        variants={'en':origin+'/'+suffix,'zh-Hans':origin+'/zh/'+suffix,'x-default':origin+'/'+suffix}
+        variants={code:origin+value[0]+suffix for code,value in languages.items()}
+        variants['x-default']=variants['en']
         alternates=''.join(f'<link rel="alternate" hreflang="{key}" href="{value}">' for key,value in variants.items())
         links=''.join(f'<xhtml:link rel="alternate" hreflang="{key}" href="{value}"/>' for key,value in variants.items())
         sitemap.append(f'<url><loc>{url}</loc>{links}</url>')
         guide.append(f'- [{title}]({url}): {desc}')
         heading=title+' · Bo Markdown' if slug else 'Bo Markdown — '+title
-        image=origin+'/assets/'+t('share','share-zh')+'.png'
+        image=origin+'/assets/'+('share' if home=='/' else 'share-'+home.strip('/'))+'.png'
         site_id=origin+'/#website'
         app_id=origin+'/#app'
         document={'@type':'FAQPage' if slug=='faq' else 'WebPage','@id':url+'#page',
                   'url':url,'name':heading,'description':desc,'inLanguage':lang,'isPartOf':{'@id':site_id}}
         graph=[{'@type':'WebSite','@id':site_id,'name':'Bo Markdown','url':origin+'/',
-                'inLanguage':['en','zh-Hans']},document]
+                'inLanguage':list(languages)},document]
         if not slug:
             document['mainEntity']={'@id':app_id}
             graph.append({'@type':'SoftwareApplication','@id':app_id,'name':'Bo Markdown',
@@ -86,7 +99,7 @@ for zh in (False,True):
 <link rel="canonical" href="{url}">{alternates}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bo Markdown">
-<meta property="og:locale" content="{t('en_US','zh_CN')}"><meta property="og:locale:alternate" content="{t('zh_CN','en_US')}">
+<meta property="og:locale" content="{locale}">{locales}
 <meta property="og:url" content="{url}"><meta property="og:title" content="{heading}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{t('Bo Markdown local Markdown editor','Bo Markdown 本地 Markdown 编辑器')}">
@@ -95,7 +108,7 @@ for zh in (False,True):
 <script type="application/ld+json">{schema}</script>
 <link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/assets/style.css">{demo}<script defer src="/assets/faq.js"></script>
 </head><body>
-<header><nav>{brand}<a class="wide" href="{home}#features">{features}</a><a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{other}" hreflang="{t('zh-Hans','en')}">{icon('globe')}{t('中文','EN')}</a><a class="btn" href="{home}#download">{download}</a></nav></header>
+<header><nav>{brand}<a class="wide" href="{home}#features">{features}</a><a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a>{picker}<a class="btn" href="{home}#download">{download}</a></nav></header>
 <main>{html}</main>
 <footer><div>{brand}<a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{home}terms/">{terms}</a><a href="{home}privacy/">{privacy}</a><a href="{repo}">GitHub {icon('arrow')}</a></div><small>© 2026 Bo Markdown</small></footer>
 </body></html>''',encoding='utf-8')
@@ -163,7 +176,7 @@ A field guide to **watching the stars** from the ridge.
          t('Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.',
            '了解 Bo Markdown 的各平台下载方式、离线使用、文件保存位置、Android 导入、PDF 导出、数学公式、Mermaid 流程图和文件兼容性。'),content)
     for slug,title in [('terms',terms),('privacy',privacy),('support',support)]:
-        data=json.loads((Path(__file__).parent/'site-copy.json').read_text())[slug][int(zh)]
+        data=catalog[slug] if catalog else base_copy[slug][int(zh)]
         content=f'<article class="doc"><a href="{home}">← Bo Markdown</a><h1>{title}</h1>'
         if slug!='support':content+=f'<small>{t("Updated December 19, 2026","更新于 2026 年 12 月 19 日")}</small>'
         for h,para in data:
@@ -182,3 +195,11 @@ guide+=['','## Official releases','',f'- [Windows 2.2.2, listed as Markdown Edit
         f'- [Android 1.0.0 for Android 8.0+]({repo}/releases/tag/android-v1.0.0)',
         f'- [Source and release history]({repo})','', 'The Mac App Store and iOS App Store versions are pending submission.']
 (out/'llms.txt').write_text('\n'.join(guide)+'\n',encoding='utf-8')
+
+not_found=out/'404.html'
+content='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex"><title>Page not found · Bo Markdown</title><link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/icon.png"></head>\n<body>'
+choices=' '.join(f'<a href="{route}" lang="{code}">{name}</a>' for code,(route,name,_) in languages.items())
+not_found.write_text(content+f'''<main class="doc"><img width="80" height="80" alt="Bo Markdown" src="/assets/icon.png">
+<h1>404 · Page not found</h1><p>The page may have moved. Choose a homepage to continue.</p>
+<div class="home-links">{choices}</div></main></body></html>
+''',encoding='utf-8')

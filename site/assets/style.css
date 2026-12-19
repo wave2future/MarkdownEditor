@@ -67,7 +67,7 @@ nav .btn{font-size:13px;padding:7px 11px;border-radius:9px}
 .wrap h2{margin-bottom:32px}.platforms article{padding:18px;flex-wrap:wrap;gap:12px}.platforms article div{width:calc(100% - 60px)}.platforms a,.platforms span{margin-left:56px}.verify{gap:12px}
 footer>div{gap:14px 20px}footer .brand{width:100%}footer a{font-size:13px}
 }
-@media(max-width:470px){nav{gap:12px}nav a:nth-child(3){display:none}.status span{font-size:10px}.actions .btn{padding:11px 12px}.bar b svg{display:none}}
+@media(max-width:470px){nav{gap:12px}nav > a:nth-child(3){display:none}.status span{font-size:10px}.actions .btn{padding:11px 12px}.bar b svg{display:none}}
 @media(max-width:360px){nav svg,.status>span{display:none}.actions{flex-wrap:wrap}.bar button{padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}}
 .faq.wrap{max-width:850px;padding-top:0}
@@ -81,5 +81,28 @@ footer>div{gap:14px 20px}footer .brand{width:100%}footer a{font-size:13px}
 .faq summary:hover,.faq details[open] summary,.faq>a,.doc h1+a{color:var(--blue)}
 .faq details p{padding:0 24px 22px 0;color:var(--muted);overflow-wrap:anywhere}
 .faq details+a{display:inline-block;margin-top:24px;font-weight:600}
-@media(max-width:550px){nav a[href$="support/"]{display:none}nav a:nth-child(3){display:inline-flex}nav{gap:11px}}
-@media(max-width:395px){nav a:nth-child(3){display:none}}
+@media(max-width:550px){nav a[href$="support/"]{display:none}nav > a:nth-child(3){display:inline-flex}nav{gap:11px}}
+@media(max-width:395px){nav > a:nth-child(3){display:none}}
+
+/* Language menu and long labels */
+.languages{position:relative;z-index:5;flex:none}
+.languages summary{display:flex;align-items:center;gap:6px;list-style:none;font-size:13px;font-weight:600;min-height:42px}
+.languages summary::-webkit-details-marker{display:none}
+.languages summary:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin:-3px 3px 0 1px}
+.languages>div{position:absolute;right:0;top:100%;width:218px;max-height:70vh;overflow:auto;padding:8px;background:white;border:1px solid var(--line);box-shadow:0 12px 40px #14235c20;border-radius:14px}
+.languages a{display:flex;justify-content:space-between;padding:9px 13px;border-radius:8px}
+.languages a:hover,.languages [aria-current]{color:var(--blue);background:#edf2ff}
+.languages [aria-current]:after{content:'✓'}
+.hero h1{max-width:96%;margin:auto;text-wrap:balance}
+.doc,.features,.platforms,footer,.wrap h2{overflow-wrap:anywhere}
+.features article,.platforms article div{min-width:0}
+.platforms a,.platforms span{flex-shrink:0}
+.bar b{white-space:nowrap}
+:lang(ko){word-break:keep-all}
+@media(max-width:1000px){nav{gap:17px}.bar b{left:32%}}
+@media(max-width:870px){nav .wide{display:none}.bar b{left:30%}}
+@media(max-width:760px){nav a[href$="support/"]{display:none}.bar b{overflow:hidden;white-space:normal;line-height:1.15;overflow-wrap:anywhere}.bar button{white-space:nowrap}.hero h1{font-size:clamp(30px,8vw,52px)}.actions{flex-wrap:wrap}}
+@media(max-width:620px){nav a[href$="faq/"]{display:none}.languages span{display:none}.languages svg{display:block;width:20px;height:20px}.languages>div{right:-60px}nav{gap:14px}.status>span{line-height:1.15;text-align:right}.status button{flex:none}}
+@media(max-width:450px){nav{width:94%;gap:9px}.brand{font-size:16px}.brand img{width:31px;height:31px}nav .btn{font-size:12px;padding:8px}.languages>div{right:-44px}.bar button{padding:5px 7px;font-size:12px}.bar b{font-size:12px}.status>span{display:none}.hero h1{overflow-wrap:anywhere}}
+@media(max-width:365px){nav .btn{font-size:11px;padding:7px 5px}.brand{font-size:15px}.brand img{width:28px;height:28px}.languages summary:after{display:none}.bar b{display:none}.bar{justify-content:center}}
+.home-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;color:var(--blue)}
