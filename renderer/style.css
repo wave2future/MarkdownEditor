@@ -587,3 +587,19 @@ body.dragging #preview { pointer-events: none; }
 /* 行间公式横向滚动，避免长公式撑破布局；行内公式跟随正文字号 */
 .markdown-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .markdown-body .math-error { color: #cf222e; }
+
+#workspace { display:flex; flex:1; min-height:0; flex-direction:column; }
+#workspace.vertical { flex-direction:row; }
+#main { min-width:0; }
+#tabbar[hidden], #tabbar[hidden] + #files-grip { display:none; }
+.vertical #files-grip { flex:0 0 5px; background:var(--bg-secondary); cursor:col-resize; touch-action:none; border-right:1px solid var(--border); }
+.vertical #files-grip:hover { background:var(--accent); }
+.vertical #tabbar { flex:0 0 min(var(--files-width),42vw); flex-direction:column; overflow:auto; padding:8px 4px 8px 8px; gap:4px; }
+.vertical .tab { flex:none; max-width:none; padding:10px; border-radius:8px; border-bottom:1px solid transparent; }
+.vertical .tab.active { border-color:var(--border); }
+.file-info { flex:1; min-width:0; }
+.file-info > * { display:block; overflow:hidden; text-overflow:ellipsis; }
+.file-info .tab-name { color:var(--text); font-weight:600; font-size:14px; }
+.file-info small { margin-top:5px; color:var(--text-muted); font-size:12px; }
+.file-info small:last-child { font-size:11px; }
+.vertical .tab-add { flex:none; align-self:center; }

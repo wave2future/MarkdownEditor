@@ -884,6 +884,7 @@ function applyEditorSettings() {
 }
 
 function openSettings() {
+  layoutSelect.value = fileLayout;
   settingLineNumbers.checked = editorSettings.lineNumbers;
   settingLineWrapping.checked = editorSettings.lineWrapping;
   settingAutoSave.checked = autoSaveEnabled;
@@ -900,6 +901,13 @@ function closeSettings() {
 }
 
 function saveSettings() {
+  if (fileLayout !== layoutSelect.value) {
+    fileLayout = layoutSelect.value;
+    localStorage.setItem('fileLayout', fileLayout);
+    localStorage.removeItem('filesHidden');
+    applyFileLayout();
+    renderTabs();
+  }
   editorSettings = {
     lineNumbers: settingLineNumbers.checked,
     lineWrapping: settingLineWrapping.checked,
@@ -1070,7 +1078,81 @@ function removeTab(index) {
   scheduleSessionSave();
 }
 
+const workspace = document.getElementById('workspace');
+const layoutSelect = document.getElementById('file-layout');
+const toggleFiles = document.getElementById('toggle-files');
+const filesGrip = document.getElementById('files-grip');
+let fileLayout = localStorage.getItem('fileLayout') === 'horizontal' ? 'horizontal' : 'vertical';
+
+function applyFileLayout() {
+  const vertical = fileLayout === 'vertical';
+  workspace.classList.toggle('vertical', vertical);
+  toggleFiles.style.display = vertical ? '' : 'none';
+  tabbar.hidden = vertical && localStorage.getItem('filesHidden') === 'true';
+  toggleFiles.setAttribute('aria-expanded', String(!tabbar.hidden));
+  cm.refresh();
+}
+
+toggleFiles.onclick = () => {
+  localStorage.setItem('filesHidden', String(!tabbar.hidden));
+  applyFileLayout();
+  tabbar.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
+};
+filesGrip.onpointerdown = event => filesGrip.setPointerCapture(event.pointerId);
+filesGrip.onpointermove = event => {
+  if (!filesGrip.hasPointerCapture(event.pointerId)) return;
+  const width = Math.max(160, Math.min(480, event.clientX, innerWidth * .42));
+  workspace.style.setProperty('--files-width', width + 'px');
+  cm.refresh();
+};
+filesGrip.onlostpointercapture = () => localStorage.setItem('filesWidth', String(tabbar.offsetWidth));
+workspace.style.setProperty('--files-width', (Number(localStorage.getItem('filesWidth')) || 244) + 'px');
+applyFileLayout();
+
+function fileDetails(tab, name) {
+  const lines = tab.doc.getRange({line: 0, ch: 0}, {line: Math.min(20, tab.doc.lastLine()), ch: 512})
+    .slice(0, 2048).split('\n').map(line => line.trim()).filter(Boolean);
+  const heading = lines[0]?.match(/^#{1,6}\s+(.+)/);
+  if (heading) {
+    lines.shift();
+    name.textContent = (tab.dirty ? '• ' : '') + heading[1];
+  }
+  const summary = document.createElement('small');
+  summary.textContent = lines.join(' ').slice(0, 180);
+  const date = document.createElement('small');
+  const path = tab.filePath;
+  if (path && !tab.modified) {
+    tab.modified = Date.now();
+    const initial = tab.modified;
+    window.api.modified(path).then(value => {
+      if (value && path === tab.filePath && tab.modified === initial) {
+        tab.modified = value;
+        renderTabs();
+      }
+    });
+  }
+  tab.modified ||= Date.now();
+  date.textContent = new Date(tab.modified).toLocaleDateString(lang);
+  const info = document.createElement('div');
+  info.className = 'file-info';
+  if (heading) date.textContent += ' · ' + docName(tab);
+  info.append(name, summary, date);
+  return info;
+}
+
 function renderTabs() {
+  const label = { en: 'Document layout', zh: '文档布局', 'zh-TW': '文件配置', ja: '文書の配置', fr: 'Disposition des documents', ko: '문서 배치', de: 'Dokumentanordnung' }[lang] || 'Document layout';
+  document.getElementById('layout-label').textContent = label;
+  toggleFiles.title = L().menu.tabs;
+  if (lang.startsWith('zh')) {
+    layoutSelect.options[0].text = 'Vertical · 左侧栏';
+    layoutSelect.options[1].text = 'Horizontal · 顶部标签';
+  } else {
+    layoutSelect.options[0].text = 'Vertical';
+    layoutSelect.options[1].text = 'Horizontal';
+  }
+  const scroll = tabbar.scrollTop;
+  const horizontalScroll = tabbar.scrollLeft;
   tabbar.innerHTML = '';
   tabs.forEach((tab, i) => {
     const el = document.createElement('div');
@@ -1080,7 +1162,7 @@ function renderTabs() {
     const name = document.createElement('span');
     name.className = 'tab-name';
     name.textContent = (tab.dirty ? '• ' : '') + docName(tab);
-    el.appendChild(name);
+    el.appendChild(fileLayout === 'vertical' ? fileDetails(tab, name) : name);
 
     const close = document.createElement('button');
     close.className = 'tab-close';
@@ -1102,6 +1184,8 @@ function renderTabs() {
   add.title = L().ui.new;
   add.addEventListener('click', newFile);
   tabbar.appendChild(add);
+  tabbar.scrollTop = scroll;
+  tabbar.scrollLeft = horizontalScroll;
 }
 
 async function restorePreviousSession() {
@@ -1136,6 +1220,7 @@ cm.on('change', () => {
   if (!tab) return;
   clearTimeout(renderTimer);
   renderTimer = setTimeout(render, 120);
+  tab.modified = Date.now();
   setTabDirty(tab, tab.missing || tab.doc.getValue() !== tab.savedContent);
   scheduleAutoSave(tab);
   if (!findBar.hidden) {

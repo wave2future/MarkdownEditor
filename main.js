@@ -757,6 +757,11 @@ ipcMain.handle('file:open', async (event) => {
 });
 
 // 读取指定路径，用于拖放打开和恢复已关闭的标签页。
+ipcMain.handle('file:modified', async (event, filePath) => {
+  if (!isTrustedSender(event)) return null;
+  try { return (await fs.stat(filePath)).mtimeMs; } catch { return null; }
+});
+
 ipcMain.handle('file:read', async (event, filePath) => {
   if (!isTrustedSender(event)) return null;
   try {

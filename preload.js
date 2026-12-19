@@ -29,6 +29,7 @@ hljs.registerLanguage('bash', (highlighter) => {
 
 contextBridge.exposeInMainWorld('api', {
   openFile: () => ipcRenderer.invoke('file:open'),
+  modified: (filePath) => ipcRenderer.invoke('file:modified', filePath),
   readFile: (filePath) => ipcRenderer.invoke('file:read', filePath),
   locateFile: (originalPath) => ipcRenderer.invoke('file:locate', originalPath),
   // Electron 32+ 移除了 File.path，拖放的文件路径要通过 webUtils 获取（必须在 preload 调用）
