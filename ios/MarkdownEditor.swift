@@ -125,6 +125,9 @@ struct LibraryView: View {
                 try refresh()
                 let selected = files.first { $0.lastPathComponent == lastFile }
                 try open(lastFile == welcomeURL.lastPathComponent ? welcomeURL : (selected ?? files.first ?? welcomeURL))
+                #if targetEnvironment(simulator)
+                editing = ProcessInfo.processInfo.arguments.contains("-OpenEditor")
+                #endif
             }
         }
         .onChange(of: phase) { _, value in

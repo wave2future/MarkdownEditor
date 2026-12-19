@@ -10,3 +10,4 @@ cp renderer/Welcome.md ios/preview.html renderer/markdown.js renderer/export.css
 cp node_modules/katex/dist/fonts/*.woff2 "$dest/fonts/"
 cp node_modules/katex/LICENSE "$dest/KaTeX-LICENSE"
 cp node_modules/marked/LICENSE "$dest/Marked-LICENSE"
+cp -R ios/Resources/*.lproj "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
