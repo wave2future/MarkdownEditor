@@ -108,6 +108,7 @@ function sessionSnapshot() {
     version: 1,
     activeIndex,
     tabs: tabs.map((tab) => ({
+      autoName: tab.autoName,
       filePath: tab.filePath,
       content: tab.doc.getValue(),
       savedContent: tab.savedContent,
@@ -139,6 +140,7 @@ function scheduleAutoSave(tab) {
       }
       tab.format = documentFormat(result.format);
       tab.savedContent = content;
+      await followTitle(tab);
       setTabDirty(tab, tab.doc.getValue() !== content);
     } catch {
       // 常规保存错误由下一次手动保存或自动保存重试处理。
@@ -718,9 +720,36 @@ preview.addEventListener('click', (e) => {
 
 // ---- 国际化 ----
 
+function firstLineName(tab) {
+  const line = tab.doc.getLine(0).replace(/!?(?:\[([^\]]*)\])\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{M}\p{N}\s]/gu, '').trim().replace(/\s+/g, ' ');
+  let name = '';
+  let bytes = 0;
+  const encoder = new TextEncoder();
+  for (const ch of line) {
+    bytes += encoder.encode(ch).length;
+    if (bytes > 220) break;
+    name += ch;
+  }
+  return name.trim();
+}
+
+async function followTitle(tab) {
+  if (!tab.autoName || !tab.filePath || tab.filePath === welcomePath || !tabs.includes(tab)) return;
+  const name = firstLineName(tab);
+  if (!name || docName(tab) === name + '.md') return;
+  const source = tab.filePath;
+  const target = await window.api.renameFile(source, name, true);
+  if (target && tab.filePath === source) {
+    tab.filePath = target;
+    if (tab === activeTab()) setDocBaseUrl(target);
+    await persistSessionNow();
+  }
+}
+
 function docName(tab) {
   const t = tab || activeTab();
-  if (!t || !t.filePath) return L().ui.untitled;
+  if (!t || !t.filePath) return (t && firstLineName(t)) || L().ui.untitled;
   return t.filePath.split(/[\\/]/).pop();
 }
 
@@ -1113,10 +1142,10 @@ applyFileLayout();
 function fileDetails(tab, name) {
   const lines = tab.doc.getRange({line: 0, ch: 0}, {line: Math.min(20, tab.doc.lastLine()), ch: 512})
     .slice(0, 2048).split('\n').map(line => line.trim()).filter(Boolean);
-  const heading = lines[0]?.match(/^#{1,6}\s+(.+)/);
+  const heading = lines[0]?.match(/^#{1,6}\s*(.+)/);
   if (heading) {
     lines.shift();
-    name.textContent = (tab.dirty ? '• ' : '') + heading[1];
+    name.textContent = (tab.dirty ? '• ' : '') + (firstLineName(tab) || heading[1]);
   }
   const summary = document.createElement('small');
   summary.textContent = lines.join(' ').slice(0, 180);
@@ -1164,6 +1193,7 @@ async function fileMenu(event, tab) {
   clearTimeout(autoSaveTimers.get(tab.id));
   const target = await window.api.renameFile(source, input.value.trim());
   if (target) {
+    tab.autoName = false;
     tab.filePath = target;
     tab.missing = false;
     if (activeTab() === tab) {
@@ -1174,6 +1204,14 @@ async function fileMenu(event, tab) {
     await persistSessionNow();
   }
   scheduleAutoSave(tab);
+}
+
+let welcomePath;
+async function openWelcome() {
+  const index = tabs.findIndex(tab => tab.filePath === welcomePath);
+  if (index >= 0) return activateTab(index);
+  const doc = await window.api.openWelcome();
+  openInNewTab(doc.filePath, doc.content, doc.format);
 }
 
 function renderTabs() {
@@ -1193,6 +1231,7 @@ function renderTabs() {
   const rows = tabs.map((tab, i) => ({ tab, i }));
   if (fileLayout === 'vertical') rows.sort((a, b) => (b.tab.modified || 0) - (a.tab.modified || 0));
   rows.forEach(({ tab, i }) => {
+    if (fileLayout === 'vertical' && welcomePath && tab.filePath === welcomePath) return;
     const el = document.createElement('div');
     el.className = 'tab' + (i === activeIndex ? ' active' : '');
     el.addEventListener('contextmenu', event => fileMenu(event, tab));
@@ -1223,25 +1262,40 @@ function renderTabs() {
   add.title = L().ui.new;
   add.addEventListener('click', newFile);
   tabbar.appendChild(add);
+  if (fileLayout === 'vertical') {
+    const welcome = document.createElement('button');
+    const tab = tabs.find(item => item.filePath === welcomePath);
+    welcome.className = 'welcome-link' + (tab && tab === activeTab() ? ' active' : '');
+    welcome.textContent = (tab?.dirty ? '• ' : '') + 'Welcome to Bo Markdown';
+    welcome.onclick = () => openWelcome().catch(error => flashStatus(error.message));
+    if (tab) welcome.oncontextmenu = event => fileMenu(event, tab);
+    tabbar.appendChild(welcome);
+  }
   tabbar.scrollTop = scroll;
   tabbar.scrollLeft = horizontalScroll;
 }
 
 async function restorePreviousSession() {
   const session = await window.api.loadSession();
+  welcomePath = session?.welcomePath;
+  if (session?.firstRun) {
+    await openWelcome();
+    return true;
+  }
   if (!session || !Array.isArray(session.tabs) || session.tabs.length === 0) return false;
 
   restoringSession = true;
   tabs = [];
   activeIndex = -1;
   for (const savedTab of session.tabs) {
-    createTab(
+    const restored = createTab(
       savedTab.filePath || null,
       typeof savedTab.content === 'string' ? savedTab.content : '',
       typeof savedTab.savedContent === 'string' ? savedTab.savedContent : '',
       !!savedTab.dirty,
       savedTab.format
     );
+    restored.autoName = savedTab.autoName;
   }
   restoringSession = false;
 
@@ -1293,15 +1347,17 @@ async function saveFile() {
   const tab = activeTab();
   if (!tab) return false;
   if (tab.filePath) {
-    const result = await window.api.saveFile(tab.filePath, tab.doc.getValue(), tab.format);
+    const content = tab.doc.getValue();
+    const result = await window.api.saveFile(tab.filePath, content, tab.format);
     if (!result?.ok) {
       flashStatus(L().ui.saveFailed.replace('{error}', result?.error || 'Unknown error'));
       return false;
     }
     tab.format = documentFormat(result.format);
     tab.missing = false;
-    tab.savedContent = tab.doc.getValue();
-    setTabDirty(tab, false);
+    tab.savedContent = content;
+    await followTitle(tab);
+    setTabDirty(tab, tab.doc.getValue() !== tab.savedContent);
     flashStatus(L().ui.saved);
     return true;
   }
@@ -1311,18 +1367,21 @@ async function saveFile() {
 async function saveFileAs() {
   const tab = activeTab();
   if (!tab) return false;
-  const result = await window.api.saveFileAs(tab.doc.getValue(), tab.filePath || `${L().ui.untitled}.md`, tab.format);
+  const suggested = `${docName(tab)}.md`;
+  const content = tab.doc.getValue();
+  const result = await window.api.saveFileAs(content, tab.filePath || suggested, tab.format);
   if (!result) return false;
   if (result.error) {
     flashStatus(L().ui.saveFailed.replace('{error}', result.error));
     return false;
   }
+  tab.autoName = !tab.filePath && result.filePath.split(/[\\/]/).pop() === suggested;
   tab.filePath = result.filePath;
   tab.format = documentFormat(result.format);
   tab.missing = false;
   setDocBaseUrl(result.filePath);
-  tab.savedContent = tab.doc.getValue();
-  setTabDirty(tab, false);
+  tab.savedContent = content;
+  setTabDirty(tab, tab.doc.getValue() !== content);
   updateStatus();
   flashStatus(L().ui.saved);
   return true;
@@ -1790,4 +1849,8 @@ initialize().catch(() => {
   if (tabs.length === 0) newFile();
   applyLang();
   window.api.sessionReady();
+}).finally(() => {
+  const launch = document.getElementById('launch');
+  launch.addEventListener('animationend', () => launch.remove(), { once: true });
+  setTimeout(() => launch.classList.add('ready'), Math.max(0, 450 - performance.now()));
 });

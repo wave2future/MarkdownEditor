@@ -607,3 +607,12 @@ body.dragging #preview { pointer-events: none; }
 #rename-dialog { margin:auto; color:var(--text); border:1px solid var(--border); }
 #rename-dialog::backdrop { background:#0005; }
 #rename-dialog input { margin-top:10px; width:100%; padding:8px; background:var(--bg); color:inherit; border:1px solid var(--border); border-radius:5px; }
+
+#launch { position:fixed; inset:0; z-index:1000; display:grid; place-content:center; justify-items:center; gap:10px; background:var(--bg); font-size:24px; letter-spacing:-.6px; pointer-events:none; }
+#launch img { width:128px; height:128px; }
+#launch.ready { animation: launch-out .2s ease-out forwards; }
+@keyframes launch-out { to { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { #launch.ready { display:none; } }
+.welcome-link { position:sticky; bottom:0; flex:none; margin-top:auto; text-align:left; padding:14px 10px; border:none; border-top:1px solid var(--border); background:var(--bg-secondary); color:var(--text); font-weight:600; cursor:pointer; }
+.welcome-link:hover, .welcome-link.active { background:var(--bg); color:var(--accent); }
+.vertical #tabbar { scroll-padding-bottom:60px; }

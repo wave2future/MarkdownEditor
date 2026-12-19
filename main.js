@@ -133,6 +133,7 @@ function sanitizeSession(value) {
         ? tab.savedContent
         : (dirty ? '' : content),
       format: normalizeFormat(tab?.format),
+      autoName: tab?.autoName === true,
       dirty
     };
   });
@@ -640,18 +641,28 @@ ipcMain.on('settings:lang', (event, lang) => {
   }
 });
 
-ipcMain.handle('session:load', async (event) => {
-  if (BrowserWindow.fromWebContents(event.sender) !== mainWindow) return null;
-  const session = await loadSession();
-  if (session || recentFiles.length || require('fs').existsSync(sessionStorePath())) return session;
-  const filePath = path.join(app.getPath('userData'), 'Welcome to Bo Markdown.md');
+const welcomePath = () => path.join(app.getPath('userData'), 'Welcome to Bo Markdown.md');
+
+ipcMain.handle('welcome:open', async event => {
+  if (!isTrustedSender(event)) return null;
+  const filePath = welcomePath();
   try {
-    const content = await fs.readFile(path.join(__dirname, 'renderer', 'Welcome.md'), 'utf8');
+    const content = await fs.readFile(path.join(__dirname, 'renderer', 'Welcome.md'));
     await fs.writeFile(filePath, content, { flag: 'wx' });
-    return sanitizeSession({ tabs: [{ filePath, content }] });
-  } catch {
-    return null;
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
   }
+  return { filePath, ...await readDocument(filePath) };
+});
+
+ipcMain.handle('session:load', async event => {
+  if (!isTrustedSender(event)) return null;
+  const session = await loadSession();
+  return {
+    ...session,
+    welcomePath: welcomePath(),
+    firstRun: !session && !recentFiles.length && !require('fs').existsSync(sessionStorePath())
+  };
 });
 
 ipcMain.handle('session:save', (event, session) => {
@@ -686,17 +697,26 @@ ipcMain.handle('sidebar:menu', (event, filePath) => {
   });
 });
 
-ipcMain.handle('sidebar:rename', async (event, source, name) => {
+ipcMain.handle('sidebar:rename', async (event, source, name, automatic) => {
   if (!isTrustedSender(event) || !path.isAbsolute(source) || !MD_EXTS.includes(path.extname(source).toLowerCase())) return null;
   if (!name || /^[.]|[\\/:\x00-\x1f]/.test(name)) return null;
   const ext = path.extname(source);
-  const target = path.join(path.dirname(source), name.toLowerCase().endsWith(ext.toLowerCase()) ? name : name + ext);
+  let target = path.join(path.dirname(source), name.toLowerCase().endsWith(ext.toLowerCase()) ? name : name + ext);
   if (target === source) return source;
   if (filesBeingSaved.has(source)) return null;
   filesBeingSaved.add(source);
   try {
     // Exclusive creation protects existing files even if another process creates the target.
-    await fs.link(source, target);
+    for (let suffix = 2; ; suffix++) {
+      try {
+        await fs.link(source, target);
+        break;
+      } catch (error) {
+        if (!automatic || error.code !== 'EEXIST') throw error;
+        target = path.join(path.dirname(source), name + ' ' + suffix + ext);
+        if (target === source) return source;
+      }
+    }
     try {
       await fs.unlink(source);
     } catch (err) {
