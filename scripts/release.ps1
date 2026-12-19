@@ -41,7 +41,7 @@ Set-Location $root
 # ---- Version and artifact paths ----
 $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
 $tag = "v$version"
-$assetName = "Markdown.Editor.Setup.$version.Windows.exe"   # matches build.nsis.artifactName
+$assetName = "Bo.Markdown.Setup.$version.Windows.exe"   # matches build.nsis.artifactName
 $installer = Join-Path $root "dist\$assetName"
 Write-Host "Releasing $tag" -ForegroundColor Cyan
 
@@ -66,7 +66,7 @@ Write-Host ("Installer: {0} ({1} MB)" -f $installer, [math]::Round((Get-Item $in
 # ---- Create and push the tag (skip if it already exists) ----
 git rev-parse -q --verify "refs/tags/$tag" *> $null
 if ($LASTEXITCODE -ne 0) {
-  Invoke-Git tag -a $tag -m "Markdown Editor $tag"
+  Invoke-Git tag -a $tag -m "Bo Markdown $tag"
 }
 Invoke-Git push origin $tag
 
@@ -86,8 +86,8 @@ try {
 } catch {
   $body = @{
     tag_name   = $tag
-    name       = "Markdown Editor $tag"
-    body       = "Windows installer for Markdown Editor $tag.`n`nDefault install dir (per-user, selectable during setup): %LOCALAPPDATA%\Programs\Markdown Editor"
+    name       = "Bo Markdown $tag"
+    body       = "Windows installer for Bo Markdown $tag.`n`nDefault install dir (per-user, selectable during setup): %LOCALAPPDATA%\Programs\Bo Markdown"
     draft      = $false
     prerelease = $false
   } | ConvertTo-Json

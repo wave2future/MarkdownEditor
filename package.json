@@ -1,7 +1,7 @@
 {
   "name": "markdown-editor",
   "version": "2.2.2",
-  "description": "Simple and Elegant Markdown Editor",
+  "description": "Bo Markdown — Markdown editor",
   "main": "main.js",
   "license": "MIT",
   "scripts": {
@@ -14,7 +14,7 @@
   },
   "build": {
     "appId": "com.gg.markdowneditor",
-    "productName": "Markdown Editor",
+    "productName": "Bo Markdown",
     "fileAssociations": [
       {
         "ext": "md",
@@ -37,13 +37,13 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
-      "artifactName": "Markdown.Editor.Setup.${version}.Windows.${ext}"
+      "artifactName": "Bo.Markdown.Setup.${version}.Windows.${ext}"
     },
     "mac": {
       "category": "public.app-category.productivity",
       "target": "dmg",
       "icon": "build/icon.png",
-      "artifactName": "Markdown.Editor.${version}.Mac.${ext}"
+      "artifactName": "Bo.Markdown.${version}.Mac.${ext}"
     },
     "files": [
       "main.js",
