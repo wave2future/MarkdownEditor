@@ -742,7 +742,7 @@ function updateStatus() {
     .replace('{line}', cursor.line + 1)
     .replace('{column}', cursor.ch + 1) +
     (selected ? ui.selectedStats.replace('{selected}', selected) : '');
-  document.title = `${dirty ? '• ' : ''}${docName()} - Markdown Editor`;
+  document.title = `${dirty ? '• ' : ''}${docName()} - Bo Markdown`;
 }
 
 function applyLang() {
@@ -969,6 +969,7 @@ function setTabDirty(tab, value) {
 function createTab(filePath, content, savedContent = content, dirty = false, format = DEFAULT_DOCUMENT_FORMAT) {
   const tab = {
     id: ++tabSeq,
+    modified: filePath && !dirty ? null : Date.now(),
     filePath,
     doc: CodeMirror.Doc(content, 'markdown'),
     savedContent,
@@ -1140,6 +1141,41 @@ function fileDetails(tab, name) {
   return info;
 }
 
+async function fileMenu(event, tab) {
+  event.preventDefault();
+  const source = tab.filePath;
+  if (await window.api.sidebarMenu(source) !== 'rename' || !tabs.includes(tab)) return;
+  if (!source) {
+    activateTab(tabs.indexOf(tab));
+    return saveFileAs();
+  }
+  const dialog = document.getElementById('rename-dialog');
+  const input = dialog.querySelector('input');
+  dialog.querySelector('span').textContent = dialog.querySelector('.primary').textContent = L().menu.rename;
+  const cancel = dialog.querySelector('button');
+  cancel.textContent = L().ui.close;
+  cancel.onclick = () => dialog.close('');
+  dialog.returnValue = '';
+  input.value = docName(tab).replace(/\.[^.]+$/, '');
+  dialog.showModal();
+  input.select();
+  await new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }));
+  if (!dialog.returnValue || !input.value.trim() || !tabs.includes(tab) || tab.filePath !== source) return;
+  clearTimeout(autoSaveTimers.get(tab.id));
+  const target = await window.api.renameFile(source, input.value.trim());
+  if (target) {
+    tab.filePath = target;
+    tab.missing = false;
+    if (activeTab() === tab) {
+      setDocBaseUrl(target);
+      updateStatus();
+    }
+    renderTabs();
+    await persistSessionNow();
+  }
+  scheduleAutoSave(tab);
+}
+
 function renderTabs() {
   const label = { en: 'Document layout', zh: '文档布局', 'zh-TW': '文件配置', ja: '文書の配置', fr: 'Disposition des documents', ko: '문서 배치', de: 'Dokumentanordnung' }[lang] || 'Document layout';
   document.getElementById('layout-label').textContent = label;
@@ -1154,9 +1190,12 @@ function renderTabs() {
   const scroll = tabbar.scrollTop;
   const horizontalScroll = tabbar.scrollLeft;
   tabbar.innerHTML = '';
-  tabs.forEach((tab, i) => {
+  const rows = tabs.map((tab, i) => ({ tab, i }));
+  if (fileLayout === 'vertical') rows.sort((a, b) => (b.tab.modified || 0) - (a.tab.modified || 0));
+  rows.forEach(({ tab, i }) => {
     const el = document.createElement('div');
     el.className = 'tab' + (i === activeIndex ? ' active' : '');
+    el.addEventListener('contextmenu', event => fileMenu(event, tab));
     el.title = tab.filePath || docName(tab);
 
     const name = document.createElement('span');

@@ -50,6 +50,8 @@ contextBridge.exposeInMainWorld('api', {
   loadSession: () => ipcRenderer.invoke('session:load'),
   saveSession: (session) => ipcRenderer.invoke('session:save', session),
   sessionReady: () => ipcRenderer.send('session:ready'),
+  sidebarMenu: filePath => ipcRenderer.invoke('sidebar:menu', filePath),
+  renameFile: (source, name) => ipcRenderer.invoke('sidebar:rename', source, name),
   showEditorContextMenu: (state) => ipcRenderer.send('editor:show-context-menu', state),
   showPreviewContextMenu: (text) => ipcRenderer.send('preview:show-context-menu', text),
   writeClipboardText: (text) => ipcRenderer.send('clipboard:write-text', text),

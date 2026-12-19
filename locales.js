@@ -13,7 +13,7 @@ const LOCALES = {
       paste: 'Paste', selectAll: 'Select All', find: 'Find…', replace: 'Replace…', goToLine: 'Go to Line…',
       view: 'View', editOnly: 'Editor Only', split: 'Split', previewOnly: 'Preview Only',
       fullscreen: 'Toggle Full Screen', settings: 'Settings…',
-      showInFinder: 'Show in Finder', showInExplorer: 'Show in File Explorer', showInFileManager: 'Show in File Manager'
+      rename: 'Rename', showInFinder: 'Show in Finder', showInExplorer: 'Show in File Explorer', showInFileManager: 'Show in File Manager'
     },
     dialog: {
       unsaved: 'The document has unsaved changes. Save them?',
@@ -61,7 +61,7 @@ const LOCALES = {
       paste: '粘贴', selectAll: '全选', find: '查找…', replace: '替换…', goToLine: '转到行…',
       view: '视图', editOnly: '仅编辑', split: '分屏', previewOnly: '仅预览',
       fullscreen: '全屏', settings: '设置…',
-      showInFinder: '在访达中显示', showInExplorer: '在文件资源管理器中显示', showInFileManager: '在文件管理器中显示'
+      rename: '重命名', showInFinder: '在访达中显示', showInExplorer: '在文件资源管理器中显示', showInFileManager: '在文件管理器中显示'
     },
     dialog: {
       unsaved: '文档尚未保存，是否保存更改？',
@@ -109,7 +109,7 @@ const LOCALES = {
       paste: '貼上', selectAll: '全選', find: '尋找…', replace: '取代…', goToLine: '前往行…',
       view: '檢視', editOnly: '僅編輯器', split: '分割檢視', previewOnly: '僅預覽',
       fullscreen: '全螢幕', settings: '設定…',
-      showInFinder: '在 Finder 中顯示', showInExplorer: '在檔案總管中顯示', showInFileManager: '在檔案管理員中顯示'
+      rename: '重新命名', showInFinder: '在 Finder 中顯示', showInExplorer: '在檔案總管中顯示', showInFileManager: '在檔案管理員中顯示'
     },
     dialog: {
       unsaved: '文件有尚未儲存的變更。要儲存嗎？',
@@ -157,7 +157,7 @@ const LOCALES = {
       paste: '貼り付け', selectAll: 'すべて選択', find: '検索…', replace: '置換…', goToLine: '行へ移動…',
       view: '表示', editOnly: '編集のみ', split: '分割', previewOnly: 'プレビューのみ',
       fullscreen: '全画面表示', settings: '設定…',
-      showInFinder: 'Finder に表示', showInExplorer: 'エクスプローラーに表示', showInFileManager: 'ファイルマネージャーに表示'
+      rename: '名前を変更', showInFinder: 'Finder に表示', showInExplorer: 'エクスプローラーに表示', showInFileManager: 'ファイルマネージャーに表示'
     },
     dialog: {
       unsaved: '変更が保存されていません。保存しますか？',
@@ -205,7 +205,7 @@ const LOCALES = {
       paste: 'Coller', selectAll: 'Tout sélectionner', find: 'Rechercher…', replace: 'Remplacer…', goToLine: 'Atteindre la ligne…',
       view: 'Affichage', editOnly: 'Éditeur seul', split: 'Partagé', previewOnly: 'Aperçu seul',
       fullscreen: 'Plein écran', settings: 'Paramètres…',
-      showInFinder: 'Afficher dans le Finder', showInExplorer: 'Afficher dans l’Explorateur de fichiers',
+      rename: 'Renommer', showInFinder: 'Afficher dans le Finder', showInExplorer: 'Afficher dans l’Explorateur de fichiers',
       showInFileManager: 'Afficher dans le gestionnaire de fichiers'
     },
     dialog: {
@@ -254,7 +254,7 @@ const LOCALES = {
       paste: '붙여넣기', selectAll: '모두 선택', find: '찾기…', replace: '바꾸기…', goToLine: '줄로 이동…',
       view: '보기', editOnly: '편집만', split: '분할', previewOnly: '미리보기만',
       fullscreen: '전체 화면', settings: '설정…',
-      showInFinder: 'Finder에서 보기', showInExplorer: '파일 탐색기에서 보기', showInFileManager: '파일 관리자에서 보기'
+      rename: '이름 바꾸기', showInFinder: 'Finder에서 보기', showInExplorer: '파일 탐색기에서 보기', showInFileManager: '파일 관리자에서 보기'
     },
     dialog: {
       unsaved: '문서에 저장되지 않은 변경 사항이 있습니다. 저장하시겠습니까?',
@@ -302,7 +302,7 @@ const LOCALES = {
       paste: 'Einfügen', selectAll: 'Alles auswählen', find: 'Suchen…', replace: 'Ersetzen…', goToLine: 'Gehe zu Zeile…',
       view: 'Ansicht', editOnly: 'Nur Editor', split: 'Geteilt', previewOnly: 'Nur Vorschau',
       fullscreen: 'Vollbild', settings: 'Einstellungen…',
-      showInFinder: 'Im Finder anzeigen', showInExplorer: 'Im Datei-Explorer anzeigen', showInFileManager: 'In der Dateiverwaltung anzeigen'
+      rename: 'Umbenennen', showInFinder: 'Im Finder anzeigen', showInExplorer: 'Im Datei-Explorer anzeigen', showInFileManager: 'In der Dateiverwaltung anzeigen'
     },
     dialog: {
       unsaved: 'Das Dokument enthält ungespeicherte Änderungen. Speichern?',
@@ -351,7 +351,7 @@ LOCALES.es = {
     cut: 'Cortar', copy: 'Copiar', paste: 'Pegar', selectAll: 'Seleccionar todo', find: 'Buscar…',
     replace: 'Reemplazar…', goToLine: 'Ir a la línea…', view: 'Ver', editOnly: 'Solo editor',
     split: 'Vista dividida', previewOnly: 'Solo vista previa', fullscreen: 'Pantalla completa', settings: 'Configuración…',
-    showInFinder: 'Mostrar en Finder', showInExplorer: 'Mostrar en el Explorador de archivos',
+    rename: 'Cambiar nombre', showInFinder: 'Mostrar en Finder', showInExplorer: 'Mostrar en el Explorador de archivos',
     showInFileManager: 'Mostrar en el gestor de archivos'
   },
   dialog: {
@@ -394,7 +394,7 @@ LOCALES['pt-BR'] = {
     cut: 'Recortar', copy: 'Copiar', paste: 'Colar', selectAll: 'Selecionar tudo', find: 'Localizar…',
     replace: 'Substituir…', goToLine: 'Ir para a linha…', view: 'Exibir', editOnly: 'Somente editor',
     split: 'Dividido', previewOnly: 'Somente visualização', fullscreen: 'Tela cheia', settings: 'Configurações…',
-    showInFinder: 'Mostrar no Finder', showInExplorer: 'Mostrar no Explorador de Arquivos',
+    rename: 'Renomear', showInFinder: 'Mostrar no Finder', showInExplorer: 'Mostrar no Explorador de Arquivos',
     showInFileManager: 'Mostrar no gerenciador de arquivos'
   },
   dialog: {
@@ -437,7 +437,7 @@ LOCALES.ru = {
     cut: 'Вырезать', copy: 'Копировать', paste: 'Вставить', selectAll: 'Выделить всё', find: 'Найти…',
     replace: 'Заменить…', goToLine: 'Перейти к строке…', view: 'Вид', editOnly: 'Только редактор',
     split: 'Разделённый вид', previewOnly: 'Только предпросмотр', fullscreen: 'Полноэкранный режим', settings: 'Настройки…',
-    showInFinder: 'Показать в Finder', showInExplorer: 'Показать в Проводнике', showInFileManager: 'Показать в файловом менеджере'
+    rename: 'Переименовать', showInFinder: 'Показать в Finder', showInExplorer: 'Показать в Проводнике', showInFileManager: 'Показать в файловом менеджере'
   },
   dialog: {
     unsaved: 'В документе есть несохранённые изменения. Сохранить их?', save: 'Сохранить', dontSave: 'Не сохранять', cancel: 'Отмена',
@@ -479,7 +479,7 @@ LOCALES.it = {
     cut: 'Taglia', copy: 'Copia', paste: 'Incolla', selectAll: 'Seleziona tutto', find: 'Trova…',
     replace: 'Sostituisci…', goToLine: 'Vai alla riga…', view: 'Visualizza', editOnly: 'Solo editor',
     split: 'Vista divisa', previewOnly: 'Solo anteprima', fullscreen: 'Schermo intero', settings: 'Impostazioni…',
-    showInFinder: 'Mostra nel Finder', showInExplorer: 'Mostra in Esplora file', showInFileManager: 'Mostra nel gestore file'
+    rename: 'Rinomina', showInFinder: 'Mostra nel Finder', showInExplorer: 'Mostra in Esplora file', showInFileManager: 'Mostra nel gestore file'
   },
   dialog: {
     unsaved: 'Il documento contiene modifiche non salvate. Salvarle?', save: 'Salva', dontSave: 'Non salvare', cancel: 'Annulla',

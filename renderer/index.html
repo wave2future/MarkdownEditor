@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data: https: http:; font-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Markdown Editor</title>
+  <title>Bo Markdown</title>
   <link rel="stylesheet" href="../node_modules/codemirror/lib/codemirror.css">
   <link rel="stylesheet" href="../node_modules/codemirror/theme/material-darker.css">
   <link rel="stylesheet" id="hljs-light" href="../node_modules/highlight.js/styles/github.css">
@@ -165,6 +165,12 @@
     </section>
   </div>
 
+  <dialog id="rename-dialog" class="modal-card goto-card">
+    <form method="dialog">
+      <div class="goto-body"><label><span></span><input required pattern="[^./:&#92;&#92;][^/:&#92;&#92;]*" autocomplete="off"></label></div>
+      <div class="modal-actions"><button type="button"></button><button class="primary" value="rename"></button></div>
+    </form>
+  </dialog>
   <div id="goto-modal" class="modal-backdrop" hidden>
     <section class="modal-card goto-card" role="dialog" aria-modal="true">
       <div class="modal-header"><h2 id="goto-title"></h2><button id="goto-close" type="button">&#215;</button></div>

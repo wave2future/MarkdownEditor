@@ -603,3 +603,7 @@ body.dragging #preview { pointer-events: none; }
 .file-info small { margin-top:5px; color:var(--text-muted); font-size:12px; }
 .file-info small:last-child { font-size:11px; }
 .vertical .tab-add { flex:none; align-self:center; }
+
+#rename-dialog { margin:auto; color:var(--text); border:1px solid var(--border); }
+#rename-dialog::backdrop { background:#0005; }
+#rename-dialog input { margin-top:10px; width:100%; padding:8px; background:var(--bg); color:inherit; border:1px solid var(--border); border-radius:5px; }

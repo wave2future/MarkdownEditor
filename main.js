@@ -7,6 +7,12 @@ const fs = require('fs/promises');
 const LOCALES = require('./locales');
 const { DEFAULT_FORMAT, normalizeFormat, readDocument, writeDocument } = require('./lib/file-utils');
 
+// Keep existing sessions, drafts and Chromium storage across the product rename.
+app.setName('Bo Markdown');
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+  app.setPath('userData', path.join(app.getPath('appData'), 'markdown-editor'));
+}
+
 if (process.platform === 'darwin') {
   // Keep the full-screen item defined by the app at the end of the View menu.
   systemPreferences.setUserDefault('NSFullScreenMenuItemEverywhere', 'boolean', false);
@@ -388,7 +394,7 @@ function buildMenu() {
           { role: 'quit' }
         ]
       }
-    : { label: 'Markdown Editor', submenu: [settingsItem] };
+    : { label: 'Bo Markdown', submenu: [settingsItem] };
   const template = [
     applicationMenu,
     {
@@ -634,9 +640,18 @@ ipcMain.on('settings:lang', (event, lang) => {
   }
 });
 
-ipcMain.handle('session:load', (event) => {
+ipcMain.handle('session:load', async (event) => {
   if (BrowserWindow.fromWebContents(event.sender) !== mainWindow) return null;
-  return loadSession();
+  const session = await loadSession();
+  if (session || recentFiles.length || require('fs').existsSync(sessionStorePath())) return session;
+  const filePath = path.join(app.getPath('userData'), 'Welcome to Bo Markdown.md');
+  try {
+    const content = await fs.readFile(path.join(__dirname, 'renderer', 'Welcome.md'), 'utf8');
+    await fs.writeFile(filePath, content, { flag: 'wx' });
+    return sanitizeSession({ tabs: [{ filePath, content }] });
+  } catch {
+    return null;
+  }
 });
 
 ipcMain.handle('session:save', (event, session) => {
@@ -659,6 +674,63 @@ ipcMain.on('session:ready', (event) => {
 
 // CodeMirror 的选区不属于普通 input/textarea，Electron 的系统编辑 role 无法稳定操作它。
 // 右键菜单中的编辑命令由渲染进程中的 CodeMirror 处理。
+ipcMain.handle('sidebar:menu', (event, filePath) => {
+  if (!isTrustedSender(event)) return null;
+  const m = t().menu;
+  const reveal = { darwin: m.showInFinder, win32: m.showInExplorer }[process.platform] || m.showInFileManager;
+  return new Promise(resolve => {
+    Menu.buildFromTemplate([
+      { label: m.rename, click: () => resolve('rename') },
+      { label: reveal, enabled: !!filePath, click: () => shell.showItemInFolder(filePath) }
+    ]).popup({ window: mainWindow, callback: () => setImmediate(() => resolve(null)) });
+  });
+});
+
+ipcMain.handle('sidebar:rename', async (event, source, name) => {
+  if (!isTrustedSender(event) || !path.isAbsolute(source) || !MD_EXTS.includes(path.extname(source).toLowerCase())) return null;
+  if (!name || /^[.]|[\\/:\x00-\x1f]/.test(name)) return null;
+  const ext = path.extname(source);
+  const target = path.join(path.dirname(source), name.toLowerCase().endsWith(ext.toLowerCase()) ? name : name + ext);
+  if (target === source) return source;
+  if (filesBeingSaved.has(source)) return null;
+  filesBeingSaved.add(source);
+  try {
+    // Exclusive creation protects existing files even if another process creates the target.
+    await fs.link(source, target);
+    try {
+      await fs.unlink(source);
+    } catch (err) {
+      await fs.unlink(target).catch(() => {});
+      throw err;
+    }
+    // History is keyed by path. Move only snapshots that belong to this file.
+    for (const { id } of await listHistory(source)) {
+      try {
+        const oldPath = path.join(historyDirectory(source), id);
+        const snapshot = JSON.parse(await fs.readFile(oldPath, 'utf8'));
+        if (snapshot.filePath !== source) continue;
+        await fs.mkdir(historyDirectory(target), { recursive: true });
+        snapshot.filePath = target;
+        await fs.writeFile(path.join(historyDirectory(target), id), JSON.stringify(snapshot), { flag: 'wx' });
+        await fs.unlink(oldPath);
+      } catch (error) {
+        console.warn('Could not move history entry:', error.message);
+      }
+    }
+    const known = watchedFiles.get(source);
+    watchedFiles.delete(source);
+    if (known) watchedFiles.set(target, known);
+    recentFiles = recentFiles.filter(item => item !== source);
+    addRecent(target);
+    return target;
+  } catch (error) {
+    dialog.showErrorBox(t().menu.rename, error.message);
+    return null;
+  } finally {
+    filesBeingSaved.delete(source);
+  }
+});
+
 ipcMain.on('editor:show-context-menu', (event, state) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   if (!win || win !== mainWindow) return;
