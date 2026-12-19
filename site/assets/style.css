@@ -70,3 +70,16 @@ footer>div{gap:14px 20px}footer .brand{width:100%}footer a{font-size:13px}
 @media(max-width:470px){nav{gap:12px}nav a:nth-child(3){display:none}.status span{font-size:10px}.actions .btn{padding:11px 12px}.bar b svg{display:none}}
 @media(max-width:360px){nav svg,.status>span{display:none}.actions{flex-wrap:wrap}.bar button{padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}}
+.faq.wrap{max-width:850px;padding-top:0}
+.faq.wrap h2{font-size:clamp(30px,4vw,42px);margin-bottom:30px}
+.faq details{border-bottom:1px solid var(--line);scroll-margin-top:22px}
+.faq details:target{border-color:var(--blue)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;font-size:17px;font-weight:600;list-style:none;line-height:1.45;overflow-wrap:anywhere}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:23px;font-weight:400;color:var(--blue)}
+.faq details[open] summary::after{content:'−'}
+.faq summary:hover,.faq details[open] summary,.faq>a,.doc h1+a{color:var(--blue)}
+.faq details p{padding:0 24px 22px 0;color:var(--muted);overflow-wrap:anywhere}
+.faq details+a{display:inline-block;margin-top:24px;font-weight:600}
+@media(max-width:550px){nav a[href$="support/"]{display:none}nav a:nth-child(3){display:inline-flex}nav{gap:11px}}
+@media(max-width:395px){nav a:nth-child(3){display:none}}

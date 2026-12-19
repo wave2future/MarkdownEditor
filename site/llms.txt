@@ -1,0 +1,22 @@
+# Bo Markdown
+
+> A local Markdown editor with offline math and Mermaid previews. The browser demo is temporary.
+
+- [Offline Markdown editor for notes, math and diagrams](https://bomarkdown.com/): Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.
+- [Markdown editor FAQ](https://bomarkdown.com/faq/): Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.
+- [Terms of Service](https://bomarkdown.com/terms/): These terms cover the Bo Markdown website, interactive demo and app downloads. Use them lawfully and respect other people’s rights.
+- [Privacy Policy](https://bomarkdown.com/privacy/): Bo Markdown works locally without an account. The editor does not send your notes to a Bo Markdown server. Desktop sessions can include drafts, recent paths and local version history. Mobile copies are kept in app storage.
+- [Support](https://bomarkdown.com/support/): Open Welcome to Bo Markdown in the current app to explore lists, tables, formulas and diagrams. The Windows 2.2.2 release uses the earlier Markdown Editor name and may have different controls.
+- [本地 Markdown 编辑器，支持公式与流程图](https://bomarkdown.com/zh/): Bo Markdown 是一款本地 Markdown 编辑器，支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验 Markdown 排版，下载 Windows 安装包和 Android APK。
+- [Markdown 编辑器常见问题](https://bomarkdown.com/zh/faq/): 了解 Bo Markdown 的各平台下载方式、离线使用、文件保存位置、Android 导入、PDF 导出、数学公式、Mermaid 流程图和文件兼容性。
+- [服务条款](https://bomarkdown.com/zh/terms/): 这些条款适用于 Bo Markdown 网站、在线体验和应用下载。请依法使用，并尊重他人的权利。
+- [隐私政策](https://bomarkdown.com/zh/privacy/): Bo Markdown 无需账号即可在本地使用。编辑器不会把笔记发送至 Bo Markdown 服务器。桌面端可能在本地保存草稿、最近文件路径和版本历史，移动端副本保存在应用存储中。
+- [支持](https://bomarkdown.com/zh/support/): 在新版应用中打开 Welcome to Bo Markdown，查看列表、表格、公式与图表示例。Windows 2.2.2 沿用旧名称 Markdown Editor，部分功能与界面存在差异。
+
+## Official releases
+
+- [Windows 2.2.2, listed as Markdown Editor](https://github.com/wave2future/MarkdownEditor/releases/tag/v2.2.2)
+- [Android 1.0.0 for Android 8.0+](https://github.com/wave2future/MarkdownEditor/releases/tag/android-v1.0.0)
+- [Source and release history](https://github.com/wave2future/MarkdownEditor)
+
+The Mac App Store and iOS App Store versions are pending submission.

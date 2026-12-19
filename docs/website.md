@@ -1,6 +1,6 @@
 # Bo Markdown 官网
 
-静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。两种语言均有 support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
+静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。两种语言均有 faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
 
 ## 本地预览和 Cloudflare Pages
 
@@ -16,4 +16,12 @@
 
 - Windows 固定到包含 Windows 安装包的 v2.2.2，更新时换成验证过的发行页。Android 目前为 android-v1.0.0，更新时同步下载链接、版本、发布说明和 APK 的 SHA-256，签名恢复见 [Android 签名](android-signing.md)。
 - Apple 平台通过审核后，将 platforms 中对应的 None 改为商店 URL，更新按钮与说明。GitHub Issues 是公开渠道，若增加私人邮箱需同步两种语言的支持及隐私页面。
-- 上线前确认条款日期和文案符合实际运营方式。当前不启用统计、表单、自动语言跳转或 Cookie 跟踪。域名确定后可加入绝对 canonical、社交预览图地址与站点地图。
+- 上线前确认条款日期和文案符合实际运营方式。当前不启用统计、表单、自动语言跳转或 Cookie 跟踪。
+
+## 搜索与问答内容
+
+官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、en、zh-Hans 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
+
+编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前四条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
+
+发布后检查正式域名的 robots.txt、sitemap.xml 和两种语言的分享图片可访问。在 Google Search Console 和 Bing Webmaster Tools 验证域名后提交 https://bomarkdown.com/sitemap.xml 。检查 Cloudflare 访问策略是否符合对搜索及 AI 抓取的预期。可在站长工具中检查索引和查询表现，结构化数据及机器索引不保证排名或被引用。

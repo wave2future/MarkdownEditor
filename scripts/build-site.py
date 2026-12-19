@@ -8,6 +8,10 @@ repo = 'https://github.com/wave2future/MarkdownEditor'
 issues = repo+'/issues'
 apk = repo+'/releases/download/android-v1.0.0/Bo.Markdown.1.0.0.Android.apk'
 sha = 'b1060a0ab6ee8ffa24a147b7dc88e19de868c6f169b981315030040670990fb8'
+origin = 'https://bomarkdown.com'
+questions = json.loads(Path(__file__).with_name('faq.json').read_text(encoding='utf-8'))
+sitemap = []
+guide = ['# Bo Markdown', '', '> A local Markdown editor with offline math and Mermaid previews. The browser demo is temporary.', '']
 icons = {
 'down':'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
 'file':'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h6',
@@ -34,24 +38,66 @@ for zh in (False,True):
     privacy=t('Privacy Policy','隐私政策')
     features=t('Features','产品功能')
     brand=f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="44" height="44" alt="">Bo Markdown</a>'
+    faq=t('FAQ','常见问题')
+    items = [(row[0], *row[1+int(zh)]) for row in questions]
+
     def page(slug,title,desc,html):
         folder=out/home.strip('/')/slug
         folder.mkdir(parents=True,exist_ok=True)
         suffix=slug+'/' if slug else ''
         other=t('/zh/','/')+suffix
         demo=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','demo')) if not slug else ''
+        url=origin+home+suffix
+        variants={'en':origin+'/'+suffix,'zh-Hans':origin+'/zh/'+suffix,'x-default':origin+'/'+suffix}
+        alternates=''.join(f'<link rel="alternate" hreflang="{key}" href="{value}">' for key,value in variants.items())
+        links=''.join(f'<xhtml:link rel="alternate" hreflang="{key}" href="{value}"/>' for key,value in variants.items())
+        sitemap.append(f'<url><loc>{url}</loc>{links}</url>')
+        guide.append(f'- [{title}]({url}): {desc}')
+        heading=title+' · Bo Markdown' if slug else 'Bo Markdown — '+title
+        image=origin+'/assets/'+t('share','share-zh')+'.png'
+        site_id=origin+'/#website'
+        app_id=origin+'/#app'
+        document={'@type':'FAQPage' if slug=='faq' else 'WebPage','@id':url+'#page',
+                  'url':url,'name':heading,'description':desc,'inLanguage':lang,'isPartOf':{'@id':site_id}}
+        graph=[{'@type':'WebSite','@id':site_id,'name':'Bo Markdown','url':origin+'/',
+                'inLanguage':['en','zh-Hans']},document]
+        if not slug:
+            document['mainEntity']={'@id':app_id}
+            graph.append({'@type':'SoftwareApplication','@id':app_id,'name':'Bo Markdown',
+                'url':origin+'/','applicationCategory':'ProductivityApplication','description':desc,
+                'operatingSystem':['Windows','Android 8.0+','macOS','iOS','iPadOS'],
+                'image':image,'downloadUrl':url+'#download','sameAs':repo,
+                'featureList':[row[1] for row in cards]})
+        else:
+            document['breadcrumb']={'@id':url+'#breadcrumbs'}
+            graph.append({'@type':'BreadcrumbList','@id':url+'#breadcrumbs','itemListElement':[
+                {'@type':'ListItem','position':1,'name':'Bo Markdown','item':origin+home},
+                {'@type':'ListItem','position':2,'name':title,'item':url}]})
+        if slug=='faq':
+            document['mainEntity']=[{'@type':'Question','url':url+'#'+key,'name':q,
+                'acceptedAnswer':{'@type':'Answer','text':a}} for key,q,a in items]
+        schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<',r'\u003c')
+        desc=escape(desc)
+        heading=escape(heading)
         (folder/'index.html').write_text(f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Bo Markdown</title><meta name="description" content="{desc}">
-<meta property="og:title" content="{title} · Bo Markdown"><meta property="og:description" content="{desc}">
+<title>{heading}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">{alternates}
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bo Markdown">
+<meta property="og:locale" content="{t('en_US','zh_CN')}"><meta property="og:locale:alternate" content="{t('zh_CN','en_US')}">
+<meta property="og:url" content="{url}"><meta property="og:title" content="{heading}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{t('Bo Markdown local Markdown editor','Bo Markdown 本地 Markdown 编辑器')}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{heading}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{image}">
 <meta name="theme-color" content="#fafbff">
-<link rel="alternate" hreflang="en" href="/{suffix}"><link rel="alternate" hreflang="zh-Hans" href="/zh/{suffix}">
-<link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/assets/style.css">{demo}
+<script type="application/ld+json">{schema}</script>
+<link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/assets/style.css">{demo}<script defer src="/assets/faq.js"></script>
 </head><body>
-<header><nav>{brand}<a class="wide" href="{home}#features">{features}</a><a href="{home}support/">{support}</a><a href="{other}" hreflang="{t('zh-Hans','en')}">{icon('globe')}{t('中文','EN')}</a><a class="btn" href="{home}#download">{download}</a></nav></header>
+<header><nav>{brand}<a class="wide" href="{home}#features">{features}</a><a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{other}" hreflang="{t('zh-Hans','en')}">{icon('globe')}{t('中文','EN')}</a><a class="btn" href="{home}#download">{download}</a></nav></header>
 <main>{html}</main>
-<footer><div>{brand}<a href="{home}support/">{support}</a><a href="{home}terms/">{terms}</a><a href="{home}privacy/">{privacy}</a><a href="{repo}">GitHub {icon('arrow')}</a></div><small>© 2026 Bo Markdown</small></footer>
+<footer><div>{brand}<a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{home}terms/">{terms}</a><a href="{home}privacy/">{privacy}</a><a href="{repo}">GitHub {icon('arrow')}</a></div><small>© 2026 Bo Markdown</small></footer>
 </body></html>''',encoding='utf-8')
     sample=t("""# Above the clouds
 
@@ -99,7 +145,23 @@ A field guide to **watching the stars** from the ridge.
         body+=f'<article>{icon(i)}<div><h3>{name}</h3><p>{copy}</p></div>{action}</article>'
     body+=f'''</div><div class="verify"><a href="{repo}/releases/tag/android-v1.0.0">{t("Android release notes","Android 发布说明")} ↗</a><details><summary>{t("Verify the APK","校验 APK")}</summary><code>SHA-256 {sha}</code></details></div></div></section>
 <section class="help"><h2>{t("Need a hand?","需要帮助？")}</h2><p>{t("Learn how to open files, save a copy and troubleshoot previews.","了解如何打开文档、导出副本和排查预览问题。")}</p><a href="{home}support/">{t("Visit support","前往支持中心")} →</a></section>'''
-    page('',t('A local Markdown editor','本地 Markdown 编辑器'),intro,hero+body)
+    def answers(rows):
+        return ''.join(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+                       for key,q,a in rows)
+    faq_heading=t('Frequently asked questions','常见问题')
+    body+=f'''<section class="wrap faq"><h2>{faq_heading}</h2>{answers(items[:4])}
+<a href="{home}faq/">{t("See all questions","查看全部问题")} →</a></section>'''
+    page('',t('Offline Markdown editor for notes, math and diagrams','本地 Markdown 编辑器，支持公式与流程图'),
+         t('Write and preview Markdown offline with Bo Markdown. Explore the online demo, learn about KaTeX and Mermaid, or download the Windows installer and Android APK.',
+           'Bo Markdown 是一款本地 Markdown 编辑器，支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验 Markdown 排版，下载 Windows 安装包和 Android APK。'),hero+body)
+    groups=[(0,4,t('Writing and exporting','写作与导出')),(4,8,t('Downloads and local files','下载与本地文件')),(8,12,t('Formatting and compatibility','排版与兼容性'))]
+    content=f'<article class="doc faq"><a href="{home}">← Bo Markdown</a><h1>{faq_heading}</h1>'
+    for start,end,group in groups:
+        content+=f'<h2>{group}</h2>'+answers(items[start:end])
+    content+=f'<a href="{home}#download">{t("Downloads","下载中心")} →</a> · <a href="{home}support/">{support} →</a></article>'
+    page('faq',t('Markdown editor FAQ','Markdown 编辑器常见问题'),
+         t('Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.',
+           '了解 Bo Markdown 的各平台下载方式、离线使用、文件保存位置、Android 导入、PDF 导出、数学公式、Mermaid 流程图和文件兼容性。'),content)
     for slug,title in [('terms',terms),('privacy',privacy),('support',support)]:
         data=json.loads((Path(__file__).parent/'site-copy.json').read_text())[slug][int(zh)]
         content=f'<article class="doc"><a href="{home}">← Bo Markdown</a><h1>{title}</h1>'
@@ -107,4 +169,16 @@ A field guide to **watching the stars** from the ridge.
         for h,para in data:
             content+=f'<h2>{h}</h2><p>{para}</p>'
         content+=f'<a class="btn" href="{issues}">{t("Open GitHub Issues","打开 GitHub Issues")} {icon("arrow")}</a></article>'
+        if slug=='support':
+            content=content.replace('</h1>',f'</h1><a href="{home}faq/">{faq_heading} →</a>')
         page(slug,title,data[0][1],content)
+
+
+(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    +'\n'.join(sitemap)+'\n</urlset>\n',encoding='utf-8')
+(out/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n')
+guide+=['','## Official releases','',f'- [Windows 2.2.2, listed as Markdown Editor]({repo}/releases/tag/v2.2.2)',
+        f'- [Android 1.0.0 for Android 8.0+]({repo}/releases/tag/android-v1.0.0)',
+        f'- [Source and release history]({repo})','', 'The Mac App Store and iOS App Store versions are pending submission.']
+(out/'llms.txt').write_text('\n'.join(guide)+'\n',encoding='utf-8')
