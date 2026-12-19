@@ -735,13 +735,26 @@ function firstLineName(tab) {
   return name.trim();
 }
 
+const defaultDocumentNames = new Set(
+  Object.values(LOCALES).map(locale => locale.ui.untitled.toLowerCase())
+);
+
+function hasDefaultName(filename) {
+  const match = /^(.+?)(?:\s*\(\d+\)|\s+\d+)?\.(?:md|markdown)$/i.exec(filename);
+  return !!match && defaultDocumentNames.has(match[1].toLowerCase());
+}
+
 async function followTitle(tab) {
-  if (!tab.autoName || !tab.filePath || tab.filePath === welcomePath || !tabs.includes(tab)) return;
+  if (!tab.filePath || tab.filePath === welcomePath || !tabs.includes(tab)) return;
+  // Older sessions recorded autoName=false even for untouched default names.
+  if (!tab.autoName && !hasDefaultName(docName(tab))) return;
+  if (tab.doc.getValue() !== tab.savedContent) return;
   const name = firstLineName(tab);
-  if (!name || docName(tab) === name + '.md') return;
+  if (!name || docName(tab).replace(/\.(md|markdown)$/i, '') === name) return;
   const source = tab.filePath;
   const target = await window.api.renameFile(source, name, true);
   if (target && tab.filePath === source) {
+    tab.autoName = true;
     tab.filePath = target;
     if (tab === activeTab()) setDocBaseUrl(target);
     await persistSessionNow();
