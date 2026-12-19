@@ -3,3 +3,7 @@ dist/
 CLAUDE.md
 *.log
 package-lock.json
+*.p12
+*.jks
+*.keystore
+*.apk

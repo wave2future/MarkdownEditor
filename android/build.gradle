@@ -1,0 +1,27 @@
+buildscript { repositories { google(); mavenCentral() }; dependencies { classpath "com.android.tools.build:gradle:8.13.2" } }
+apply plugin: "com.android.application"
+
+android {
+    namespace 'com.zmlkit.bomarkdown'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.zmlkit.bomarkdown'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('preview')
+}
+tasks.register('previewAssets', Sync) {
+    into layout.buildDirectory.dir('preview')
+    from('../renderer') { include 'Welcome.md','images/jupiter.jpg','markdown.js','export.css' }
+    from('../ios') { include 'preview.js','preview.html' }
+    from('../node_modules/marked/lib/marked.umd.js')
+    from('../node_modules/katex/dist') { include 'katex.min.*','fonts/*.woff2' }
+    from('../node_modules/mermaid/dist/mermaid.min.js')
+    ['marked','mermaid','katex'].each { pkg ->
+        from("../node_modules/$pkg/LICENSE") { rename { pkg+'-LICENSE' } }
+    }
+}
+preBuild.dependsOn previewAssets
