@@ -29,6 +29,14 @@ struct LibraryView: View {
     @GestureState private var drag: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var sizeClass
 
+    private var welcomeURL: URL { folder.appendingPathComponent("Welcome to Bo Markdown.md") }
+
+    private func ensureWelcome() throws {
+        guard !FileManager.default.fileExists(atPath: welcomeURL.path),
+              let source = Bundle.main.url(forResource: "Welcome", withExtension: "md", subdirectory: "Preview") else { return }
+        try Data(contentsOf: source).write(to: welcomeURL, options: .withoutOverwriting)
+    }
+
     private var compact: Bool { sizeClass == .compact }
 
     var body: some View {
@@ -61,6 +69,22 @@ struct LibraryView: View {
                         .listRowBackground(url == current ? Color.accentColor.opacity(0.14) : Color.clear)
                     }
                     .listStyle(.plain)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        Button {
+                            attempt {
+                                try ensureWelcome()
+                                if current != welcomeURL { try open(welcomeURL) }
+                                if compact { sidebarVisible = false }
+                            }
+                        } label: {
+                            Label("Welcome to Bo Markdown", systemImage: "book")
+                                .font(.subheadline.weight(.medium))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding()
+                        }
+                        .background(current == welcomeURL ? Color.accentColor.opacity(0.14) : Color(uiColor: .secondarySystemBackground))
+                        .overlay(alignment: .top) { Divider() }
+                    }
                     .safeAreaInset(edge: .top) {
                         HStack {
                             Text("本机文档").font(.headline)
@@ -90,14 +114,10 @@ struct LibraryView: View {
         .onAppear {
             guard current == nil else { return }
             attempt {
+                try ensureWelcome()
                 try refresh()
-                if let url = files.first(where: { $0.lastPathComponent == lastFile }) ?? files.first {
-                    try open(url)
-                } else {
-                    let welcome = Bundle.main.url(forResource: "Welcome", withExtension: "md", subdirectory: "Preview")
-                    let content = try welcome.map { try String(contentsOf: $0, encoding: .utf8) } ?? ""
-                    try create("Welcome", content: lastFile.isEmpty ? content : "")
-                }
+                let selected = files.first { $0.lastPathComponent == lastFile }
+                try open(lastFile == welcomeURL.lastPathComponent ? welcomeURL : (selected ?? files.first ?? welcomeURL))
             }
         }
         .onChange(of: phase) { _, value in
@@ -183,7 +203,7 @@ struct LibraryView: View {
         files = try FileManager.default.contentsOfDirectory(at: folder,
                                                             includingPropertiesForKeys: [.contentModificationDateKey],
                                                             options: .skipsHiddenFiles)
-            .filter { $0.pathExtension.lowercased() == "md" }
+            .filter { $0.pathExtension.lowercased() == "md" && $0 != welcomeURL }
             .sorted {
                 let left = (try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
                 let right = (try? $1.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
@@ -219,7 +239,7 @@ struct LibraryView: View {
     private func save() throws {
         guard let url = current else { return }
         try text.write(to: url, atomically: true, encoding: .utf8)
-        let renamed = fixedNames.contains(url.lastPathComponent) ? url : try DocumentNames.rename(url, for: text)
+        let renamed = url == welcomeURL || fixedNames.contains(url.lastPathComponent) ? url : try DocumentNames.rename(url, for: text)
         if renamed != url {
             current = renamed
             lastFile = renamed.lastPathComponent
