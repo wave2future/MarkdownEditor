@@ -21,56 +21,60 @@ struct LibraryView: View {
     @FocusState private var focused: Bool
     private let folder = URL.documentsDirectory
 
+    @AppStorage("sidebarWidth") private var sidebarWidth = 280.0
+    @AppStorage("sidebarVisible") private var sidebarVisible = true
+    @GestureState private var drag: CGFloat = 0
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    private var compact: Bool { sizeClass == .compact }
+
     var body: some View {
-        NavigationStack {
-            Group {
-                if editing {
-                    TextEditor(text: $text)
-                        .font(.system(.body, design: .monospaced))
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .padding(.horizontal, 12)
-                        .focused($focused)
-                        .onAppear { focused = true }
-                } else if text.isEmpty {
-                    ContentUnavailableView("空白文档", systemImage: "doc.text",
-                                           description: Text("轻点右上角的编辑按钮开始写作"))
-                } else {
-                    MarkdownPreview(source: text).id(current)
-                }
-            }
-            .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Markdown")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Menu {
-                        Button("新建文档", systemImage: "square.and.pencil") {
-                            attempt { try create("未命名", content: "", edit: true) }
-                        }
-                        Button("导入副本", systemImage: "folder") { importing = true }
-                        Section("本机文档") {
-                            ForEach(files, id: \.self) { url in
-                                Button(url.deletingPathExtension().lastPathComponent,
-                                       systemImage: url == current ? "checkmark" : "doc.text") {
-                                    attempt { try open(url) }
-                                }
+        GeometryReader { geometry in
+            let width = min(max(200, sidebarWidth + drag), geometry.size.width * (compact ? 0.86 : 0.45))
+            ZStack(alignment: .leading) {
+                document
+                    .padding(.leading, sidebarVisible && !compact ? width : 0)
+                if sidebarVisible {
+                    if compact {
+                        Color.black.opacity(0.24).ignoresSafeArea()
+                            .onTapGesture { sidebarVisible = false }
+                    }
+                    List(files, id: \.self) { url in
+                        Button {
+                            attempt {
+                                if url != current { try open(url) }
+                                if compact { sidebarVisible = false }
                             }
+                        } label: {
+                            FileRow(url: url, liveText: url == current ? text : nil)
                         }
-                    } label: { Label("文档", systemImage: "folder") }
-                }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if let current, !editing {
-                        ShareLink(item: current)
+                        .buttonStyle(.plain)
+                        .listRowBackground(url == current ? Color.accentColor.opacity(0.14) : Color.clear)
                     }
-                    Button {
-                        attempt {
-                            if editing { try save() }
-                            editing.toggle()
-                        }
-                    } label: {
-                        if editing { Text("预览") }
-                        else { Label("编辑", systemImage: "square.and.pencil") }
+                    .listStyle(.plain)
+                    .safeAreaInset(edge: .top) {
+                        HStack {
+                            Text("本机文档").font(.headline)
+                            Spacer()
+                            Button("隐藏", systemImage: "sidebar.left") { sidebarVisible = false }
+                                .labelStyle(.iconOnly)
+                        }.padding().background(.bar)
                     }
+                    .background(Color(uiColor: .systemBackground))
+                    .overlay(alignment: .trailing) {
+                        Capsule().fill(.secondary).frame(width: 4, height: 42)
+                            .frame(width: 20).frame(maxHeight: .infinity)
+                            .contentShape(Rectangle())
+                            .gesture(DragGesture(coordinateSpace: .global)
+                                .updating($drag) { value, state, _ in state = value.translation.width }
+                                .onEnded { value in
+                                    let target = sidebarWidth + value.translation.width
+                                    if target < 145 { sidebarVisible = false }
+                                    else { sidebarWidth = min(max(200, target), geometry.size.width * (compact ? 0.86 : 0.45)) }
+                                })
+                    }
+                    .frame(width: width)
+                    .transition(.move(edge: .leading))
                 }
             }
         }
@@ -102,6 +106,65 @@ struct LibraryView: View {
         .alert("文档操作失败", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("好") { errorMessage = nil }
         } message: { Text(errorMessage ?? "") }
+    }
+
+    private var document: some View {
+        NavigationStack {
+            Group {
+                if editing {
+                    TextEditor(text: $text)
+                        .font(.system(.body, design: .monospaced))
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .padding(.horizontal, 12)
+                        .focused($focused)
+                        .onAppear { focused = true }
+                } else if text.isEmpty {
+                    ContentUnavailableView("空白文档", systemImage: "doc.text",
+                                           description: Text("轻点右上角的编辑按钮开始写作"))
+                } else {
+                    MarkdownPreview(source: text).id(current)
+                }
+            }
+            .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Markdown")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarLeading) {
+                    Button("文档侧栏", systemImage: "sidebar.left") {
+                        focused = false
+                        sidebarVisible.toggle()
+                    }
+                    Menu {
+                        Button("新建文档", systemImage: "square.and.pencil") {
+                            attempt { try create("未命名", content: "", edit: true) }
+                        }
+                        Button("导入副本", systemImage: "folder") { importing = true }
+                        Section("本机文档") {
+                            ForEach(files, id: \.self) { url in
+                                Button(url.deletingPathExtension().lastPathComponent,
+                                       systemImage: url == current ? "checkmark" : "doc.text") {
+                                    attempt { try open(url) }
+                                }
+                            }
+                        }
+                    } label: { Label("文档", systemImage: "folder") }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if let current, !editing {
+                        ShareLink(item: current)
+                    }
+                    Button {
+                        attempt {
+                            if editing { try save() }
+                            editing.toggle()
+                        }
+                    } label: {
+                        if editing { Text("预览") }
+                        else { Label("编辑", systemImage: "square.and.pencil") }
+                    }
+                }
+            }
+        }
     }
 
     private func attempt(_ operation: () throws -> Void) {
@@ -178,6 +241,36 @@ struct LibraryView: View {
 
     **答：** 两人合作还需 5 天。
     """#
+}
+
+private struct FileRow: View {
+    let url: URL
+    let liveText: String?
+    @State private var excerpt = ""
+    @State private var modified: Date?
+
+    var body: some View {
+        let lines = (liveText.map { String($0.prefix(1024)) } ?? excerpt)
+            .split(whereSeparator: \.isNewline)
+        VStack(alignment: .leading, spacing: 5) {
+            Text(url.deletingPathExtension().lastPathComponent).font(.headline).lineLimit(1)
+            Text(lines.dropFirst(lines.first?.hasPrefix("#") == true ? 1 : 0).joined(separator: " "))
+                .font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+            if let modified {
+                Text(modified, style: .date).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .task(id: liveText == nil) {
+            modified = try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+            guard liveText == nil, let file = try? FileHandle(forReadingFrom: url) else { return }
+            defer { try? file.close() }
+            if let data = try? file.read(upToCount: 4096) {
+                excerpt = String(decoding: data, as: UTF8.self)
+            }
+        }
+    }
 }
 
 struct MarkdownPreview: UIViewRepresentable {
