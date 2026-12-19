@@ -11,6 +11,9 @@ struct MarkdownEditorApp: App {
 
 struct LibraryView: View {
     @AppStorage("lastFile") private var lastFile = ""
+    @State private var renameTarget: URL?
+    @State private var newName = ""
+    @AppStorage("manualNames") private var manualNames = Data()
     @State private var files: [URL] = []
     @State private var current: URL?
     @State private var text = ""
@@ -49,6 +52,12 @@ struct LibraryView: View {
                             FileRow(url: url, liveText: url == current ? text : nil)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            Button("重命名", systemImage: "pencil") {
+                                newName = url.deletingPathExtension().lastPathComponent
+                                renameTarget = url
+                            }
+                        }
                         .listRowBackground(url == current ? Color.accentColor.opacity(0.14) : Color.clear)
                     }
                     .listStyle(.plain)
@@ -85,7 +94,9 @@ struct LibraryView: View {
                 if let url = files.first(where: { $0.lastPathComponent == lastFile }) ?? files.first {
                     try open(url)
                 } else {
-                    try create("公式示例", content: Self.example)
+                    let welcome = Bundle.main.url(forResource: "Welcome", withExtension: "md", subdirectory: "Preview")
+                    let content = try welcome.map { try String(contentsOf: $0, encoding: .utf8) } ?? ""
+                    try create("Welcome", content: lastFile.isEmpty ? content : "")
                 }
             }
         }
@@ -102,6 +113,11 @@ struct LibraryView: View {
         }
         .onOpenURL { url in
             if url.isFileURL { attempt { try importCopy(url) } }
+        }
+        .alert("重命名", isPresented: Binding(get: { renameTarget != nil }, set: { if !$0 { renameTarget = nil } }), presenting: renameTarget) { url in
+            TextField("文件名", text: $newName)
+            Button("取消", role: .cancel) {}
+            Button("重命名") { attempt { try rename(url) } }
         }
         .alert("文档操作失败", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("好") { errorMessage = nil }
@@ -126,7 +142,7 @@ struct LibraryView: View {
                     MarkdownPreview(source: text).id(current)
                 }
             }
-            .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Markdown")
+            .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Bo Markdown")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
@@ -176,15 +192,39 @@ struct LibraryView: View {
             }
     }
 
+    private var fixedNames: Set<String> {
+        (try? JSONDecoder().decode(Set<String>.self, from: manualNames)) ?? []
+    }
+
+    private func rename(_ url: URL) throws {
+        var name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if name.lowercased().hasSuffix(".md") { name.removeLast(3) }
+        guard !name.isEmpty, !name.hasPrefix("."), !name.contains("/"), !name.contains(":") else {
+            throw CocoaError(.fileWriteInvalidFileName)
+        }
+        let target = folder.appendingPathComponent(name + ".md")
+        guard target != url else { return }
+        try FileManager.default.moveItem(at: url, to: target)
+        var names = fixedNames
+        names.remove(url.lastPathComponent)
+        names.insert(target.lastPathComponent)
+        manualNames = try JSONEncoder().encode(names)
+        if current == url {
+            current = target
+            lastFile = target.lastPathComponent
+        }
+        try refresh()
+    }
+
     private func save() throws {
         guard let url = current else { return }
         try text.write(to: url, atomically: true, encoding: .utf8)
-        let renamed = try DocumentNames.rename(url, for: text)
+        let renamed = fixedNames.contains(url.lastPathComponent) ? url : try DocumentNames.rename(url, for: text)
         if renamed != url {
             current = renamed
             lastFile = renamed.lastPathComponent
-            try refresh()
         }
+        try refresh()
     }
 
     private func open(_ url: URL) throws {
@@ -225,20 +265,7 @@ struct LibraryView: View {
         }
     }
 
-    private static let example = #"""
-    # 工程问题
 
-    剩余工作量为 \frac23，甲、乙每天分别完成 \frac1{20} 和 \frac1{12}。两人合作还需几天？
-
-    ## 计算过程
-
-    \frac23\div\left(\frac1{20}+\frac1{12}\right)
-    =\frac23\div\frac2{15}
-    =\frac23\times\frac{15}2
-    =\boxed{5（天）}
-
-    **答：** 两人合作还需 5 天。
-    """#
 }
 
 private struct FileRow: View {
