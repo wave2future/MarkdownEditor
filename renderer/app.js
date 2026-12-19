@@ -539,7 +539,8 @@ preview.addEventListener('contextmenu', (e) => {
 });
 
 function renderMarkdown() {
-  return marked.parse(cm.getValue());
+  const text = cm.getValue();
+  return marked.parse(activeTab()?.filePath === welcomePath ? welcomeMarkdown(text) : text);
 }
 
 let mermaidRenderQueue = Promise.resolve();

@@ -657,6 +657,17 @@ ipcMain.handle('welcome:open', async event => {
 
 ipcMain.handle('session:load', async event => {
   if (!isTrustedSender(event)) return null;
+  // Refresh only the unmodified first edition. Preserve user edits and dirty sessions.
+  const file = welcomePath();
+  try {
+    const previous = await fs.readFile(file);
+    if (crypto.createHash('sha256').update(previous).digest('hex') ===
+        '593c070c0d300b8616d9a7e3b2ee34f25dfc90fe043e35e033a1d3f02c4e42cd') {
+      await fs.writeFile(file, await fs.readFile(path.join(__dirname, 'renderer', 'Welcome.md')));
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.warn('Welcome update:', error.message);
+  }
   const session = await loadSession();
   return {
     ...session,

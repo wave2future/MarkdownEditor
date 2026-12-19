@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data: https:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:">
 <link rel="stylesheet" href="export.css">
 <link rel="stylesheet" href="katex.min.css">
 <style>
@@ -22,10 +22,12 @@ body.markdown-body {padding: 8px 20px 44px; font-size: 17px; overflow-wrap:anywh
  .markdown-body blockquote {color:#bbc1cb}
  .markdown-body :is(td,th,h1,h2,blockquote) {border-color:#42434a}
 }
+.mermaid-diagram { display:block; width:100%; max-height:420px; object-fit:contain; margin:1em auto; }
 </style>
 <script src="marked.umd.js"></script>
 <script src="katex.min.js"></script>
 <script src="markdown.js"></script>
+<script src="preview.js"></script>
 </head>
 <body class="markdown-body"></body>
 </html>

@@ -16,7 +16,15 @@ function setDocBaseUrl(filePath) {
   docBaseUrl = filePath ? window.api.pathToFileUrl(filePath) : null;
 }
 
+// Older edited welcome copies keep their source. Preview only the original example.
+function welcomeMarkdown(source) {
+  return source.replace('```markdown\n![Jupiter and its moons](images/jupiter.jpg)\n```',
+    '![Jupiter and its moons](images/jupiter.jpg)').replace('On desktop, Bo Markdown turns', 'Bo Markdown turns');
+}
+
 function resolveSrc(src) {
+  if (src === 'images/jupiter.jpg' && docBaseUrl && typeof welcomePath === 'string' &&
+      docBaseUrl === window.api.pathToFileUrl(welcomePath)) return new URL(src, location.href).href;
   if (!src || !docBaseUrl) return src;
   // 已是绝对 URL（http(s):、file:、data: 等）或协议相对路径时不处理
   if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return src;

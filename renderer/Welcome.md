@@ -55,16 +55,16 @@ console.log(magnification(800, 20)); // 40
 
 Use a description inside square brackets and the image path in parentheses.
 
-```markdown
 ![Jupiter and its moons](images/jupiter.jpg)
-```
+
+*Jupiter and its four largest moons. [Image credit: NASA](https://science.nasa.gov/resource/family-portrait-of-the-jovian-system/).*
 
 ## Diagrams
 
-On desktop, Bo Markdown turns this Mermaid block into a diagram.
+Bo Markdown turns this Mermaid block into a diagram.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Plan] --> B[Observe] --> C[Sketch] --> D[Review]
 ```
 

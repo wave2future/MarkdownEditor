@@ -1,4 +1,5 @@
 import SwiftUI
+import CryptoKit
 import UniformTypeIdentifiers
 import WebKit
 
@@ -32,9 +33,15 @@ struct LibraryView: View {
     private var welcomeURL: URL { folder.appendingPathComponent("Welcome to Bo Markdown.md") }
 
     private func ensureWelcome() throws {
-        guard !FileManager.default.fileExists(atPath: welcomeURL.path),
-              let source = Bundle.main.url(forResource: "Welcome", withExtension: "md", subdirectory: "Preview") else { return }
-        try Data(contentsOf: source).write(to: welcomeURL, options: .withoutOverwriting)
+        guard let source = Bundle.main.url(forResource: "Welcome", withExtension: "md", subdirectory: "Preview") else { return }
+        if FileManager.default.fileExists(atPath: welcomeURL.path) {
+            let previous = try Data(contentsOf: welcomeURL)
+            let digest = SHA256.hash(data: previous).map { String(format: "%02x", $0) }.joined()
+            guard digest == "593c070c0d300b8616d9a7e3b2ee34f25dfc90fe043e35e033a1d3f02c4e42cd" else { return }
+            try Data(contentsOf: source).write(to: welcomeURL, options: .atomic)
+        } else {
+            try Data(contentsOf: source).write(to: welcomeURL, options: .withoutOverwriting)
+        }
     }
 
     private var compact: Bool { sizeClass == .compact }
@@ -159,7 +166,7 @@ struct LibraryView: View {
                     ContentUnavailableView("空白文档", systemImage: "doc.text",
                                            description: Text("轻点右上角的编辑按钮开始写作"))
                 } else {
-                    MarkdownPreview(source: text).id(current)
+                    MarkdownPreview(source: text, welcome: current == welcomeURL).id(current)
                 }
             }
             .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Bo Markdown")
@@ -320,6 +327,7 @@ private struct FileRow: View {
 
 struct MarkdownPreview: UIViewRepresentable {
     let source: String
+    let welcome: Bool
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -334,6 +342,9 @@ struct MarkdownPreview: UIViewRepresentable {
     }
 
     func updateUIView(_ view: WKWebView, context: Context) {
+        guard !context.coordinator.hasSource || context.coordinator.source != source else { return }
+        context.coordinator.hasSource = true
+        context.coordinator.welcome = welcome
         context.coordinator.source = source
         if context.coordinator.ready { context.coordinator.render(view) }
     }
@@ -341,6 +352,8 @@ struct MarkdownPreview: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         var source = ""
         var ready = false
+        var hasSource = false
+        var welcome = false
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             ready = true
@@ -348,8 +361,8 @@ struct MarkdownPreview: UIViewRepresentable {
         }
 
         func render(_ view: WKWebView) {
-            view.callAsyncJavaScript("document.body.innerHTML = marked.parse(source); return true",
-                                     arguments: ["source": source], in: nil, in: .page) { result in
+            view.callAsyncJavaScript("await renderPreview(source, welcome); return true",
+                                     arguments: ["source": source, "welcome": welcome], in: nil, in: .page) { result in
                 if case .failure = result {
                     view.callAsyncJavaScript("document.body.innerText = source", arguments: ["source": self.source],
                                              in: nil, in: .page, completionHandler: nil)
