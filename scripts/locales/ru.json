@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "Обновлено 19 декабря 2026 г.",
     "Language": "Язык",
     "card": "Работа без интернета, формулы и схемы",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "Пишите обычным текстом, проверяйте формулы и схемы и храните файлы Markdown на устройстве.",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Превратите ответы ИИ в удобные заметки. Вставьте Markdown из ChatGPT или другого сервиса, проверьте заголовки, списки и формулы в предпросмотре и сохраните заметку на устройстве.",
     "Write in Markdown.<br><em>See it take shape.</em>": "Пишите в Markdown.<br><em>Сразу видите итог.</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "На компьютере откройте исходник и результат рядом. На телефоне перейдите в режим просмотра.",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Новые версии показывают схемы Mermaid и формулы KaTeX без интернета.",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Что такое Bo Markdown?",
       "Локальный редактор для создания и просмотра файлов .md, включая заметки, протоколы и техническую документацию."
+    ],
+    "ai-answers": [
+      "Почему в скопированном ответе ChatGPT видны ## и **?",
+      "Это знаки разметки Markdown. Вставьте ответ в Bo Markdown и откройте предпросмотр. «## Итоги» станет заголовком, а «**важно**» будет выделено жирным. Сохраните файл .md для дальнейшего редактирования. Если знаки исчезли при копировании, попросите ИИ выдать исходный текст Markdown и скопируйте его."
     ],
     "offline": [
       "Можно работать без сети и аккаунта?",

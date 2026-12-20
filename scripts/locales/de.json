@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "Stand 19. Dezember 2026",
     "Language": "Sprache",
     "card": "Offline schreiben, Formeln und Diagramme",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "Schreibe in Klartext, prüfe Formeln und Diagramme und speichere deine Markdown-Dateien lokal.",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Mach aus KI-Antworten übersichtliche Notizen. Füge Markdown aus ChatGPT oder anderen Tools ein, prüfe Überschriften, Listen und Formeln in der Vorschau und speichere alles lokal.",
     "Write in Markdown.<br><em>See it take shape.</em>": "In Markdown schreiben.<br><em>Das Ergebnis sehen.</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Am Computer stehen Quelltext und Vorschau nebeneinander. Auf dem Handy öffnest du die Vorschau per Fingertipp.",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Aktuelle Versionen zeigen Mermaid-Diagramme und KaTeX-Formeln auch offline an.",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Was ist Bo Markdown?",
       "Ein lokaler Markdown-Editor für .md-Dateien mit Vorschau, etwa für Notizen, Protokolle und technische Dokumentation."
+    ],
+    "ai-answers": [
+      "Warum sehe ich ## und ** in kopierten Antworten von ChatGPT?",
+      "Das sind Markdown-Zeichen. Füge die Antwort in Bo Markdown ein und wechsle zur Vorschau. Aus „## Fazit“ wird eine Überschrift und „**wichtig**“ erscheint fett. Speichere die Notiz als .md-Datei, um sie später zu bearbeiten. Fehlen die Zeichen, bitte die KI um den Markdown-Quelltext und kopiere ihn."
     ],
     "offline": [
       "Geht das offline ohne Konto?",

@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "更新於 2026 年 12 月 19 日",
     "Language": "語言",
     "card": "離線寫作 · 數學公式 · 流程圖",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "用純文字寫作，預覽公式與圖表，將 Markdown 文件保存在自己的裝置上。",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "把 AI 回答整理成排版清晰的筆記。貼上 ChatGPT 等工具產生的 Markdown，預覽標題、清單和公式，再將筆記存到裝置上。",
     "Write in Markdown.<br><em>See it take shape.</em>": "用 Markdown 寫作，<br><em>讓想法成形。</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "電腦上可並排顯示原始碼與排版結果。手機上輕點預覽，即可專心閱讀。",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "用 Mermaid 畫流程圖，用 KaTeX 排版數學公式。最新電腦與行動版本都能離線預覽。",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Bo Markdown 是什麼？",
       "這是一款本機 Markdown 編輯器，用來編寫和預覽 .md 純文字檔，適合會議記錄、技術文件與學習筆記。"
+    ],
+    "ai-answers": [
+      "從 ChatGPT 複製的回答裡有很多 ## 和 **，怎麼看排版？",
+      "這些是 Markdown 格式標記。將回答貼到 Bo Markdown，切換到「預覽」，「## 摘要」就會成為小標題，「**重點**」則會顯示為粗體。存成 .md 檔後還能繼續編輯。如果複製時遺失格式標記，可以請 AI 輸出 Markdown 原始碼再複製。"
     ],
     "offline": [
       "沒有網路也能用嗎？",

@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "Mise à jour le 19 décembre 2026",
     "Language": "Langue",
     "card": "Écriture hors ligne, formules et schémas",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "Écrivez en texte brut, visualisez formules et schémas et gardez vos fichiers Markdown sur votre appareil.",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Transformez les réponses de l’IA en notes lisibles. Collez le Markdown de ChatGPT ou d’un autre outil, vérifiez les titres, listes et formules, puis enregistrez vos notes sur votre appareil.",
     "Write in Markdown.<br><em>See it take shape.</em>": "Écrivez en Markdown.<br><em>Voyez le résultat.</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Sur ordinateur, affichez le texte et le rendu côte à côte. Sur mobile, touchez Aperçu pour lire.",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Les versions récentes affichent hors ligne les diagrammes Mermaid et les formules KaTeX.",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Qu’est-ce que Bo Markdown ?",
       "Un éditeur local pour écrire et prévisualiser des fichiers .md, des comptes rendus et de la documentation technique."
+    ],
+    "ai-answers": [
+      "Pourquoi la réponse copiée depuis ChatGPT contient-elle des ## et des ** ?",
+      "Ce sont des marques de mise en forme Markdown. Collez la réponse dans Bo Markdown et passez à l’aperçu. « ## Résumé » devient un titre et « **à retenir** » apparaît en gras. Enregistrez le fichier .md pour le modifier plus tard. Si les symboles ont disparu, demandez à l’IA le texte source Markdown et copiez-le."
     ],
     "offline": [
       "Puis-je écrire hors ligne sans compte ?",

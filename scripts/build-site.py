@@ -150,6 +150,8 @@ for lang,(home,native,locale) in languages.items():
 <div class="status"><output data-warning="{warning}">{draft}</output><span id="filename"></span><div><span id="count">0</span> {t('characters','字')}</div></div></div>
 <template id="welcome">{welcome}</template>
 <div class="scope"><button id="example">{example}</button> · {scope}</div></section>''')
+    ai_question,ai_answer=next((q,a) for key,q,a in items if key=='ai-answers')
+    guide.append(f'- [{ai_question}]({origin}{home}faq/#ai-answers) — {ai_answer}')
     shortcuts={
         'en':'Math|Code|Images|Diagrams','zh-Hans':'公式|代码|图片|图表','zh-Hant':'公式|程式碼|圖片|圖表',
         'ja':'数式|コード|画像|図','ko':'수식|코드|이미지|도표','fr':'Maths|Code|Images|Schémas',
@@ -157,7 +159,7 @@ for lang,(home,native,locale) in languages.items():
         'pt-BR':'Fórmulas|Código|Fotos|Diagramas','it':'Formule|Codice|Foto|Diagrammi',
         'ru':'Формулы|Код|Фото|Схемы'
     }[lang]
-    intro=t('Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.','用纯文本写作，随时预览公式与图表。Markdown 文档保存在你的设备上。')
+    intro=t('Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.','把 AI 回答变成排版清晰的笔记。粘贴 ChatGPT 等工具生成的 Markdown，预览标题、列表和公式，再把笔记存到本地。')
     hero=f'''<section class="hero">
 <a class="open-source" href="{repo}" rel="noopener">{tagline} {icon('arrow')}</a>
 <h1>{t("Write in Markdown.<br><em>See it take shape.</em>","用 Markdown 写作，<br><em>让想法成形。</em>")}</h1>
@@ -187,12 +189,12 @@ for lang,(home,native,locale) in languages.items():
         return ''.join(f'<details id="{key}"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
                        for key,q,a in rows)
     faq_heading=t('Frequently asked questions','常见问题')
-    body+=f'''<section class="wrap faq"><h2>{faq_heading}</h2>{answers(items[:4])}
+    body+=f'''<section class="wrap faq"><h2>{faq_heading}</h2>{answers(items[:5])}
 <a href="{home}faq/">{t("See all questions","查看全部问题")} →</a></section>'''
     page('',t('Offline Markdown editor for notes, math and diagrams','本地 Markdown 编辑器，支持公式与流程图'),
          t('Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.',
            'Bo Markdown 支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验或下载 Windows 安装包和 Android APK。'),hero+body)
-    groups=[(0,4,t('Writing and exporting','写作与导出')),(4,8,t('Downloads and local files','下载与本地文件')),(8,12,t('Formatting and compatibility','排版与兼容性'))]
+    groups=[(0,5,t('Writing and exporting','写作与导出')),(5,9,t('Downloads and local files','下载与本地文件')),(9,len(items),t('Formatting and compatibility','排版与兼容性'))]
     content=f'<article class="doc faq"><a href="{home}">← Bo Markdown</a><h1>{faq_heading}</h1>'
     for start,end,group in groups:
         content+=f'<h2>{group}</h2>'+answers(items[start:end])

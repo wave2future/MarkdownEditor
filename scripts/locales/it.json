@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "Aggiornato il 19 dicembre 2026",
     "Language": "Lingua",
     "card": "Scrittura offline, formule e diagrammi",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "Scrivi in testo semplice, visualizza formule e diagrammi e conserva i file Markdown sul dispositivo.",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Trasforma le risposte dell’IA in appunti leggibili. Incolla il Markdown di ChatGPT o di altri strumenti, controlla titoli, elenchi e formule in anteprima e salva gli appunti sul dispositivo.",
     "Write in Markdown.<br><em>See it take shape.</em>": "Scrivi in Markdown.<br><em>Guarda il risultato.</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Sul computer affianca sorgente e anteprima. Sul telefono tocca l’anteprima per leggere.",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Le versioni attuali mostrano i diagrammi Mermaid e le formule KaTeX anche offline.",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Cos’è Bo Markdown?",
       "Un editor locale per scrivere e visualizzare file .md, come appunti, verbali e documenti tecnici."
+    ],
+    "ai-answers": [
+      "Perché vedo ## e ** quando copio una risposta di ChatGPT?",
+      "Sono simboli di formattazione Markdown. Incolla la risposta in Bo Markdown e passa all’anteprima. “## Sintesi” diventa un titolo e “**importante**” appare in grassetto. Salva il file .md per modificarlo in seguito. Se i simboli scompaiono, chiedi all’IA il sorgente Markdown e copialo."
     ],
     "offline": [
       "Funziona offline senza account?",

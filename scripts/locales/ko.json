@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "2026년 12월 19일 업데이트",
     "Language": "언어",
     "card": "오프라인 작성 · 수식 · 다이어그램",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "일반 텍스트로 작성하고 수식과 도표를 미리 보세요. Markdown 파일은 내 기기에 저장됩니다.",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "AI 답변을 읽기 편한 노트로 정리하세요. ChatGPT 등에서 Markdown을 붙여넣고 제목, 목록, 수식을 미리 본 뒤 기기에 저장하세요.",
     "Write in Markdown.<br><em>See it take shape.</em>": "Markdown으로 쓰고<br><em>바로 확인하세요.</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "컴퓨터에서는 원문과 결과를 나란히 보고, 휴대폰에서는 미리보기로 읽을 수 있습니다.",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Mermaid로 흐름도를 그리고 KaTeX로 수식을 표시하세요. 최신 앱에서는 오프라인으로도 가능합니다.",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Bo Markdown은 무엇인가요?",
       "기기에서 .md 파일을 작성하고 미리 보는 Markdown 편집기입니다. 회의록, 기술 문서, 학습 노트에 적합합니다."
+    ],
+    "ai-answers": [
+      "ChatGPT 답변을 복사하면 ##와 **가 보이는데 서식은 어떻게 확인하나요?",
+      "Markdown 서식 기호입니다. Bo Markdown에 답변을 붙여넣고 미리보기로 전환하면 ‘## 요약’은 제목으로, ‘**핵심**’은 굵은 글씨로 표시됩니다. .md 파일로 저장하면 나중에 편집할 수 있습니다. 기호가 사라졌다면 AI에 Markdown 원문을 요청해 복사하세요."
     ],
     "offline": [
       "오프라인에서도 쓸 수 있나요?",

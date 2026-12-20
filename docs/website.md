@@ -36,7 +36,7 @@
 
 官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、11 个 hreflang 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
 
-编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前四条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
+编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前五条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
 
 发布后检查正式域名的 robots.txt、sitemap.xml 和两种语言的分享图片可访问。在 Google Search Console 和 Bing Webmaster Tools 验证域名后提交 https://bomarkdown.com/sitemap.xml 。检查 Cloudflare 访问策略是否符合对搜索及 AI 抓取的预期。可在站长工具中检查索引和查询表现，结构化数据及机器索引不保证排名或被引用。
 

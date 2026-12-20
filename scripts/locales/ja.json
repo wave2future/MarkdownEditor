@@ -39,7 +39,7 @@
     "Updated December 19, 2026": "更新日 2026年12月19日",
     "Language": "言語",
     "card": "オフライン執筆・数式・図表",
-    "Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.": "プレーンテキストで書き、数式や図を確認。Markdown ファイルは端末に保存できます。",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "AI の回答を読みやすいノートに。ChatGPT などから Markdown を貼り付け、見出しやリスト、数式をプレビューして端末に保存できます。",
     "Write in Markdown.<br><em>See it take shape.</em>": "Markdown で書く。<br><em>その場で形になる。</em>",
     "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "パソコンでは原稿と仕上がりを並べて表示。スマホではプレビューをタップして読めます。",
     "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Mermaid でフローチャートを、KaTeX で数式を表示。最新版ではどちらもオフラインで使えます。",
@@ -60,6 +60,10 @@
     "what-is-bo-markdown": [
       "Bo Markdown とは？",
       "端末上の .md ファイルを編集、プレビューできる Markdown エディタです。議事録や技術文書、学習ノートに使えます。"
+    ],
+    "ai-answers": [
+      "ChatGPT の回答をコピーすると ## や ** が表示されます。読みやすくするには？",
+      "これらは Markdown の書式記号です。回答を Bo Markdown に貼り付けてプレビューに切り替えると、「## まとめ」は見出しに、「**要点**」は太字になります。.md ファイルに保存すれば後から編集できます。記号が消える場合は、AI に Markdown のソースを出力してもらい、それをコピーしてください。"
     ],
     "offline": [
       "オフラインでも使えますか？",

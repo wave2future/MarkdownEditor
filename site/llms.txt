@@ -6,6 +6,7 @@
 ## English
 
 - [Online Editor](https://bomarkdown.com/editor/): Math, Mermaid and code highlighting
+- [Why do I see ## and ** when I copy a ChatGPT answer?](https://bomarkdown.com/faq/#ai-answers) — Those are Markdown formatting marks. Copy the answer and paste it into Bo Markdown, then switch to Preview. You’ll see ## Summary as a heading and **key point** in bold. Save the .md file to edit it later. If the marks are missing, ask the AI for Markdown and copy the raw text.
 - [Offline Markdown editor for notes, math and diagrams](https://bomarkdown.com/): Free and open source Markdown editor. Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.
 - [Markdown editor FAQ](https://bomarkdown.com/faq/): Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.
 - [Terms of Service](https://bomarkdown.com/terms/): These terms cover the Bo Markdown website, interactive demo and app downloads. Use them lawfully and respect other people’s rights.
@@ -15,6 +16,7 @@
 ## 简体中文
 
 - [在线编辑器](https://bomarkdown.com/zh/editor/): 公式、Mermaid 图表与代码高亮
+- [从 ChatGPT 复制的回答里有很多 ## 和 **，怎么才能看到排版？](https://bomarkdown.com/zh/faq/#ai-answers) — 这些符号是 Markdown 的格式标记。把回答粘贴到 Bo Markdown，切换到「预览」，就能看到「## 总结」变成小标题，「**重点**」显示为粗体。保存为 .md 文件，日后还能继续编辑。如果复制时丢了格式标记，可以让 AI 输出 Markdown 源码，再复制源码。
 - [本地 Markdown 编辑器，支持公式与流程图](https://bomarkdown.com/zh/): 免费开源的 Markdown 编辑器。Bo Markdown 支持离线写作、KaTeX 数学公式和 Mermaid 流程图。在线体验或下载 Windows 安装包和 Android APK。
 - [Markdown 编辑器常见问题](https://bomarkdown.com/zh/faq/): 了解 Bo Markdown 的各平台下载方式、离线使用、文件保存位置、Android 导入、PDF 导出、数学公式、Mermaid 流程图和文件兼容性。
 - [服务条款](https://bomarkdown.com/zh/terms/): 这些条款适用于 Bo Markdown 网站、在线体验和应用下载。请依法使用，并尊重他人的权利。
@@ -24,6 +26,7 @@
 ## 繁體中文
 
 - [線上編輯器](https://bomarkdown.com/zh-tw/editor/): 公式、Mermaid 圖表與程式碼醒目提示
+- [從 ChatGPT 複製的回答裡有很多 ## 和 **，怎麼看排版？](https://bomarkdown.com/zh-tw/faq/#ai-answers) — 這些是 Markdown 格式標記。將回答貼到 Bo Markdown，切換到「預覽」，「## 摘要」就會成為小標題，「**重點**」則會顯示為粗體。存成 .md 檔後還能繼續編輯。如果複製時遺失格式標記，可以請 AI 輸出 Markdown 原始碼再複製。
 - [離線 Markdown 編輯器，支援公式與圖表](https://bomarkdown.com/zh-tw/): 免費開源的 Markdown 編輯器。用 Bo Markdown 離線寫作，預覽 KaTeX 公式和 Mermaid 流程圖。線上體驗或下載 Windows 安裝程式與 Android APK。
 - [Markdown 編輯器常見問題](https://bomarkdown.com/zh-tw/faq/): 了解下載方式、本機儲存、PDF 匯出、數學公式及流程圖。
 - [服務條款](https://bomarkdown.com/zh-tw/terms/): 條款適用於 Bo Markdown 網站、線上體驗和下載。請合法使用並尊重他人權利。
@@ -33,6 +36,7 @@
 ## 日本語
 
 - [オンラインエディタ](https://bomarkdown.com/ja/editor/): 数式・Mermaid 図・コードの色分けに対応
+- [ChatGPT の回答をコピーすると ## や ** が表示されます。読みやすくするには？](https://bomarkdown.com/ja/faq/#ai-answers) — これらは Markdown の書式記号です。回答を Bo Markdown に貼り付けてプレビューに切り替えると、「## まとめ」は見出しに、「**要点**」は太字になります。.md ファイルに保存すれば後から編集できます。記号が消える場合は、AI に Markdown のソースを出力してもらい、それをコピーしてください。
 - [数式と図表に対応したオフライン Markdown エディタ](https://bomarkdown.com/ja/): 無料のオープンソース Markdown エディタ。Bo Markdown でオフライン執筆。KaTeX 数式と Mermaid 図表に対応。デモ、Windows 版、Android APK はこちら。
 - [Markdown エディタのよくある質問](https://bomarkdown.com/ja/faq/): ダウンロード、ローカル保存、PDF 出力、数式や図の表示に関する質問。
 - [利用規約](https://bomarkdown.com/ja/terms/): 本規約はサイト、デモ、ダウンロードに適用されます。法令と他者の権利を尊重してください。
@@ -42,6 +46,7 @@
 ## 한국어
 
 - [온라인 편집기](https://bomarkdown.com/ko/editor/): 수식, Mermaid 다이어그램, 코드 강조 지원
+- [ChatGPT 답변을 복사하면 ##와 **가 보이는데 서식은 어떻게 확인하나요?](https://bomarkdown.com/ko/faq/#ai-answers) — Markdown 서식 기호입니다. Bo Markdown에 답변을 붙여넣고 미리보기로 전환하면 ‘## 요약’은 제목으로, ‘**핵심**’은 굵은 글씨로 표시됩니다. .md 파일로 저장하면 나중에 편집할 수 있습니다. 기호가 사라졌다면 AI에 Markdown 원문을 요청해 복사하세요.
 - [수식과 도표를 지원하는 오프라인 Markdown 편집기](https://bomarkdown.com/ko/): 무료 오픈 소스 Markdown 편집기. Bo Markdown으로 오프라인에서 작성하고 KaTeX 수식과 Mermaid 도표를 확인하세요. 온라인 체험, Windows 설치 파일과 Android APK를 제공합니다.
 - [Markdown 편집기 도움말](https://bomarkdown.com/ko/faq/): 다운로드, 로컬 저장, PDF 내보내기와 수식 및 도표 사용 안내입니다.
 - [이용약관](https://bomarkdown.com/ko/terms/): 사이트, 체험 및 앱 다운로드에 적용됩니다. 법률 및 타인의 권리를 존중하세요.
@@ -51,6 +56,7 @@
 ## Français
 
 - [Éditeur en ligne](https://bomarkdown.com/fr/editor/): Formules, diagrammes Mermaid et coloration du code
+- [Pourquoi la réponse copiée depuis ChatGPT contient-elle des ## et des ** ?](https://bomarkdown.com/fr/faq/#ai-answers) — Ce sont des marques de mise en forme Markdown. Collez la réponse dans Bo Markdown et passez à l’aperçu. « ## Résumé » devient un titre et « **à retenir** » apparaît en gras. Enregistrez le fichier .md pour le modifier plus tard. Si les symboles ont disparu, demandez à l’IA le texte source Markdown et copiez-le.
 - [Éditeur Markdown hors ligne avec formules et schémas](https://bomarkdown.com/fr/): Éditeur Markdown gratuit et open source. Rédigez hors ligne avec Bo Markdown, KaTeX et Mermaid. Essayez la démo ou téléchargez la version Windows ou l’APK Android.
 - [FAQ de l’éditeur Markdown](https://bomarkdown.com/fr/faq/): Aide sur les fichiers locaux, le téléchargement, l’export PDF, les formules et Mermaid.
 - [Conditions d’utilisation](https://bomarkdown.com/fr/terms/): Ces conditions couvrent le site, la démo et les téléchargements. Respectez la loi et les droits des tiers.
@@ -60,6 +66,7 @@
 ## Deutsch
 
 - [Online-Editor](https://bomarkdown.com/de/editor/): Formeln, Mermaid und Syntaxhervorhebung
+- [Warum sehe ich ## und ** in kopierten Antworten von ChatGPT?](https://bomarkdown.com/de/faq/#ai-answers) — Das sind Markdown-Zeichen. Füge die Antwort in Bo Markdown ein und wechsle zur Vorschau. Aus „## Fazit“ wird eine Überschrift und „**wichtig**“ erscheint fett. Speichere die Notiz als .md-Datei, um sie später zu bearbeiten. Fehlen die Zeichen, bitte die KI um den Markdown-Quelltext und kopiere ihn.
 - [Offline-Markdown-Editor für Formeln und Diagramme](https://bomarkdown.com/de/): Kostenloser Open-Source-Editor für Markdown. Schreibe offline mit Bo Markdown, KaTeX und Mermaid. Probiere die Demo aus oder lade die Windows-Version oder die Android-APK herunter.
 - [Fragen zum Markdown-Editor](https://bomarkdown.com/de/faq/): Antworten zu Downloads, lokaler Speicherung, PDF-Export, Formeln und Diagrammen.
 - [Nutzungsbedingungen](https://bomarkdown.com/de/terms/): Diese Bedingungen gelten für Website, Demo und Downloads. Beachte Gesetze und Rechte Dritter.
@@ -69,6 +76,7 @@
 ## Español
 
 - [Editor en línea](https://bomarkdown.com/es/editor/): Fórmulas, diagramas Mermaid y resaltado de código
+- [¿Por qué aparecen ## y ** al copiar una respuesta de ChatGPT?](https://bomarkdown.com/es/faq/#ai-answers) — Son marcas de formato de Markdown. Pega la respuesta en Bo Markdown y abre la vista previa. «## Resumen» se verá como un título y «**clave**» en negrita. Guarda el archivo .md para editarlo después. Si al copiar se pierden las marcas, pide a la IA el código fuente Markdown y cópialo.
 - [Editor Markdown sin conexión para notas y diagramas](https://bomarkdown.com/es/): Editor Markdown gratuito y de código abierto. Escribe sin conexión con Bo Markdown, KaTeX y Mermaid. Prueba la demo o descarga el instalador de Windows y el APK de Android.
 - [Preguntas sobre el editor Markdown](https://bomarkdown.com/es/faq/): Respuestas sobre descargas, archivos locales, PDF, fórmulas y diagramas.
 - [Condiciones de uso](https://bomarkdown.com/es/terms/): Estas condiciones cubren el sitio, la demo y las descargas. Respeta la ley y los derechos de terceros.
@@ -78,6 +86,7 @@
 ## Português (Brasil)
 
 - [Editor online](https://bomarkdown.com/pt-br/editor/): Fórmulas, diagramas Mermaid e destaque de código
+- [Por que aparecem ## e ** quando copio uma resposta do ChatGPT?](https://bomarkdown.com/pt-br/faq/#ai-answers) — São marcas de formatação do Markdown. Cole a resposta no Bo Markdown e abra a prévia. “## Resumo” vira um título e “**destaque**” aparece em negrito. Salve o arquivo .md para editar depois. Se as marcas sumirem ao copiar, peça à IA o código-fonte em Markdown e copie esse texto.
 - [Editor Markdown offline com fórmulas e diagramas](https://bomarkdown.com/pt-br/): Editor Markdown gratuito e de código aberto. Escreva offline com Bo Markdown, KaTeX e Mermaid. Experimente a demonstração ou baixe o instalador para Windows e o APK para Android.
 - [Dúvidas sobre o editor Markdown](https://bomarkdown.com/pt-br/faq/): Respostas sobre downloads, arquivos locais, exportação em PDF, fórmulas e diagramas.
 - [Termos de uso](https://bomarkdown.com/pt-br/terms/): Estes termos abrangem o site, a demonstração e os downloads. Respeite a lei e os direitos de terceiros.
@@ -87,6 +96,7 @@
 ## Italiano
 
 - [Editor online](https://bomarkdown.com/it/editor/): Formule, diagrammi Mermaid e sintassi evidenziata
+- [Perché vedo ## e ** quando copio una risposta di ChatGPT?](https://bomarkdown.com/it/faq/#ai-answers) — Sono simboli di formattazione Markdown. Incolla la risposta in Bo Markdown e passa all’anteprima. “## Sintesi” diventa un titolo e “**importante**” appare in grassetto. Salva il file .md per modificarlo in seguito. Se i simboli scompaiono, chiedi all’IA il sorgente Markdown e copialo.
 - [Editor Markdown offline con formule e diagrammi](https://bomarkdown.com/it/): Editor Markdown gratuito e open source. Scrivi offline con Bo Markdown, KaTeX e Mermaid. Prova la demo o scarica il programma per Windows o l’APK Android.
 - [Domande sull’editor Markdown](https://bomarkdown.com/it/faq/): Risposte su download, file locali, esportazione PDF, formule e diagrammi.
 - [Termini di servizio](https://bomarkdown.com/it/terms/): I termini coprono sito, demo e download. Rispetta la legge e i diritti altrui.
@@ -96,6 +106,7 @@
 ## Русский
 
 - [Онлайн-редактор](https://bomarkdown.com/ru/editor/): Формулы, диаграммы Mermaid и подсветка кода
+- [Почему в скопированном ответе ChatGPT видны ## и **?](https://bomarkdown.com/ru/faq/#ai-answers) — Это знаки разметки Markdown. Вставьте ответ в Bo Markdown и откройте предпросмотр. «## Итоги» станет заголовком, а «**важно**» будет выделено жирным. Сохраните файл .md для дальнейшего редактирования. Если знаки исчезли при копировании, попросите ИИ выдать исходный текст Markdown и скопируйте его.
 - [Редактор Markdown для работы без интернета](https://bomarkdown.com/ru/): Бесплатный Markdown-редактор с открытым кодом. Пишите в Bo Markdown без интернета, используйте KaTeX и Mermaid. Попробуйте демо или скачайте установщик Windows и APK для Android.
 - [Вопросы о редакторе Markdown](https://bomarkdown.com/ru/faq/): Ответы о загрузке, локальных файлах, экспорте PDF, формулах и схемах.
 - [Условия использования](https://bomarkdown.com/ru/terms/): Условия охватывают сайт, демо и загрузки. Соблюдайте законы и права других людей.
