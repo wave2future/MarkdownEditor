@@ -7,10 +7,16 @@ async function verify(browser, width) {
   const page = await browser.newPage({viewport:{width, height:800}});
   const root = process.env.SITE_URL || 'http://127.0.0.1:8732';
   const problems = [];
+  let remoteLoads = 0;
   page.on('pageerror', e => problems.push(e.message));
   page.on('console', msg => { if (msg.type()==='error') problems.push(msg.text().slice(0,160)); });
   await page.route('**/*', async route => {
     const request = route.request();
+    if (request.url()==='https://example.org/test.jpg' && request.resourceType()==='image') {
+      remoteLoads++;
+      if (request.headers().referer) problems.push('Unexpected referrer');
+      return route.fulfill({path:'renderer/images/jupiter.jpg',contentType:'image/jpeg'});
+    }
     if (!request.url().startsWith(root+'/')) {
       problems.push(request.url().slice(0,100));
       return route.abort();
@@ -23,8 +29,36 @@ async function verify(browser, width) {
     return route.continue();
   });
   page.setDefaultTimeout(8000);
-  await page.goto(root+(width < 760 ? '/zh/editor/' : '/editor/'));
+  const home = root+(width < 760 ? '/zh/' : '/');
+  await page.goto(home);
+  const original = await page.inputValue('#demo textarea');
+  const jump = label => page.locator('.chapters').getByTitle(label,{exact:true}).click();
+  const demo = page.locator('#demo');
+  await jump('A little math');
+  await demo.locator('.katex-display').waitFor();
+  assert.equal(await demo.locator('.katex').count(),2);
+  assert.equal(await demo.locator('mfrac').count(),1);
+  assert.equal(await demo.locator('.hljs-keyword').count(),2);
+  await jump('Images');
+  await demo.locator('img[alt^=Jupiter]').evaluate(img=>img.decode());
+  await jump('Diagrams');
+  await demo.locator('.diagram').waitFor({timeout:20000});
+  assert(await demo.locator('.diagram').evaluate(img=>{
+    const box=img.getBoundingClientRect(),pane=img.closest('.paper').getBoundingClientRect();
+    return box.top >= pane.top-1 && box.bottom <= pane.bottom+1;
+  }), 'entire flowchart visible');
+  if (process.env.CAPTURE) await demo.screenshot({path:'/tmp/bo-home-'+width+'.png'});
+  await demo.locator('[data-mode=edit]').click();
+  await demo.locator('textarea').fill('![Test](https://example.org/test.jpg)\n<img src="https://example.org/no.jpg">');
+  await demo.locator('[data-mode=preview]').click();
+  await demo.locator('img[alt=Test]').evaluate(img=>img.decode());
+  assert.equal(remoteLoads,1);
+  await demo.locator('#reset').click();
+  assert.equal(await demo.locator('textarea').inputValue(),original);
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('bo.editor.tab.v1')),null);
+  await page.goto(home+'editor/');
   await page.click('#example');
+  assert.equal(await page.inputValue('textarea'),original);
   if (width < 760) await page.click('[data-mode=preview]');
   const preview = page.locator('.paper');
   const diagram = preview.locator('.diagram');

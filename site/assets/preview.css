@@ -1,0 +1,15 @@
+.paper a[href]{color:var(--blue);text-decoration:underline}
+.paper code{background:#eaf0fc;border-radius:5px;padding:2px 5px}
+.paper pre{padding:16px;background:#eaf0fc;border-radius:10px}
+.paper pre code{padding:0}
+.paper table{border-collapse:collapse}
+.paper img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}
+.paper .diagram{max-height:70vh}
+.paper .katex-display,.paper table{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.paper table{display:block;max-width:100%;margin:16px 0}
+.paper th{background:#edf2ff}
+.paper :is(th,td){padding:7px 12px;white-space:nowrap}
+.paper .katex svg{width:100%;height:inherit;fill:currentColor;stroke:none}
+.paper pre code.hljs{background:transparent;padding:0}
+.paper pre{margin:16px 0}
+.paper h3,.paper h4{margin:20px 0 10px}

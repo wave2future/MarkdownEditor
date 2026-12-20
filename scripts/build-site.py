@@ -68,12 +68,15 @@ for lang,(home,native,locale) in languages.items():
                         for code,(path,label,_) in languages.items())
         picker=f'<details class="languages"><summary aria-label="{t("Language","语言")} · {native}">{icon("globe")}<span>{lang.upper()}</span></summary><div>{choices}</div></details>'
         locales=''.join(f'<meta property="og:locale:alternate" content="{region}">' for _,_,region in languages.values() if region!=locale)
-        demo=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','demo')) if not slug else ''
-        if slug=='editor':
-            demo=''.join(f'<link rel="stylesheet" href="/assets/{name}.css">'
-                         for name in ('preview/katex','preview/highlight','editor'))
+        demo=''
+        if slug in ('','editor'):
+            styles=['preview/katex','preview/highlight','preview']
+            if slug:
+                styles.append('editor')
+            demo=''.join(f'<link rel="stylesheet" href="/assets/{name}.css">' for name in styles)
             demo+=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in
-                          ('marked','purify','preview/katex','preview/highlight','preview/markdown','editor'))
+                          ('marked','purify','preview/katex','preview/highlight','preview/markdown',
+                           'preview','editor' if slug else 'demo'))
         if not slug:
             desc=tagline+('。' if lang in ('zh-Hans','zh-Hant','ja') else '. ')+desc
         url=origin+home+suffix
@@ -107,7 +110,10 @@ for lang,(home,native,locale) in languages.items():
         if slug=='faq':
             document['mainEntity']=[{'@type':'Question','url':url+'#'+key,'name':q,
                 'acceptedAnswer':{'@type':'Answer','text':a}} for key,q,a in items]
-        style_policy='' if slug=='editor' else '<meta http-equiv="Content-Security-Policy" content="style-src &apos;self&apos;">'
+        policy="img-src 'self' data:;" if slug else ''
+        if slug and slug!='editor':
+            policy+=" style-src 'self';"
+        style_policy=f'<meta http-equiv="Content-Security-Policy" content="{policy}">' if policy else ''
         schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<',r'\u003c')
         desc=escape(desc)
         heading=escape(heading)
@@ -131,27 +137,6 @@ for lang,(home,native,locale) in languages.items():
 <main>{html}</main>
 <footer><div>{brand}<a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{home}terms/">{terms}</a><a href="{home}privacy/">{privacy}</a><a href="{repo}">GitHub {icon('arrow')}</a></div><small>© 2026 Bo Markdown</small></footer>
 </body></html>''',encoding='utf-8')
-    sample=t("""# Above the clouds
-
-A field guide to **watching the stars** from the ridge.
-
-## What to bring
-
-- [x] A warm jacket
-- [x] Binoculars
-- [ ] A red flashlight
-
-> Let your eyes adjust to the dark.""","""# 云端之上
-
-一份在山脊上**观察星空**的旅行笔记。
-
-## 出发前的清单
-
-- [x] 保暖外套
-- [x] 双筒望远镜
-- [ ] 红光手电筒
-
-> 给眼睛一点时间，慢慢适应黑暗。""")
     modes=''.join(f'<button data-mode="{mode}">{label}</button>' for mode,label in [('edit',t('Edit','编辑')),('split',t('Split','分栏')),('preview',t('Preview','预览'))])
     formats=''.join(f'<button data-format="{key}" title="{label}" aria-label="{label}">{symbol}</button>'
                     for key,label,symbol in zip(('heading','bold','italic','code','list','quote'),tools,
@@ -165,14 +150,22 @@ A field guide to **watching the stars** from the ridge.
 <div class="status"><output data-warning="{warning}">{draft}</output><span id="filename"></span><div><span id="count">0</span> {t('characters','字')}</div></div></div>
 <template id="welcome">{welcome}</template>
 <div class="scope"><button id="example">{example}</button> · {scope}</div></section>''')
+    shortcuts={
+        'en':'Math|Code|Images|Diagrams','zh-Hans':'公式|代码|图片|图表','zh-Hant':'公式|程式碼|圖片|圖表',
+        'ja':'数式|コード|画像|図','ko':'수식|코드|이미지|도표','fr':'Maths|Code|Images|Schémas',
+        'de':'Mathe|Code|Bilder|Diagramme','es':'Fórmulas|Código|Fotos|Diagramas',
+        'pt-BR':'Fórmulas|Código|Fotos|Diagramas','it':'Formule|Codice|Foto|Diagrammi',
+        'ru':'Формулы|Код|Фото|Схемы'
+    }[lang]
     intro=t('Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.','用纯文本写作，随时预览公式与图表。Markdown 文档保存在你的设备上。')
     hero=f'''<section class="hero">
 <a class="open-source" href="{repo}" rel="noopener">{tagline} {icon('arrow')}</a>
 <h1>{t("Write in Markdown.<br><em>See it take shape.</em>","用 Markdown 写作，<br><em>让想法成形。</em>")}</h1>
 <p>{intro}</p><div class="actions"><a class="btn" href="#download">{icon("down")}{t("Get Bo Markdown","下载 Bo Markdown")}</a><a class="btn plain" href="{home}editor/">{online} ↗</a></div>
 <div class="demo" id="demo" data-view="split">
-<div class="bar"><i></i><b>{icon('file')}{t('Stargazing.md','观星笔记.md')}</b><div>{modes}</div></div>
-<div class="panes"><textarea maxlength="10000" spellcheck="false" aria-label="{t('Markdown source','Markdown 源码')}">{escape(sample)}</textarea><article class="paper" aria-label="{t('Preview','预览')}"></article></div>
+<div class="bar"><i></i><b>{icon('file')}Welcome.md</b><div>{modes}</div></div>
+<div class="chapters" data-labels="{shortcuts}"></div>
+<div class="panes"><textarea maxlength="10000" spellcheck="false" aria-label="{t('Markdown source','Markdown 源码')}">{welcome}</textarea><article class="paper" aria-label="{t('Preview','预览')}"></article></div>
 <div class="status"><button id="reset">{icon('reset')}{t('Reset example','恢复示例')}</button><span>{t('Interactive demo · Changes are temporary','在线体验 · 内容不保存')}</span><small><span id="count"></span> {t('characters','字')}</small></div></div></section>'''
     cards=[
         ('panes',t('Edit and preview','边写边看'),t('On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.','桌面端并排查看源码和排版。手机上轻点「预览」，即可专注阅读。')),

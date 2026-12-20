@@ -1,6 +1,6 @@
 # Bo Markdown 官网
 
-静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 editor、faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
+静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 editor、faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。首页演示和独立编辑器共用 renderer/Welcome.md、site/assets/preview.js 和 preview.css。首页支持 HTTPS 图片预览，浏览器会向图片网站请求资源，不发送来源页。示例中的木星图使用本站副本。首页刷新会重置内容，不会影响独立编辑器草稿。
 
 ## 在线编辑器
 
