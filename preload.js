@@ -46,6 +46,7 @@ contextBridge.exposeInMainWorld('api', {
   confirmDiscard: (message) => ipcRenderer.invoke('dialog:confirm', message),
   handleMissingFile: (filePath, dirty) => ipcRenderer.invoke('dialog:file-missing', filePath, dirty),
   setDirty: (dirty) => ipcRenderer.send('doc:dirty-changed', dirty),
+  systemLanguage: process.argv.find(arg => arg.startsWith('--bo-system-lang='))?.split('=')[1] || 'en',
   setLang: (lang) => ipcRenderer.send('settings:lang', lang),
   openWelcome: () => ipcRenderer.invoke('welcome:open'),
   loadSession: () => ipcRenderer.invoke('session:load'),

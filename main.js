@@ -4,6 +4,7 @@ const { pathToFileURL } = require('url');
 const os = require('os');
 const crypto = require('crypto');
 const fs = require('fs/promises');
+const { resolveLanguage } = require('./lib/language');
 const LOCALES = require('./locales');
 const { DEFAULT_FORMAT, normalizeFormat, readDocument, writeDocument } = require('./lib/file-utils');
 
@@ -30,6 +31,7 @@ let pendingOpenPath = null; // 窗口就绪前收到的待打开文件（双击�
 let rendererReady = false;
 let isDirty = false;
 let closingAfterSave = false;
+let systemLang;
 let currentLang = 'en';
 const watchedFiles = new Map();
 const filesBeingSaved = new Set();
@@ -317,6 +319,7 @@ function createWindow() {
 
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
+      additionalArguments: ['--bo-system-lang=' + systemLang],
       contextIsolation: true,
       nodeIntegration: false,
       // preload 需要 require('highlight.js')，沙箱模式下不允许加载 npm 模块
@@ -485,6 +488,8 @@ if (!gotLock) {
   pendingOpenPath = fileFromArgv(process.argv);
 
   app.whenReady().then(async () => {
+    systemLang = resolveLanguage([...app.getPreferredSystemLanguages(), app.getLocale()]);
+    currentLang = systemLang;
     await loadRecent();
     createWindow();
     buildMenu();
@@ -635,7 +640,7 @@ ipcMain.handle('doc:print', async (event, bodyHtml, title) => {
 
 ipcMain.on('settings:lang', (event, lang) => {
   if (!isTrustedSender(event)) return;
-  if (LOCALES[lang]) {
+  if (typeof lang === 'string' && Object.hasOwn(LOCALES, lang)) {
     currentLang = lang;
     buildMenu();
   }
@@ -826,7 +831,7 @@ ipcMain.handle('image:choose', async (event, documentPath) => {
   if (!isTrustedSender(event) || typeof documentPath !== 'string') return null;
   const result = await dialog.showOpenDialog(mainWindow, {
     properties: ['openFile'],
-    filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'] }]
+    filters: [{ name: t().ui.image, extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'] }]
   });
   if (result.canceled || result.filePaths.length === 0) return null;
   return copyImageToAssets(result.filePaths[0], documentPath);

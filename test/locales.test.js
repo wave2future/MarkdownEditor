@@ -39,3 +39,20 @@ test('translated strings preserve interpolation placeholders', () => {
     }
   }
 });
+
+const { resolveLanguage } = require('../lib/language');
+
+test('desktop supports all website language preferences', () => {
+  const tags = 'en zh-Hans zh-Hant ja ko fr de es pt-BR it ru hi id vi tr ar th pl nl uk ms sv da nb fi cs ro hu he el'.split(' ');
+  const keys = tags.map(tag => resolveLanguage([tag]));
+  assert.deepEqual(keys.sort(), Object.keys(LOCALES).sort());
+});
+
+test('system language respects preference order, region and script', () => {
+  assert.equal(resolveLanguage(['invalid!', 'is-IS', 'he-IL', 'ko']), 'he');
+  assert.equal(resolveLanguage(['zh_HK']), 'zh-TW');
+  assert.equal(resolveLanguage(['zh-Hans-TW']), 'zh');
+  assert.equal(resolveLanguage(['pt-PT']), 'pt-BR');
+  assert.equal(resolveLanguage(['no-NO']), 'nb');
+  assert.equal(resolveLanguage(['is-IS']), 'en');
+});

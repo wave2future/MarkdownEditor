@@ -51,7 +51,10 @@ const gotoClose = document.getElementById('goto-close');
 const gotoCancel = document.getElementById('goto-cancel');
 const gotoSubmit = document.getElementById('goto-submit');
 
-let lang = localStorage.getItem('lang') || 'en';
+const savedLanguage = localStorage.getItem('lang');
+const languagePreference = Object.hasOwn(LOCALES, savedLanguage) ? savedLanguage : 'system';
+const systemLanguage = window.api.systemLanguage || 'en';
+let lang = languagePreference === 'system' ? systemLanguage : languagePreference;
 let themeSetting = localStorage.getItem('theme') || 'system';
 const DEFAULT_EDITOR_SETTINGS = Object.freeze({
   lineNumbers: false,
@@ -135,7 +138,7 @@ function scheduleAutoSave(tab) {
     try {
       const result = await window.api.saveFile(tab.filePath, content, tab.format, true);
       if (!result?.ok) {
-        flashStatus(L().ui.autoSaveFailed.replace('{error}', result?.error || 'Unknown error'));
+        flashStatus(L().ui.autoSaveFailed.replace('{error}', result?.error || L().ui.unknownError));
         return;
       }
       tab.format = documentFormat(result.format);
@@ -656,6 +659,10 @@ function renderMermaidPreview() {
 
 function render() {
   preview.innerHTML = renderMarkdown();
+  // A document can mix scripts independently of the interface language.
+  for (const block of preview.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,th,td')) {
+    if (!block.hasAttribute('dir')) block.dir = 'auto';
+  }
   renderMermaidPreview();
   renderOutline();
 }
@@ -690,7 +697,7 @@ function renderOutline() {
   headings.forEach((heading) => {
     const button = document.createElement('button');
     button.className = 'outline-item';
-    button.style.paddingLeft = `${6 + (heading.level - 1) * 12}px`;
+    button.style.paddingInlineStart = `${6 + (heading.level - 1) * 12}px`;
     button.textContent = heading.text;
     button.title = heading.text;
     button.addEventListener('click', () => {
@@ -790,7 +797,11 @@ function updateStatus() {
 
 function applyLang() {
   const ui = L().ui;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = { zh: 'zh-Hans', 'zh-TW': 'zh-Hant' }[lang] || lang;
+  document.documentElement.dir = lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr';
+  langSelect.options[0].text = ui.themeSystem + ' · ' + LOCALES[systemLanguage].name;
+  langSelect.setAttribute('aria-label', ui.language);
+  themeSelect.setAttribute('aria-label', ui.theme);
   const tips = {
     'btn-new': `${ui.new} (Ctrl+N)`,
     'btn-open': `${ui.open} (Ctrl+O)`,
@@ -873,17 +884,20 @@ function applyLang() {
 }
 
 // 语言下拉框：各语言显示自己的本名
+langSelect.add(new Option('', 'system'));
 for (const [code, dict] of Object.entries(LOCALES)) {
   const opt = document.createElement('option');
+  opt.dir = 'auto';
   opt.value = code;
   opt.textContent = dict.name;
   langSelect.appendChild(opt);
 }
-langSelect.value = lang;
+langSelect.value = languagePreference;
 langSelect.addEventListener('change', () => {
-  lang = langSelect.value;
-  localStorage.setItem('lang', lang);
+  lang = langSelect.value === 'system' ? systemLanguage : langSelect.value;
+  localStorage.setItem('lang', langSelect.value);
   applyLang();
+  cm.refresh();
 });
 
 // ---- 主题 ----
@@ -1145,7 +1159,8 @@ toggleFiles.onclick = () => {
 filesGrip.onpointerdown = event => filesGrip.setPointerCapture(event.pointerId);
 filesGrip.onpointermove = event => {
   if (!filesGrip.hasPointerCapture(event.pointerId)) return;
-  const width = Math.max(160, Math.min(480, event.clientX, innerWidth * .42));
+  const distance = document.dir === 'rtl' ? innerWidth - event.clientX : event.clientX;
+  const width = Math.max(160, Math.min(480, distance, innerWidth * .42));
   workspace.style.setProperty('--files-width', width + 'px');
   cm.refresh();
 };
@@ -1229,16 +1244,11 @@ async function openWelcome() {
 }
 
 function renderTabs() {
-  const label = { en: 'Document layout', zh: '文档布局', 'zh-TW': '文件配置', ja: '文書の配置', fr: 'Disposition des documents', ko: '문서 배치', de: 'Dokumentanordnung' }[lang] || 'Document layout';
-  document.getElementById('layout-label').textContent = label;
-  toggleFiles.title = L().menu.tabs;
-  if (lang.startsWith('zh')) {
-    layoutSelect.options[0].text = 'Vertical · 左侧栏';
-    layoutSelect.options[1].text = 'Horizontal · 顶部标签';
-  } else {
-    layoutSelect.options[0].text = 'Vertical';
-    layoutSelect.options[1].text = 'Horizontal';
-  }
+  const { menu, ui } = L();
+  document.getElementById('layout-label').textContent = ui.documentLayout;
+  toggleFiles.title = menu.tabs;
+  layoutSelect.options[0].text = ui.vertical;
+  layoutSelect.options[1].text = ui.horizontal;
   const scroll = tabbar.scrollTop;
   const horizontalScroll = tabbar.scrollLeft;
   tabbar.innerHTML = '';
@@ -1364,7 +1374,7 @@ async function saveFile() {
     const content = tab.doc.getValue();
     const result = await window.api.saveFile(tab.filePath, content, tab.format);
     if (!result?.ok) {
-      flashStatus(L().ui.saveFailed.replace('{error}', result?.error || 'Unknown error'));
+      flashStatus(L().ui.saveFailed.replace('{error}', result?.error || L().ui.unknownError));
       return false;
     }
     tab.format = documentFormat(result.format);
@@ -1642,7 +1652,8 @@ splitter.addEventListener('mousedown', (e) => {
 
   const onMove = (ev) => {
     const rect = main.getBoundingClientRect();
-    let pct = ((ev.clientX - rect.left) / rect.width) * 100;
+    const distance = document.dir === 'rtl' ? rect.right - ev.clientX : ev.clientX - rect.left;
+    let pct = (distance / rect.width) * 100;
     pct = Math.min(85, Math.max(15, pct));
     main.style.setProperty('--split-pos', pct + '%');
   };

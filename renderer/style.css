@@ -45,6 +45,8 @@ body {
 
 /* ---- 工具栏 ---- */
 #toolbar {
+  overflow-x: auto;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -89,6 +91,7 @@ body {
 .view-switch .icon-btn { height: 24px; border-radius: 5px; }
 
 #toolbar select {
+  max-width: min(175px, 20vw);
   height: 26px;
   padding: 0 4px;
   font-size: 12px;
@@ -197,7 +200,7 @@ body {
   align-self: center;
   width: 24px;
   height: 24px;
-  margin-left: 2px;
+  margin-inline-start: 2px;
   font-size: 16px;
   line-height: 1;
   color: var(--text-muted);
@@ -221,7 +224,7 @@ body {
   min-width: 0;
   padding: 8px;
   overflow: auto;
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   background: var(--bg-secondary);
 }
 
@@ -243,7 +246,7 @@ body {
   background: transparent;
   color: var(--text);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -273,7 +276,7 @@ body.drag-over #main::after {
 .find-bar {
   position: absolute;
   top: 8px;
-  right: 12px;
+  inset-inline-end: 12px;
   z-index: 15;
   display: flex;
   flex-direction: column;
@@ -418,13 +421,13 @@ body.drag-over #main::after {
   min-width: 0;
   padding: 16px 24px;
   overflow-y: auto;
-  border-left: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
   background: var(--bg);
 }
 
 /* 分屏模式下编辑区宽度由可拖动的分隔条控制（--split-pos，默认各占一半） */
 .mode-split #editor-host { flex: 0 0 var(--split-pos, 50%); }
-.mode-split #preview { flex: 1 1 0; border-left: none; }
+.mode-split #preview { flex: 1 1 0; border-inline-start: none; }
 
 /* 中间分隔条：仅分屏模式可见，可左右拖动 */
 #splitter { display: none; }
@@ -444,7 +447,7 @@ body.dragging #preview { pointer-events: none; }
 
 .mode-edit #preview { display: none; }
 .mode-preview #editor-host { display: none; }
-.mode-preview #preview { border-left: none; }
+.mode-preview #preview { border-inline-start: none; }
 
 /* ---- 状态栏 ---- */
 #statusbar {
@@ -500,7 +503,7 @@ body.dragging #preview { pointer-events: none; }
 .modal-header button { border: none; background: transparent; color: var(--text); cursor: pointer; font-size: 22px; }
 .history-list { max-height: 520px; padding: 8px; overflow: auto; }
 .history-empty { padding: 28px; color: var(--text-muted); text-align: center; }
-.history-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: none; border-radius: 7px; background: transparent; color: var(--text); cursor: pointer; text-align: left; }
+.history-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: none; border-radius: 7px; background: transparent; color: var(--text); cursor: pointer; text-align: start; }
 .history-item:hover { background: var(--btn-hover); }
 .history-item time { flex: 1; }
 .history-item span { color: var(--text-muted); font-size: 12px; }
@@ -519,11 +522,11 @@ body.dragging #preview { pointer-events: none; }
 }
 .diff-headings { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: var(--bg-secondary); }
 .diff-headings strong { padding: 8px 12px; font-size: 12px; }
-.diff-headings strong + strong { border-left: 1px solid var(--border); }
+.diff-headings strong + strong { border-inline-start: 1px solid var(--border); }
 .diff-content { min-height: 0; max-height: 55vh; overflow: auto; font-family: "Cascadia Code", Consolas, Menlo, monospace; font-size: 12px; }
 .diff-row { display: grid; grid-template-columns: 1fr 1fr; min-width: 700px; }
 .diff-cell { display: grid; grid-template-columns: 44px 1fr; min-height: 22px; border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }
-.diff-cell + .diff-cell { border-left: 1px solid var(--border); }
+.diff-cell + .diff-cell { border-inline-start: 1px solid var(--border); }
 .diff-line-number { padding: 3px 7px; color: var(--text-muted); background: var(--bg-secondary); text-align: right; user-select: none; }
 .diff-line-text { padding: 3px 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .diff-row.change .diff-cell:first-child, .diff-row.remove .diff-cell:first-child { background: rgba(239, 68, 68, .14); }
@@ -537,7 +540,7 @@ body.dragging #preview { pointer-events: none; }
 .settings-grid { display: grid; gap: 2px; padding: 12px 16px; }
 .settings-grid label { display: flex; align-items: center; min-height: 38px; gap: 16px; }
 .settings-grid label span { flex: 1; }
-.settings-grid select, .settings-grid input[type="number"], .goto-body input { width: 140px; height: 30px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--text); }
+.settings-grid select, .settings-grid input[type="number"], .goto-body input { width: min(210px, 40vw); height: 30px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--text); }
 .settings-grid input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); }
 .goto-card { width: min(380px, 90vw); }
 .goto-body { padding: 18px 16px; }
@@ -556,11 +559,11 @@ body.dragging #preview { pointer-events: none; }
 .markdown-body h3 { font-size: 1.2em; }
 .markdown-body p, .markdown-body ul, .markdown-body ol,
 .markdown-body blockquote, .markdown-body table, .markdown-body pre { margin-bottom: 12px; }
-.markdown-body ul, .markdown-body ol { padding-left: 2em; }
+.markdown-body ul, .markdown-body ol { padding-inline-start: 2em; }
 .markdown-body blockquote {
   padding: 0 1em;
   color: var(--text-muted);
-  border-left: 4px solid var(--border);
+  border-inline-start: 4px solid var(--border);
 }
 .markdown-body code {
   font-family: "Cascadia Code", Consolas, Menlo, monospace;
@@ -592,7 +595,7 @@ body.dragging #preview { pointer-events: none; }
 #workspace.vertical { flex-direction:row; }
 #main { min-width:0; }
 #tabbar[hidden], #tabbar[hidden] + #files-grip { display:none; }
-.vertical #files-grip { flex:0 0 5px; background:var(--bg-secondary); cursor:col-resize; touch-action:none; border-right:1px solid var(--border); }
+.vertical #files-grip { flex:0 0 5px; background:var(--bg-secondary); cursor:col-resize; touch-action:none; border-inline-end:1px solid var(--border); }
 .vertical #files-grip:hover { background:var(--accent); }
 .vertical #tabbar { flex:0 0 min(var(--files-width),42vw); flex-direction:column; overflow:auto; padding:8px 4px 8px 8px; gap:4px; }
 .vertical .tab { flex:none; max-width:none; padding:10px; border-radius:8px; border-bottom:1px solid transparent; }
@@ -613,6 +616,13 @@ body.dragging #preview { pointer-events: none; }
 #launch.ready { animation: launch-out .2s ease-out forwards; }
 @keyframes launch-out { to { opacity:0; visibility:hidden; } }
 @media (prefers-reduced-motion: reduce) { #launch.ready { display:none; } }
-.welcome-link { position:sticky; bottom:0; flex:none; margin-top:auto; text-align:left; padding:14px 10px; border:none; border-top:1px solid var(--border); background:var(--bg-secondary); color:var(--text); font-weight:600; cursor:pointer; }
+.welcome-link { position:sticky; bottom:0; flex:none; margin-top:auto; text-align:start; padding:14px 10px; border:none; border-top:1px solid var(--border); background:var(--bg-secondary); color:var(--text); font-weight:600; cursor:pointer; }
 .welcome-link:hover, .welcome-link.active { background:var(--bg); color:var(--accent); }
 .vertical #tabbar { scroll-padding-bottom:60px; }
+
+/* Keep source syntax, formulas and file paths stable in mirrored interfaces. */
+.CodeMirror, .markdown-body pre, .markdown-body code, .katex, .katex-display,
+#status-path, #diff-path, .diff-line-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
