@@ -23,7 +23,7 @@ for (const href of ['file:///app/renderer/index.html','file:///App/Preview/previ
     const copy = new URL('images/jupiter.jpg',href).href;
     const legacy = welcome.replace(original,'images/jupiter.jpg');
     assert.notEqual(legacy,welcome);
-    for (const md of [welcome, context.welcomeMarkdown(legacy), context.welcomeMarkdown(
+    for (const md of [welcome, legacy, legacy.replaceAll('\n', '\r\n'), context.welcomeMarkdown(legacy), context.welcomeMarkdown(
       legacy.replace('![Jupiter and its moons](images/jupiter.jpg)','```markdown\n$&\n```'))]) {
       const html = marked.parse(md);
       assert.ok(html.includes(`<a href="${original}"><img src="${copy}" alt="Jupiter and its moons"></a>`));
@@ -34,6 +34,7 @@ for (const href of ['file:///app/renderer/index.html','file:///App/Preview/previ
     assert.ok(linked.includes(`<a href="${credit}"><img`));
     assert.ok(marked.parse('![A](https://example.org/pic.jpg)').includes('src="https://example.org/pic.jpg"'));
     if (href.endsWith('index.html')) {
+      assert.ok(marked.parse('![Jupiter and its moons](images/jupiter.jpg)').includes('file:///Documents/images/jupiter.jpg'));
       assert.ok(marked.parse('![My photo](images/jupiter.jpg)').includes('file:///Documents/images/jupiter.jpg'));
     }
   });

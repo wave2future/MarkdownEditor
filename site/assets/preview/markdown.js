@@ -243,6 +243,18 @@ const inlineArithmetic = {
 // Never nest the original-image link inside an author-supplied Markdown link.
 let renderingLink = false;
 marked.use({
+  hooks: {
+    preprocess(source) {
+      // Old exported examples only contained the Markdown, not the images folder.
+      // Match the sample itself, never an arbitrary file named jupiter.jpg.
+      if (/^\uFEFF?# Welcome to Bo Markdown[ \t]*\r?\n/.test(source) &&
+          source.includes('![Jupiter and its moons](images/jupiter.jpg)') &&
+          source.includes('[Image credit: NASA](https://science.nasa.gov/resource/family-portrait-of-the-jovian-system/)')) {
+        return welcomeMarkdown(source);
+      }
+      return source;
+    }
+  },
   breaks: true,
   gfm: true,
   extensions: [blockMath, inlineMath, bareMath, inlineArithmetic],
