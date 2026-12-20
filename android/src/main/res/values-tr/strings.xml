@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Dosyalar</string>
+    <string name="edit">Düzenle</string>
+    <string name="preview">Önizleme</string>
+    <string name="actions">Belge işlemleri</string>
+    <string name="no_browser">Kullanılabilir tarayıcı yok</string>
+    <string name="open_notebook">Not defteri açılamadı</string>
+    <string name="new_document">Yeni belge</string>
+    <string name="import_copy">Kopyasını içe aktar</string>
+    <string name="export_markdown">Markdown olarak dışa aktar</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="language">Dil</string>
+    <string name="follow_system">Sistem dilini kullan</string>
+    <string name="welcome_export">Kopyaya ad vermek için karşılama belgesini dışa aktarın.</string>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="enter_name">Bir ad girin</string>
+    <string name="rename_failed">Ad değiştirilemedi. Başka bir ad seçin.</string>
+    <string name="on_device">Bu cihazda</string>
+    <string name="new_document_short">Yeni</string>
+    <string name="large_file">Dosya 4 MiB sınırını aşıyor</string>
+    <string name="open_failed">Dosya açılamadı</string>
+    <string name="create_failed">Dosya oluşturulamadı</string>
+    <string name="save_failed">Kaydedilemedi</string>
+    <string name="imported">İçe aktarılan belge</string>
+    <string name="exported">Dışa aktarıldı</string>
+    <string name="operation_failed">Dosya işlemi başarısız</string>
+    <string name="untitled">Başlıksız</string>
+</resources>

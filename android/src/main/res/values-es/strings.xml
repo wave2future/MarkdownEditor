@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Archivos</string>
+    <string name="edit">Editar</string>
+    <string name="preview">Vista previa</string>
+    <string name="actions">Acciones del documento</string>
+    <string name="no_browser">No hay ningún navegador disponible</string>
+    <string name="open_notebook">No se puede abrir el cuaderno</string>
+    <string name="new_document">Nuevo documento</string>
+    <string name="import_copy">Importar una copia</string>
+    <string name="export_markdown">Exportar Markdown</string>
+    <string name="rename">Cambiar nombre</string>
+    <string name="language">Idioma</string>
+    <string name="follow_system">Usar el idioma del sistema</string>
+    <string name="welcome_export">Exporta el documento de bienvenida para dar nombre a la copia.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+    <string name="enter_name">Escribe un nombre</string>
+    <string name="rename_failed">No se pudo cambiar el nombre. Elige otro.</string>
+    <string name="on_device">En este dispositivo</string>
+    <string name="new_document_short">Nuevo</string>
+    <string name="large_file">El archivo supera los 4 MiB</string>
+    <string name="open_failed">No se puede abrir el archivo</string>
+    <string name="create_failed">No se puede crear el archivo</string>
+    <string name="save_failed">No se pudo guardar</string>
+    <string name="imported">Documento importado</string>
+    <string name="exported">Exportación completada</string>
+    <string name="operation_failed">Error al procesar el archivo</string>
+    <string name="untitled">Sin título</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Fail</string>
+    <string name="edit">Edit</string>
+    <string name="preview">Pratonton</string>
+    <string name="actions">Tindakan dokumen</string>
+    <string name="no_browser">Tiada pelayar tersedia</string>
+    <string name="open_notebook">Buku nota tidak dapat dibuka</string>
+    <string name="new_document">Dokumen baharu</string>
+    <string name="import_copy">Import salinan</string>
+    <string name="export_markdown">Eksport Markdown</string>
+    <string name="rename">Namakan semula</string>
+    <string name="language">Bahasa</string>
+    <string name="follow_system">Gunakan bahasa sistem</string>
+    <string name="welcome_export">Eksport dokumen alu-aluan untuk menamakan salinannya.</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="enter_name">Masukkan nama</string>
+    <string name="rename_failed">Nama tidak dapat ditukar. Pilih nama lain.</string>
+    <string name="on_device">Pada peranti ini</string>
+    <string name="new_document_short">Baharu</string>
+    <string name="large_file">Saiz fail melebihi 4 MiB</string>
+    <string name="open_failed">Fail tidak dapat dibuka</string>
+    <string name="create_failed">Fail tidak dapat dicipta</string>
+    <string name="save_failed">Gagal menyimpan</string>
+    <string name="imported">Dokumen diimport</string>
+    <string name="exported">Berjaya dieksport</string>
+    <string name="operation_failed">Operasi fail gagal</string>
+    <string name="untitled">Tanpa tajuk</string>
+</resources>

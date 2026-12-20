@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Files</string>
+    <string name="edit">Edit</string>
+    <string name="preview">Preview</string>
+    <string name="actions">Document actions</string>
+    <string name="no_browser">No browser available</string>
+    <string name="open_notebook">Cannot open notebook</string>
+    <string name="new_document">New document</string>
+    <string name="import_copy">Import a copy</string>
+    <string name="export_markdown">Export Markdown</string>
+    <string name="rename">Rename</string>
+    <string name="language">Language</string>
+    <string name="follow_system">Use system language</string>
+    <string name="welcome_export">Export the welcome document to make a named copy.</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="enter_name">Enter a name</string>
+    <string name="rename_failed">Cannot rename. Choose a different name.</string>
+    <string name="on_device">On this device</string>
+    <string name="new_document_short">New</string>
+    <string name="large_file">File exceeds 4 MiB</string>
+    <string name="open_failed">Cannot open file</string>
+    <string name="create_failed">Cannot create file</string>
+    <string name="save_failed">Save failed</string>
+    <string name="imported">Imported</string>
+    <string name="exported">Exported</string>
+    <string name="operation_failed">File operation failed</string>
+    <string name="untitled">Untitled</string>
+</resources>

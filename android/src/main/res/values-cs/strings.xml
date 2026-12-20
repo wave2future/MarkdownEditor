@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Soubory</string>
+    <string name="edit">Upravit</string>
+    <string name="preview">Náhled</string>
+    <string name="actions">Akce dokumentu</string>
+    <string name="no_browser">Není dostupný žádný prohlížeč</string>
+    <string name="open_notebook">Nelze otevřít zápisník</string>
+    <string name="new_document">Nový dokument</string>
+    <string name="import_copy">Importovat kopii</string>
+    <string name="export_markdown">Exportovat Markdown</string>
+    <string name="rename">Přejmenovat</string>
+    <string name="language">Jazyk</string>
+    <string name="follow_system">Použít jazyk systému</string>
+    <string name="welcome_export">Exportujte uvítací dokument a pojmenujte jeho kopii.</string>
+    <string name="cancel">Zrušit</string>
+    <string name="save">Uložit</string>
+    <string name="enter_name">Zadejte název</string>
+    <string name="rename_failed">Soubor nelze přejmenovat. Zvolte jiný název.</string>
+    <string name="on_device">V tomto zařízení</string>
+    <string name="new_document_short">Nový</string>
+    <string name="large_file">Soubor je větší než 4 MiB</string>
+    <string name="open_failed">Soubor nelze otevřít</string>
+    <string name="create_failed">Soubor nelze vytvořit</string>
+    <string name="save_failed">Uložení se nezdařilo</string>
+    <string name="imported">Importovaný dokument</string>
+    <string name="exported">Export dokončen</string>
+    <string name="operation_failed">Operace se souborem se nezdařila</string>
+    <string name="untitled">Bez názvu</string>
+</resources>

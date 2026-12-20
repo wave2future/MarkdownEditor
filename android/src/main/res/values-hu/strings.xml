@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Fájlok</string>
+    <string name="edit">Szerkesztés</string>
+    <string name="preview">Előnézet</string>
+    <string name="actions">Dokumentumműveletek</string>
+    <string name="no_browser">Nincs elérhető böngésző</string>
+    <string name="open_notebook">Nem nyitható meg a jegyzetfüzet</string>
+    <string name="new_document">Új dokumentum</string>
+    <string name="import_copy">Másolat importálása</string>
+    <string name="export_markdown">Exportálás Markdown formátumban</string>
+    <string name="rename">Átnevezés</string>
+    <string name="language">Nyelv</string>
+    <string name="follow_system">A rendszer nyelvének használata</string>
+    <string name="welcome_export">Exportáld az üdvözlő dokumentumot, hogy nevet adhass a másolatnak.</string>
+    <string name="cancel">Mégse</string>
+    <string name="save">Mentés</string>
+    <string name="enter_name">Adj meg egy nevet</string>
+    <string name="rename_failed">Sikertelen átnevezés. Válassz másik nevet.</string>
+    <string name="on_device">Ezen az eszközön</string>
+    <string name="new_document_short">Új</string>
+    <string name="large_file">A fájl mérete meghaladja a 4 MiB-ot</string>
+    <string name="open_failed">A fájl nem nyitható meg</string>
+    <string name="create_failed">A fájl nem hozható létre</string>
+    <string name="save_failed">Sikertelen mentés</string>
+    <string name="imported">Importált dokumentum</string>
+    <string name="exported">Sikeres exportálás</string>
+    <string name="operation_failed">Sikertelen fájlművelet</string>
+    <string name="untitled">Névtelen</string>
+</resources>

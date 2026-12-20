@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">קבצים</string>
+    <string name="edit">עריכה</string>
+    <string name="preview">תצוגה מקדימה</string>
+    <string name="actions">פעולות במסמך</string>
+    <string name="no_browser">אין דפדפן זמין</string>
+    <string name="open_notebook">לא ניתן לפתוח את המחברת</string>
+    <string name="new_document">מסמך חדש</string>
+    <string name="import_copy">ייבוא עותק</string>
+    <string name="export_markdown">ייצוא בפורמט Markdown</string>
+    <string name="rename">שינוי שם</string>
+    <string name="language">שפה</string>
+    <string name="follow_system">שפת המערכת</string>
+    <string name="welcome_export">כדי לתת שם לעותק יש לייצא את מסמך הפתיחה.</string>
+    <string name="cancel">ביטול</string>
+    <string name="save">שמירה</string>
+    <string name="enter_name">יש להזין שם</string>
+    <string name="rename_failed">לא ניתן לשנות את השם. יש לבחור שם אחר.</string>
+    <string name="on_device">במכשיר זה</string>
+    <string name="new_document_short">חדש</string>
+    <string name="large_file">גודל הקובץ עולה על 4 MiB</string>
+    <string name="open_failed">לא ניתן לפתוח את הקובץ</string>
+    <string name="create_failed">לא ניתן ליצור את הקובץ</string>
+    <string name="save_failed">השמירה נכשלה</string>
+    <string name="imported">מסמך מיובא</string>
+    <string name="exported">הייצוא הושלם</string>
+    <string name="operation_failed">פעולת הקובץ נכשלה</string>
+    <string name="untitled">ללא כותרת</string>
+</resources>

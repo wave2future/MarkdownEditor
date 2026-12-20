@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Pliki</string>
+    <string name="edit">Edytuj</string>
+    <string name="preview">Podgląd</string>
+    <string name="actions">Opcje dokumentu</string>
+    <string name="no_browser">Brak dostępnej przeglądarki</string>
+    <string name="open_notebook">Nie można otworzyć notatnika</string>
+    <string name="new_document">Nowy dokument</string>
+    <string name="import_copy">Importuj kopię</string>
+    <string name="export_markdown">Eksportuj jako Markdown</string>
+    <string name="rename">Zmień nazwę</string>
+    <string name="language">Język</string>
+    <string name="follow_system">Użyj języka systemu</string>
+    <string name="welcome_export">Wyeksportuj dokument powitalny, aby nadać nazwę kopii.</string>
+    <string name="cancel">Anuluj</string>
+    <string name="save">Zapisz</string>
+    <string name="enter_name">Wpisz nazwę</string>
+    <string name="rename_failed">Nie można zmienić nazwy. Wybierz inną.</string>
+    <string name="on_device">Na tym urządzeniu</string>
+    <string name="new_document_short">Nowy</string>
+    <string name="large_file">Plik przekracza 4 MiB</string>
+    <string name="open_failed">Nie można otworzyć pliku</string>
+    <string name="create_failed">Nie można utworzyć pliku</string>
+    <string name="save_failed">Zapis nie powiódł się</string>
+    <string name="imported">Importowany dokument</string>
+    <string name="exported">Wyeksportowano</string>
+    <string name="operation_failed">Operacja na pliku nie powiodła się</string>
+    <string name="untitled">Bez tytułu</string>
+</resources>

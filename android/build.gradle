@@ -4,6 +4,8 @@ apply plugin: "com.android.application"
 android {
     namespace 'com.zmlkit.bomarkdown'
     compileSdk 36
+    // The language picker works offline, including installs from app bundles.
+    bundle { language { enableSplit = false } }
     defaultConfig {
         applicationId 'com.zmlkit.bomarkdown'
         minSdk 26

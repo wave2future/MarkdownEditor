@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Файли</string>
+    <string name="edit">Змінити</string>
+    <string name="preview">Перегляд</string>
+    <string name="actions">Дії з документом</string>
+    <string name="no_browser">Немає доступного браузера</string>
+    <string name="open_notebook">Не вдалося відкрити записник</string>
+    <string name="new_document">Новий документ</string>
+    <string name="import_copy">Імпортувати копію</string>
+    <string name="export_markdown">Експортувати Markdown</string>
+    <string name="rename">Перейменувати</string>
+    <string name="language">Мова</string>
+    <string name="follow_system">Використовувати мову системи</string>
+    <string name="welcome_export">Експортуйте вітальний документ, щоб дати назву копії.</string>
+    <string name="cancel">Скасувати</string>
+    <string name="save">Зберегти</string>
+    <string name="enter_name">Введіть назву</string>
+    <string name="rename_failed">Не вдалося перейменувати. Виберіть іншу назву.</string>
+    <string name="on_device">На цьому пристрої</string>
+    <string name="new_document_short">Створити</string>
+    <string name="large_file">Розмір файлу перевищує 4 МіБ</string>
+    <string name="open_failed">Не вдалося відкрити файл</string>
+    <string name="create_failed">Не вдалося створити файл</string>
+    <string name="save_failed">Не вдалося зберегти</string>
+    <string name="imported">Імпортований документ</string>
+    <string name="exported">Експортовано</string>
+    <string name="operation_failed">Не вдалося виконати дію з файлом</string>
+    <string name="untitled">Без назви</string>
+</resources>

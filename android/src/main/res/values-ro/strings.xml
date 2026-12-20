@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Fișiere</string>
+    <string name="edit">Editează</string>
+    <string name="preview">Previzualizare</string>
+    <string name="actions">Acțiuni pentru document</string>
+    <string name="no_browser">Niciun browser disponibil</string>
+    <string name="open_notebook">Nu se poate deschide caietul</string>
+    <string name="new_document">Document nou</string>
+    <string name="import_copy">Importă o copie</string>
+    <string name="export_markdown">Exportă în Markdown</string>
+    <string name="rename">Redenumește</string>
+    <string name="language">Limbă</string>
+    <string name="follow_system">Folosește limba sistemului</string>
+    <string name="welcome_export">Exportă documentul de bun venit pentru a da un nume copiei.</string>
+    <string name="cancel">Anulează</string>
+    <string name="save">Salvează</string>
+    <string name="enter_name">Introdu un nume</string>
+    <string name="rename_failed">Redenumirea a eșuat. Alege alt nume.</string>
+    <string name="on_device">Pe acest dispozitiv</string>
+    <string name="new_document_short">Nou</string>
+    <string name="large_file">Fișierul depășește 4 MiB</string>
+    <string name="open_failed">Nu se poate deschide fișierul</string>
+    <string name="create_failed">Nu se poate crea fișierul</string>
+    <string name="save_failed">Salvarea a eșuat</string>
+    <string name="imported">Document importat</string>
+    <string name="exported">Export finalizat</string>
+    <string name="operation_failed">Operațiunea cu fișierul a eșuat</string>
+    <string name="untitled">Fără titlu</string>
+</resources>

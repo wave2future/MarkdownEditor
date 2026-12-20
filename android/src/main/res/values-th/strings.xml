@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">ไฟล์</string>
+    <string name="edit">แก้ไข</string>
+    <string name="preview">ดูตัวอย่าง</string>
+    <string name="actions">การทำงานกับเอกสาร</string>
+    <string name="no_browser">ไม่มีเบราว์เซอร์ที่ใช้ได้</string>
+    <string name="open_notebook">เปิดสมุดบันทึกไม่ได้</string>
+    <string name="new_document">เอกสารใหม่</string>
+    <string name="import_copy">นำเข้าสำเนา</string>
+    <string name="export_markdown">ส่งออก Markdown</string>
+    <string name="rename">เปลี่ยนชื่อ</string>
+    <string name="language">ภาษา</string>
+    <string name="follow_system">ใช้ภาษาของระบบ</string>
+    <string name="welcome_export">ส่งออกเอกสารต้อนรับเพื่อตั้งชื่อสำเนา</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="save">บันทึก</string>
+    <string name="enter_name">ป้อนชื่อ</string>
+    <string name="rename_failed">เปลี่ยนชื่อไม่ได้ โปรดเลือกชื่ออื่น</string>
+    <string name="on_device">ในอุปกรณ์นี้</string>
+    <string name="new_document_short">ใหม่</string>
+    <string name="large_file">ไฟล์มีขนาดเกิน 4 MiB</string>
+    <string name="open_failed">เปิดไฟล์ไม่ได้</string>
+    <string name="create_failed">สร้างไฟล์ไม่ได้</string>
+    <string name="save_failed">บันทึกไม่สำเร็จ</string>
+    <string name="imported">เอกสารที่นำเข้า</string>
+    <string name="exported">ส่งออกแล้ว</string>
+    <string name="operation_failed">ดำเนินการกับไฟล์ไม่สำเร็จ</string>
+    <string name="untitled">ไม่มีชื่อ</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Filer</string>
+    <string name="edit">Rediger</string>
+    <string name="preview">Forhåndsvis</string>
+    <string name="actions">Dokumentvalg</string>
+    <string name="no_browser">Ingen tilgjengelig nettleser</string>
+    <string name="open_notebook">Kan ikke åpne notatblokken</string>
+    <string name="new_document">Nytt dokument</string>
+    <string name="import_copy">Importer en kopi</string>
+    <string name="export_markdown">Eksporter Markdown</string>
+    <string name="rename">Gi nytt navn</string>
+    <string name="language">Språk</string>
+    <string name="follow_system">Bruk systemspråket</string>
+    <string name="welcome_export">Eksporter velkomstdokumentet for å gi kopien et navn.</string>
+    <string name="cancel">Avbryt</string>
+    <string name="save">Lagre</string>
+    <string name="enter_name">Skriv inn et navn</string>
+    <string name="rename_failed">Kan ikke endre navnet. Velg et annet.</string>
+    <string name="on_device">På denne enheten</string>
+    <string name="new_document_short">Nytt</string>
+    <string name="large_file">Filen er større enn 4 MiB</string>
+    <string name="open_failed">Kan ikke åpne filen</string>
+    <string name="create_failed">Kan ikke opprette filen</string>
+    <string name="save_failed">Kunne ikke lagre</string>
+    <string name="imported">Importert dokument</string>
+    <string name="exported">Eksportert</string>
+    <string name="operation_failed">Filoperasjonen mislyktes</string>
+    <string name="untitled">Uten tittel</string>
+</resources>

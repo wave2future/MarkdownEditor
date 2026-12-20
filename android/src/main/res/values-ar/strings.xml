@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">الملفات</string>
+    <string name="edit">تحرير</string>
+    <string name="preview">معاينة</string>
+    <string name="actions">إجراءات المستند</string>
+    <string name="no_browser">لا يتوفر متصفح</string>
+    <string name="open_notebook">تعذر فتح دفتر الملاحظات</string>
+    <string name="new_document">مستند جديد</string>
+    <string name="import_copy">استيراد نسخة</string>
+    <string name="export_markdown">تصدير بصيغة Markdown</string>
+    <string name="rename">إعادة التسمية</string>
+    <string name="language">اللغة</string>
+    <string name="follow_system">استخدام لغة النظام</string>
+    <string name="welcome_export">صدّر مستند الترحيب لتسمية النسخة.</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="enter_name">أدخل اسمًا</string>
+    <string name="rename_failed">تعذرت إعادة التسمية. اختر اسمًا آخر.</string>
+    <string name="on_device">على هذا الجهاز</string>
+    <string name="new_document_short">جديد</string>
+    <string name="large_file">حجم الملف يتجاوز 4 MiB</string>
+    <string name="open_failed">تعذر فتح الملف</string>
+    <string name="create_failed">تعذر إنشاء الملف</string>
+    <string name="save_failed">تعذر الحفظ</string>
+    <string name="imported">مستند مستورد</string>
+    <string name="exported">تم التصدير</string>
+    <string name="operation_failed">تعذر إتمام عملية الملف</string>
+    <string name="untitled">بلا عنوان</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">फ़ाइलें</string>
+    <string name="edit">संपादन</string>
+    <string name="preview">पूर्वावलोकन</string>
+    <string name="actions">दस्तावेज़ के विकल्प</string>
+    <string name="no_browser">कोई ब्राउज़र उपलब्ध नहीं है</string>
+    <string name="open_notebook">नोटबुक नहीं खुल सकी</string>
+    <string name="new_document">नया दस्तावेज़</string>
+    <string name="import_copy">प्रति आयात करें</string>
+    <string name="export_markdown">Markdown निर्यात करें</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="language">भाषा</string>
+    <string name="follow_system">सिस्टम की भाषा इस्तेमाल करें</string>
+    <string name="welcome_export">प्रति को नाम देने के लिए स्वागत दस्तावेज़ निर्यात करें।</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सहेजें</string>
+    <string name="enter_name">नाम लिखें</string>
+    <string name="rename_failed">नाम नहीं बदला जा सका। दूसरा नाम चुनें।</string>
+    <string name="on_device">इस डिवाइस पर</string>
+    <string name="new_document_short">नया</string>
+    <string name="large_file">फ़ाइल 4 MiB से बड़ी है</string>
+    <string name="open_failed">फ़ाइल नहीं खुल सकी</string>
+    <string name="create_failed">फ़ाइल नहीं बनाई जा सकी</string>
+    <string name="save_failed">सहेजा नहीं जा सका</string>
+    <string name="imported">आयातित दस्तावेज़</string>
+    <string name="exported">निर्यात हो गया</string>
+    <string name="operation_failed">फ़ाइल पर कार्रवाई विफल रही</string>
+    <string name="untitled">बिना शीर्षक</string>
+</resources>

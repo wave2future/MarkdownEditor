@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Tiedostot</string>
+    <string name="edit">Muokkaa</string>
+    <string name="preview">Esikatselu</string>
+    <string name="actions">Asiakirjan toiminnot</string>
+    <string name="no_browser">Selainta ei ole käytettävissä</string>
+    <string name="open_notebook">Muistikirjaa ei voi avata</string>
+    <string name="new_document">Uusi asiakirja</string>
+    <string name="import_copy">Tuo kopio</string>
+    <string name="export_markdown">Vie Markdown-muodossa</string>
+    <string name="rename">Nimeä uudelleen</string>
+    <string name="language">Kieli</string>
+    <string name="follow_system">Käytä järjestelmän kieltä</string>
+    <string name="welcome_export">Vie tervetuloasiakirja, jotta voit nimetä kopion.</string>
+    <string name="cancel">Peruuta</string>
+    <string name="save">Tallenna</string>
+    <string name="enter_name">Anna nimi</string>
+    <string name="rename_failed">Nimeäminen epäonnistui. Valitse toinen nimi.</string>
+    <string name="on_device">Tällä laitteella</string>
+    <string name="new_document_short">Uusi</string>
+    <string name="large_file">Tiedosto on suurempi kuin 4 MiB</string>
+    <string name="open_failed">Tiedostoa ei voi avata</string>
+    <string name="create_failed">Tiedostoa ei voi luoda</string>
+    <string name="save_failed">Tallennus epäonnistui</string>
+    <string name="imported">Tuotu asiakirja</string>
+    <string name="exported">Viety</string>
+    <string name="operation_failed">Tiedostotoiminto epäonnistui</string>
+    <string name="untitled">Nimetön</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.zmlkit.bomarkdown;
 
 import android.app.*;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.*;
 import android.os.*;
@@ -24,12 +25,19 @@ public class MainActivity extends Activity {
     private final Runnable autosave = () -> save();
     private static final String WELCOME = "Welcome to Bo Markdown.md";
 
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLanguage.localized(base));
+    }
+
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
-    private void notice(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+    private void notice(int s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
     private Button button(String text, View.OnClickListener action) {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
+        b.setMaxLines(2);
+        b.setMaxWidth(getResources().getDisplayMetrics().widthPixels / 3);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
         b.setBackgroundColor(Color.TRANSPARENT);
@@ -49,22 +57,25 @@ public class MainActivity extends Activity {
         });
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(button("Files", v -> library()));
+        bar.addView(button(getString(R.string.files), v -> library()));
         title = new TextView(this);
         title.setSingleLine();
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(0xff151c33);
         bar.addView(title, new LinearLayout.LayoutParams(0,-2,1));
-        toggle = button("Edit", v -> { if (save()) mode(!editing); });
+        toggle = button(getString(R.string.edit), v -> { if (save()) mode(!editing); });
         bar.addView(toggle);
         Button more = button("⋮", this::menu);
         more.setTextSize(24);
-        more.setContentDescription("Document actions");
+        more.setContentDescription(getString(R.string.actions));
         bar.addView(more,dp(48),dp(52));
         root.addView(bar);
         editor = new EditText(this);
-        editor.setGravity(Gravity.TOP);
+        // Keep Markdown punctuation, fenced code and math stable in RTL interfaces.
+        editor.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        editor.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG_LTR);
+        editor.setGravity(Gravity.TOP | Gravity.START);
         editor.setTypeface(Typeface.MONOSPACE);
         editor.setTextSize(16);
         editor.setPadding(dp(18),dp(14),dp(18),dp(32));
@@ -88,7 +99,7 @@ public class MainActivity extends Activity {
                 String scheme = request.getUrl().getScheme();
                 if (request.hasGesture() && ("https".equals(scheme) || "http".equals(scheme))) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW,request.getUrl())); }
-                    catch (Exception e) { notice("No browser available"); }
+                    catch (Exception e) { notice(R.string.no_browser); }
                 }
                 return true;
             }
@@ -110,18 +121,19 @@ public class MainActivity extends Activity {
             if (!welcome.exists()) write(welcome,read(getAssets().open("Welcome.md")));
             File last = new File(getFilesDir(),getPreferences(0).getString("last",WELCOME));
             open(last.exists() ? last : welcome, getPreferences(0).getBoolean("editing",false));
-        } catch(IOException e) { notice("Cannot open notebook"); }
+        } catch(IOException e) { notice(R.string.open_notebook); }
     }
     private void render() {
         if (!ready || current == null) return;
+        String language = getResources().getConfiguration().getLocales().get(0).toLanguageTag();
         preview.evaluateJavascript("void renderPreview("+JSONObject.quote(editor.getText().toString())+
-                ","+WELCOME.equals(current.getName())+")",null);
+                ","+WELCOME.equals(current.getName())+","+JSONObject.quote(language)+")",null);
     }
     private void mode(boolean edit) {
         editing = edit;
         editor.setVisibility(edit ? View.VISIBLE : View.GONE);
         preview.setVisibility(edit ? View.GONE : View.VISIBLE);
-        toggle.setText(edit ? "Preview" : "Edit");
+        toggle.setText(edit ? R.string.preview : R.string.edit);
         android.view.inputmethod.InputMethodManager keyboard =
             getSystemService(android.view.inputmethod.InputMethodManager.class);
         if (edit) {
@@ -135,31 +147,38 @@ public class MainActivity extends Activity {
     }
     private void menu(View anchor) {
         PopupMenu popup = new PopupMenu(this,anchor);
-        for (String item : new String[]{"New document","Import a copy","Export Markdown","Rename"})
-            popup.getMenu().add(item);
+        for (int id : new int[]{R.string.new_document, R.string.import_copy,
+                R.string.export_markdown, R.string.rename, R.string.language}) {
+            popup.getMenu().add(Menu.NONE, id, Menu.NONE, id);
+        }
         popup.setOnMenuItemClickListener(item -> {
             if (!save()) return true;
-            switch(item.getTitle().toString()) {
-                case "New document": create("Untitled",""); break;
-                case "Import a copy": startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),1); break;
-                case "Export Markdown": startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                    .setType("text/markdown").putExtra(Intent.EXTRA_TITLE,current.getName()),2); break;
-                case "Rename":
-                    if (WELCOME.equals(current.getName())) { notice("Export the welcome document to make a named copy."); break; }
-                    EditText name = new EditText(this);
-                    name.setSingleLine();
-                    name.setText(title.getText());
-                    new AlertDialog.Builder(this).setTitle("Rename").setView(name).setNegativeButton("Cancel",null)
-                        .setPositiveButton("Save",(d,w)->{
-                            String base = clean(name.getText().toString());
-                            if (base.isEmpty()) { notice("Enter a name"); return; }
-                            File target = new File(getFilesDir(),base+".md");
-                            if (!target.equals(current) && (target.exists() || !current.renameTo(target))) {
-                                notice("Cannot rename. Choose a different name."); return;
-                            }
-                            select(target);
-                        }).show();
+            int id = item.getItemId();
+            if (id == R.string.language) {
+                AppLanguage.show(this);
+            } else if (id == R.string.new_document) {
+                create("Untitled","");
+            } else if (id == R.string.import_copy) {
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),1);
+            } else if (id == R.string.export_markdown) {
+                startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .setType("text/markdown").putExtra(Intent.EXTRA_TITLE,displayName(current)),2);
+            } else if (id == R.string.rename) {
+                if (WELCOME.equals(current.getName())) { notice(R.string.welcome_export); return true; }
+                EditText name = new EditText(this);
+                name.setSingleLine();
+                name.setText(title.getText());
+                new AlertDialog.Builder(this).setTitle(R.string.rename).setView(name).setNegativeButton(R.string.cancel,null)
+                    .setPositiveButton(R.string.save,(d,w)->{
+                        String base = clean(name.getText().toString());
+                        if (base.isEmpty()) { notice(R.string.enter_name); return; }
+                        File target = new File(getFilesDir(),base+".md");
+                        if (!target.equals(current) && (target.exists() || !current.renameTo(target))) {
+                            notice(R.string.rename_failed); return;
+                        }
+                        select(target);
+                    }).show();
             }
             return true;
         });
@@ -172,15 +191,24 @@ public class MainActivity extends Activity {
         Arrays.sort(files, Comparator.comparing((File f)->WELCOME.equals(f.getName()))
                 .thenComparing(Comparator.comparingLong(File::lastModified).reversed()));
         String[] names = new String[files.length];
-        for(int i=0;i<files.length;i++) names[i]=files[i].getName();
-        new AlertDialog.Builder(this).setTitle("On this device").setItems(names,(d,i)->open(files[i],false))
-            .setPositiveButton("New",(d,i)->create("Untitled","")).show();
+        for(int i=0;i<files.length;i++) names[i]=displayName(files[i]);
+        new AlertDialog.Builder(this).setTitle(R.string.on_device).setItems(names,(d,i)->open(files[i],false))
+            .setPositiveButton(R.string.new_document_short,(d,i)->create("Untitled","")).show();
     }
+    // Untitled is the stable internal marker used for first-line auto-renaming.
+    private String displayName(File f) {
+        String name = f.getName();
+        return name.matches("Untitled( [0-9]+)?[.]md")
+            ? getString(R.string.untitled) + name.substring("Untitled".length()) : name;
+    }
+
+    private static final class TooLarge extends IOException {}
+
     private static String read(InputStream stream) throws IOException {
         try(InputStream in=stream; ByteArrayOutputStream out=new ByteArrayOutputStream()) {
             byte[] buf=new byte[8192];
             for(int n;(n=in.read(buf))!=-1;) {
-                if(out.size()+n>4*1024*1024) throw new IOException("File exceeds 4 MB");
+                if(out.size()+n>4*1024*1024) throw new TooLarge();
                 out.write(buf,0,n);
             }
             return out.toString("UTF-8");
@@ -194,7 +222,7 @@ public class MainActivity extends Activity {
     }
     private void select(File f) {
         current=f;
-        title.setText(f.getName().replaceFirst("[.]md$",""));
+        title.setText(displayName(f).replaceFirst("[.]md$",""));
         getPreferences(0).edit().putString("last",f.getName()).apply();
     }
     private void open(File file,boolean edit) {
@@ -205,11 +233,11 @@ public class MainActivity extends Activity {
             changed=false;
             preview.scrollTo(0,0);
             mode(edit);
-        } catch(IOException e) { notice("Cannot open file: "+e.getMessage()); }
+        } catch(IOException e) { notice(e instanceof TooLarge ? R.string.large_file : R.string.open_failed); }
     }
     private String clean(String line) {
-        String s=line.replaceAll("[^\\p{L}\\p{N} _-]","").trim();
-        return s.substring(0,Math.min(s.length(),55));
+        String s=line.replaceAll("[^\\p{L}\\p{M}\\p{N} _-]","").trim();
+        return s.substring(0,s.offsetByCodePoints(0,Math.min(s.codePointCount(0,s.length()),55)));
     }
     private File available(String base) {
         File file=new File(getFilesDir(),base+".md");
@@ -221,13 +249,13 @@ public class MainActivity extends Activity {
             File file=available(name);
             write(file,text);
             open(file,text.isEmpty());
-        } catch(IOException e) { notice("Cannot create file"); }
+        } catch(IOException e) { notice(R.string.create_failed); }
     }
     private boolean save() {
         if (!changed || current==null) return true;
         String text=editor.getText().toString();
         try {
-            if (text.getBytes(UTF_8).length>4194304) throw new IOException("File exceeds 4 MB");
+            if (text.getBytes(UTF_8).length>4194304) throw new TooLarge();
             write(current,text);
             changed=false;
             if(current.getName().matches("Untitled( [0-9]+)?[.]md")) {
@@ -238,7 +266,7 @@ public class MainActivity extends Activity {
                 }
             }
             return true;
-        } catch(IOException e) { notice("Save failed: "+e.getMessage()); return false; }
+        } catch(IOException e) { notice(e instanceof TooLarge ? R.string.large_file : R.string.save_failed); return false; }
     }
     @Override protected void onPause() { save(); super.onPause(); }
     @Override protected void onActivityResult(int request,int result,Intent data) {
@@ -248,13 +276,13 @@ public class MainActivity extends Activity {
             if(request==1) {
                 String text=read(getContentResolver().openInputStream(data.getData()));
                 String name=clean(text.split("\n",2)[0]);
-                create(name.isEmpty()?"Imported":name,text);
+                create(name.isEmpty()?getString(R.string.imported):name,text);
             } else if(request==2) {
                 try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")) {
                     out.write(editor.getText().toString().getBytes(UTF_8));
                 }
-                notice("Exported");
+                notice(R.string.exported);
             }
-        } catch(Exception e) { notice("File operation failed: "+e.getMessage()); }
+        } catch(Exception e) { notice(e instanceof TooLarge ? R.string.large_file : R.string.operation_failed); }
     }
 }

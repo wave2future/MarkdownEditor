@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">ファイル</string>
+    <string name="edit">編集</string>
+    <string name="preview">プレビュー</string>
+    <string name="actions">書類の操作</string>
+    <string name="no_browser">ブラウザが見つかりません</string>
+    <string name="open_notebook">ノートを開けません</string>
+    <string name="new_document">新規書類</string>
+    <string name="import_copy">コピーを読み込む</string>
+    <string name="export_markdown">Markdown を書き出す</string>
+    <string name="rename">名前を変更</string>
+    <string name="language">言語</string>
+    <string name="follow_system">システムの言語を使用</string>
+    <string name="welcome_export">ウェルカム書類を書き出して、コピーに名前を付けてください。</string>
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="enter_name">名前を入力してください</string>
+    <string name="rename_failed">名前を変更できません。別の名前を指定してください。</string>
+    <string name="on_device">この端末内</string>
+    <string name="new_document_short">新規</string>
+    <string name="large_file">ファイルが 4 MiB を超えています</string>
+    <string name="open_failed">ファイルを開けません</string>
+    <string name="create_failed">ファイルを作成できません</string>
+    <string name="save_failed">保存できませんでした</string>
+    <string name="imported">読み込んだ書類</string>
+    <string name="exported">書き出しました</string>
+    <string name="operation_failed">ファイル操作に失敗しました</string>
+    <string name="untitled">名称未設定</string>
+</resources>

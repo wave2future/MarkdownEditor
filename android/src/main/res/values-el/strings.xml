@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Αρχεία</string>
+    <string name="edit">Αλλαγή</string>
+    <string name="preview">Προεπισκόπηση</string>
+    <string name="actions">Ενέργειες εγγράφου</string>
+    <string name="no_browser">Δεν υπάρχει διαθέσιμο πρόγραμμα περιήγησης</string>
+    <string name="open_notebook">Αδυναμία ανοίγματος σημειωματαρίου</string>
+    <string name="new_document">Νέο έγγραφο</string>
+    <string name="import_copy">Εισαγωγή αντιγράφου</string>
+    <string name="export_markdown">Εξαγωγή Markdown</string>
+    <string name="rename">Μετονομασία</string>
+    <string name="language">Γλώσσα</string>
+    <string name="follow_system">Χρήση γλώσσας συστήματος</string>
+    <string name="welcome_export">Εξαγάγετε το έγγραφο υποδοχής για να ονομάσετε το αντίγραφο.</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="enter_name">Εισαγάγετε όνομα</string>
+    <string name="rename_failed">Αδυναμία μετονομασίας. Επιλέξτε άλλο όνομα.</string>
+    <string name="on_device">Σε αυτή τη συσκευή</string>
+    <string name="new_document_short">Νέο</string>
+    <string name="large_file">Το αρχείο υπερβαίνει τα 4 MiB</string>
+    <string name="open_failed">Αδυναμία ανοίγματος αρχείου</string>
+    <string name="create_failed">Αδυναμία δημιουργίας αρχείου</string>
+    <string name="save_failed">Η αποθήκευση απέτυχε</string>
+    <string name="imported">Έγγραφο εισαγωγής</string>
+    <string name="exported">Η εξαγωγή ολοκληρώθηκε</string>
+    <string name="operation_failed">Η ενέργεια στο αρχείο απέτυχε</string>
+    <string name="untitled">Χωρίς τίτλο</string>
+</resources>

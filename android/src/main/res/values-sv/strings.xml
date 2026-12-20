@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Filer</string>
+    <string name="edit">Redigera</string>
+    <string name="preview">Förhandsvisa</string>
+    <string name="actions">Dokumentåtgärder</string>
+    <string name="no_browser">Ingen webbläsare tillgänglig</string>
+    <string name="open_notebook">Kan inte öppna anteckningsboken</string>
+    <string name="new_document">Nytt dokument</string>
+    <string name="import_copy">Importera en kopia</string>
+    <string name="export_markdown">Exportera Markdown</string>
+    <string name="rename">Byt namn</string>
+    <string name="language">Språk</string>
+    <string name="follow_system">Använd systemspråket</string>
+    <string name="welcome_export">Exportera välkomstdokumentet för att ge kopian ett namn.</string>
+    <string name="cancel">Avbryt</string>
+    <string name="save">Spara</string>
+    <string name="enter_name">Ange ett namn</string>
+    <string name="rename_failed">Det gick inte att byta namn. Välj ett annat.</string>
+    <string name="on_device">På den här enheten</string>
+    <string name="new_document_short">Nytt</string>
+    <string name="large_file">Filen är större än 4 MiB</string>
+    <string name="open_failed">Kan inte öppna filen</string>
+    <string name="create_failed">Kan inte skapa filen</string>
+    <string name="save_failed">Kunde inte spara</string>
+    <string name="imported">Importerat dokument</string>
+    <string name="exported">Exporterat</string>
+    <string name="operation_failed">Filåtgärden misslyckades</string>
+    <string name="untitled">Namnlös</string>
+</resources>

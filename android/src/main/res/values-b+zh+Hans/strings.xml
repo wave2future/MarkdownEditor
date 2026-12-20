@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">文件</string>
+    <string name="edit">编辑</string>
+    <string name="preview">预览</string>
+    <string name="actions">文档操作</string>
+    <string name="no_browser">没有可用的浏览器</string>
+    <string name="open_notebook">无法打开笔记本</string>
+    <string name="new_document">新建文档</string>
+    <string name="import_copy">导入副本</string>
+    <string name="export_markdown">导出 Markdown</string>
+    <string name="rename">重命名</string>
+    <string name="language">语言</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="welcome_export">请导出欢迎文档，为副本命名。</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="enter_name">请输入名称</string>
+    <string name="rename_failed">无法重命名，请换一个名称。</string>
+    <string name="on_device">本机文件</string>
+    <string name="new_document_short">新建</string>
+    <string name="large_file">文件超过 4 MiB</string>
+    <string name="open_failed">无法打开文件</string>
+    <string name="create_failed">无法创建文件</string>
+    <string name="save_failed">保存失败</string>
+    <string name="imported">导入文档</string>
+    <string name="exported">已导出</string>
+    <string name="operation_failed">文件操作失败</string>
+    <string name="untitled">无标题</string>
+</resources>

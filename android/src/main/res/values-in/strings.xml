@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Berkas</string>
+    <string name="edit">Edit</string>
+    <string name="preview">Pratinjau</string>
+    <string name="actions">Tindakan dokumen</string>
+    <string name="no_browser">Tidak ada peramban yang tersedia</string>
+    <string name="open_notebook">Buku catatan tidak dapat dibuka</string>
+    <string name="new_document">Dokumen baru</string>
+    <string name="import_copy">Impor salinan</string>
+    <string name="export_markdown">Ekspor Markdown</string>
+    <string name="rename">Ganti nama</string>
+    <string name="language">Bahasa</string>
+    <string name="follow_system">Gunakan bahasa sistem</string>
+    <string name="welcome_export">Ekspor dokumen sambutan untuk memberi nama salinannya.</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="enter_name">Masukkan nama</string>
+    <string name="rename_failed">Nama tidak dapat diubah. Pilih nama lain.</string>
+    <string name="on_device">Di perangkat ini</string>
+    <string name="new_document_short">Baru</string>
+    <string name="large_file">Ukuran berkas melebihi 4 MiB</string>
+    <string name="open_failed">Berkas tidak dapat dibuka</string>
+    <string name="create_failed">Berkas tidak dapat dibuat</string>
+    <string name="save_failed">Gagal menyimpan</string>
+    <string name="imported">Dokumen impor</string>
+    <string name="exported">Ekspor berhasil</string>
+    <string name="operation_failed">Operasi berkas gagal</string>
+    <string name="untitled">Tanpa judul</string>
+</resources>

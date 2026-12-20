@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Dateien</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="preview">Vorschau</string>
+    <string name="actions">Dokumentaktionen</string>
+    <string name="no_browser">Kein Browser verfügbar</string>
+    <string name="open_notebook">Notizbuch kann nicht geöffnet werden</string>
+    <string name="new_document">Neues Dokument</string>
+    <string name="import_copy">Kopie importieren</string>
+    <string name="export_markdown">Markdown exportieren</string>
+    <string name="rename">Umbenennen</string>
+    <string name="language">Sprache</string>
+    <string name="follow_system">Systemsprache verwenden</string>
+    <string name="welcome_export">Exportiere das Begrüßungsdokument, um der Kopie einen Namen zu geben.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="enter_name">Namen eingeben</string>
+    <string name="rename_failed">Umbenennen nicht möglich. Wähle einen anderen Namen.</string>
+    <string name="on_device">Auf diesem Gerät</string>
+    <string name="new_document_short">Neu</string>
+    <string name="large_file">Datei ist größer als 4 MiB</string>
+    <string name="open_failed">Datei kann nicht geöffnet werden</string>
+    <string name="create_failed">Datei kann nicht erstellt werden</string>
+    <string name="save_failed">Speichern fehlgeschlagen</string>
+    <string name="imported">Importiertes Dokument</string>
+    <string name="exported">Exportiert</string>
+    <string name="operation_failed">Dateivorgang fehlgeschlagen</string>
+    <string name="untitled">Unbenannt</string>
+</resources>

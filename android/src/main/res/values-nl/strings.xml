@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Bestanden</string>
+    <string name="edit">Bewerken</string>
+    <string name="preview">Voorbeeld</string>
+    <string name="actions">Documentacties</string>
+    <string name="no_browser">Geen browser beschikbaar</string>
+    <string name="open_notebook">Kan notitieboek niet openen</string>
+    <string name="new_document">Nieuw document</string>
+    <string name="import_copy">Kopie importeren</string>
+    <string name="export_markdown">Markdown exporteren</string>
+    <string name="rename">Naam wijzigen</string>
+    <string name="language">Taal</string>
+    <string name="follow_system">Systeemtaal gebruiken</string>
+    <string name="welcome_export">Exporteer het welkomstbestand om de kopie een naam te geven.</string>
+    <string name="cancel">Annuleren</string>
+    <string name="save">Opslaan</string>
+    <string name="enter_name">Voer een naam in</string>
+    <string name="rename_failed">Kan naam niet wijzigen. Kies een andere naam.</string>
+    <string name="on_device">Op dit apparaat</string>
+    <string name="new_document_short">Nieuw</string>
+    <string name="large_file">Bestand is groter dan 4 MiB</string>
+    <string name="open_failed">Kan bestand niet openen</string>
+    <string name="create_failed">Kan bestand niet maken</string>
+    <string name="save_failed">Opslaan mislukt</string>
+    <string name="imported">Geïmporteerd document</string>
+    <string name="exported">Geëxporteerd</string>
+    <string name="operation_failed">Bestandsbewerking mislukt</string>
+    <string name="untitled">Naamloos</string>
+</resources>

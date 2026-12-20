@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">파일</string>
+    <string name="edit">편집</string>
+    <string name="preview">미리보기</string>
+    <string name="actions">문서 작업</string>
+    <string name="no_browser">사용할 수 있는 브라우저가 없습니다</string>
+    <string name="open_notebook">노트를 열 수 없습니다</string>
+    <string name="new_document">새 문서</string>
+    <string name="import_copy">사본 가져오기</string>
+    <string name="export_markdown">Markdown 내보내기</string>
+    <string name="rename">이름 변경</string>
+    <string name="language">언어</string>
+    <string name="follow_system">시스템 언어 사용</string>
+    <string name="welcome_export">시작 문서를 내보낸 후 사본의 이름을 지정하세요.</string>
+    <string name="cancel">취소</string>
+    <string name="save">저장</string>
+    <string name="enter_name">이름을 입력하세요</string>
+    <string name="rename_failed">이름을 변경할 수 없습니다. 다른 이름을 입력하세요.</string>
+    <string name="on_device">이 기기</string>
+    <string name="new_document_short">새로 만들기</string>
+    <string name="large_file">파일이 4 MiB를 초과합니다</string>
+    <string name="open_failed">파일을 열 수 없습니다</string>
+    <string name="create_failed">파일을 만들 수 없습니다</string>
+    <string name="save_failed">저장 실패</string>
+    <string name="imported">가져온 문서</string>
+    <string name="exported">내보냈습니다</string>
+    <string name="operation_failed">파일 작업 실패</string>
+    <string name="untitled">제목 없음</string>
+</resources>

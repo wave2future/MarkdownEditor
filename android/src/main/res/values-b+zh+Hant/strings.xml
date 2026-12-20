@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">檔案</string>
+    <string name="edit">編輯</string>
+    <string name="preview">預覽</string>
+    <string name="actions">文件操作</string>
+    <string name="no_browser">沒有可用的瀏覽器</string>
+    <string name="open_notebook">無法開啟筆記本</string>
+    <string name="new_document">新增文件</string>
+    <string name="import_copy">匯入副本</string>
+    <string name="export_markdown">匯出 Markdown</string>
+    <string name="rename">重新命名</string>
+    <string name="language">語言</string>
+    <string name="follow_system">跟隨系統</string>
+    <string name="welcome_export">請匯出歡迎文件，為副本命名。</string>
+    <string name="cancel">取消</string>
+    <string name="save">儲存</string>
+    <string name="enter_name">請輸入名稱</string>
+    <string name="rename_failed">無法重新命名，請換個名稱。</string>
+    <string name="on_device">此裝置上的檔案</string>
+    <string name="new_document_short">新增</string>
+    <string name="large_file">檔案超過 4 MiB</string>
+    <string name="open_failed">無法開啟檔案</string>
+    <string name="create_failed">無法建立檔案</string>
+    <string name="save_failed">儲存失敗</string>
+    <string name="imported">匯入的文件</string>
+    <string name="exported">已匯出</string>
+    <string name="operation_failed">檔案操作失敗</string>
+    <string name="untitled">未命名</string>
+</resources>

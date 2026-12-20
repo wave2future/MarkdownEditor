@@ -1,0 +1,29 @@
+<resources>
+    <string name="files">Tệp</string>
+    <string name="edit">Sửa</string>
+    <string name="preview">Xem trước</string>
+    <string name="actions">Thao tác với tài liệu</string>
+    <string name="no_browser">Không có trình duyệt</string>
+    <string name="open_notebook">Không thể mở sổ tay</string>
+    <string name="new_document">Tài liệu mới</string>
+    <string name="import_copy">Nhập bản sao</string>
+    <string name="export_markdown">Xuất Markdown</string>
+    <string name="rename">Đổi tên</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="follow_system">Dùng ngôn ngữ hệ thống</string>
+    <string name="welcome_export">Xuất tài liệu chào mừng để đặt tên cho bản sao.</string>
+    <string name="cancel">Hủy</string>
+    <string name="save">Lưu</string>
+    <string name="enter_name">Nhập tên</string>
+    <string name="rename_failed">Không thể đổi tên. Hãy chọn tên khác.</string>
+    <string name="on_device">Trên thiết bị này</string>
+    <string name="new_document_short">Tạo mới</string>
+    <string name="large_file">Tệp vượt quá 4 MiB</string>
+    <string name="open_failed">Không thể mở tệp</string>
+    <string name="create_failed">Không thể tạo tệp</string>
+    <string name="save_failed">Không thể lưu</string>
+    <string name="imported">Tài liệu đã nhập</string>
+    <string name="exported">Đã xuất</string>
+    <string name="operation_failed">Thao tác với tệp không thành công</string>
+    <string name="untitled">Chưa đặt tên</string>
+</resources>
