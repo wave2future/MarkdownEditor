@@ -1,0 +1,45 @@
+body{background:#f4f7ff}
+header{border-bottom:1px solid var(--line)}
+nav{height:64px}
+nav,#workspace{width:min(94%,1500px);margin:auto}
+#workspace{display:flex;flex-direction:column;height:calc(100dvh - 65px);min-height:430px}
+.files{display:flex;align-items:center;gap:8px;padding:16px 0}
+.files h1{margin-right:auto;font-size:21px}
+.files button{font-size:14px;font-weight:550;padding:9px 14px;border-radius:10px}
+.files button:not(.btn):hover,.formats button:hover{background:#e5ebff}
+.sheet{display:flex;flex-direction:column;flex:1;min-height:0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #233d810a}
+.bar,.status{flex:none}
+.formats{display:flex;gap:3px}
+.formats button{width:36px;height:36px;padding:0;font-size:16px}
+.formats button:disabled{opacity:.35;cursor:default}
+.sheet .panes{flex:1;min-height:0}
+.sheet textarea{font-size:16px;background:white;tab-size:2}
+.sheet .paper{background:#fcfdff;line-height:1.75}
+.paper:empty:before{content:attr(data-empty);color:var(--muted);font-size:14px}
+.paper a[href]{color:var(--blue);text-decoration:underline}
+.paper code{background:#eaf0fc;border-radius:5px;padding:2px 5px}
+.paper pre{padding:16px;background:#eaf0fc;border-radius:10px}
+.paper pre code{padding:0}
+.paper table{border-collapse:collapse}
+.status output,.status div{flex:none}
+#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scope{margin:10px auto;text-align:center;font-size:12px;color:var(--muted)}
+footer{margin-top:30px}
+@media(max-width:760px){
+  .files h1,#filename{display:none}
+  .files{padding:10px 0;gap:2px}
+  .files button{padding:8px;font-size:13px}
+  .files .btn{margin-left:auto}
+  .sheet .bar{height:auto;flex-wrap:wrap;justify-content:center;padding:7px;gap:5px}
+  .formats{gap:0}
+  .formats button{width:32px}
+  .sheet .status{font-size:11px;padding:0 8px}
+  .sheet .panes>*{padding:16px}
+  .scope{margin:6px auto;font-size:11px}
+}
+@media(max-width:520px){
+  .sheet .bar{flex-direction:column-reverse}
+  .formats{width:100%;justify-content:space-around}
+  .bar div button{min-width:90px}
+  [data-view=preview] .formats{display:none}
+}

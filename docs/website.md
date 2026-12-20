@@ -1,6 +1,12 @@
 # Bo Markdown 官网
 
-静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
+静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 editor、faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。浏览器演示只处理基础 Markdown，刷新会重置内容。
+
+## 在线编辑器
+
+首页的体验区保持临时演示。导航和首屏按钮进入独立的 /editor/ 或对应语言路径。编辑器使用浏览器 sessionStorage 保存单份标签页草稿，切换语言或刷新可恢复。关闭标签页前请下载 .md。打开文件只读取本地副本，不覆盖磁盘文件。支持 UTF-8 的 .md、.markdown、.mdown 和 .txt 文件，导入上限 1 MB。图片仅显示替代文本，HTML 按文本展示，数学公式及图表请在客户端预览。
+
+脚本和样式在 site/assets/editor.js 及 editor.css。文案在 scripts/editor-copy.json，列顺序对应 build-site.py 中的解构和工具栏按钮。验证时检查桌面分栏、手机切换、刷新与切换语言、取消替换、导入和下载，以及带原始 HTML 和外部图片的预览是否避免网络请求。
 
 ## 本地预览和 Cloudflare Pages
 
@@ -14,7 +20,7 @@
 
 语言菜单、静态路径和分享区域代码由 `scripts/languages.json` 定义。英文 /、简体中文 /zh/、繁体中文 /zh-tw/、日本語 /ja/、한국어 /ko/、Français /fr/、Deutsch /de/、Español /es/、Português (Brasil) /pt-br/、Italiano /it/、Русский /ru/。切换语言会保留页面及链接中的 FAQ 问题 ID，演示内容不会跨页面保存。
 
-英文、简体中文沿用基础文案。其余语言在 `scripts/locales/<语言代码>.json`，ui 以英文原文为键，faq 以固定 ID 为键。修改英文键或新增 FAQ 时同步更新各语言文件，再运行生成器。支持和政策页按语言独立组织，正式上线前应复核政策译文。每种语言有 5 个页面，共 55 个网址。分享图使用各语言 ui.card 文案。
+英文、简体中文沿用基础文案。其余语言在 `scripts/locales/<语言代码>.json`，ui 以英文原文为键，faq 以固定 ID 为键。修改英文键或新增 FAQ 时同步更新各语言文件，再运行生成器。支持和政策页按语言独立组织，正式上线前应复核政策译文。每种语言有 6 个页面，共 66 个网址。分享图使用各语言 ui.card 文案。
 
 ## 后续维护
 

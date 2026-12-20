@@ -1,0 +1,144 @@
+'use strict';
+const workspace = document.querySelector('#workspace');
+const source = workspace.querySelector('textarea');
+const paper = workspace.querySelector('.paper');
+const statusText = workspace.querySelector('output');
+const normalStatus = statusText.textContent;
+const filePicker = workspace.querySelector('input');
+const narrow = matchMedia('(max-width: 760px)');
+const draftKey = 'bo.editor.tab.v1';
+let originalName = '';
+let timer;
+
+function view(mode) {
+  workspace.dataset.view = mode;
+  for (const button of workspace.querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode);
+  }
+  for (const button of workspace.querySelectorAll('[data-format]')) {
+    button.disabled = mode === 'preview';
+  }
+  if (mode !== 'edit') render();
+}
+
+function render() {
+  clearTimeout(timer);
+  // Never request document resources or interpret pasted HTML.
+  try {
+    paper.innerHTML = DOMPurify.sanitize(marked.parse(source.value), {
+      ALLOWED_TAGS: ['h1','h2','h3','h4','h5','h6','p','strong','em','del','ul','li','ol','code','pre','hr','blockquote','br','table','thead','tbody','th','tr','td','input','a'],
+      ALLOWED_ATTR: ['disabled','checked','type','href'],
+      ALLOW_DATA_ATTR: false
+    });
+    for (const link of paper.querySelectorAll('a')) {
+      if (!/^https?:\/\//i.test(link.getAttribute('href') || '')) link.removeAttribute('href');
+      else {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    }
+  } catch {
+    paper.textContent = source.value;
+  }
+}
+
+const escapeText = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+marked.use({renderer: {
+  html(token) { return escapeText(token.raw); },
+  image(token) { return escapeText(token.text); }
+}});
+
+function filename() {
+  const title = source.value.split('\n',1)[0].replace(/^#+\s*/, '')
+    .replace(/[\\/:*?"<>|\x00-\x1f]/g,'').trim().slice(0,60);
+  return (originalName || title || 'Untitled') + '.md';
+}
+
+function update() {
+  const text = source.value;
+  document.querySelector('#filename').textContent = filename();
+  document.querySelector('#count').textContent = Array.from(text).length.toLocaleString();
+  try {
+    sessionStorage.setItem(draftKey, JSON.stringify({text,originalName}));
+    statusText.textContent = normalStatus;
+  } catch {
+    statusText.textContent = statusText.dataset.warning;
+  }
+  clearTimeout(timer);
+  if (workspace.dataset.view !== 'edit') timer = setTimeout(render, 120);
+}
+
+function replace(text, name = '') {
+  if (source.value && !confirm(workspace.dataset.confirm)) return;
+  source.value = text;
+  originalName = name;
+  update();
+  view(narrow.matches ? 'edit' : 'split');
+  source.scrollTop = paper.scrollTop = 0;
+  source.focus();
+}
+
+document.querySelector('#new').onclick = () => replace('');
+document.querySelector('#open').onclick = () => filePicker.click();
+filePicker.onchange = async () => {
+  const file = filePicker.files[0];
+  filePicker.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 1000000 || !/\.(md|markdown|mdown|txt)$/i.test(file.name)) throw Error();
+    const text = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    replace(text, file.name.replace(/\.[^.]+$/, ''));
+  } catch {
+    alert(workspace.dataset.error);
+  }
+};
+
+function download() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([source.value], {type:'text/markdown;charset=utf-8'}));
+  a.download = filename();
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
+document.querySelector('#save').onclick = download;
+const marks = {heading:'# ', bold:'**', italic:'*', code:'`', list:'- ', quote:'> '};
+function format(key) {
+  const mark = marks[key];
+  const block = ['heading','list','quote'].includes(key);
+  let start = source.selectionStart;
+  const end = source.selectionEnd;
+  if (block) start = source.value.slice(0,start).lastIndexOf('\n') + 1;
+  const text = source.value.slice(start,end);
+  const styled = block ? mark + text.replace(/\n(?!$)/g,'\n'+mark) : mark + text + mark;
+  source.focus();
+  source.setSelectionRange(start,end);
+  // Use native text insertion where supported to retain the undo history.
+  if (!document.execCommand('insertText',false,styled)) source.setRangeText(styled,start,end);
+  source.setSelectionRange(start+mark.length, start+styled.length-(block ? 0 : mark.length));
+  update();
+}
+workspace.querySelectorAll('[data-format]').forEach(b => b.onclick = () => format(b.dataset.format));
+workspace.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => view(b.dataset.mode));
+document.addEventListener('keydown', e => {
+  if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key === 's') { e.preventDefault(); download(); }
+  if (e.target === source && ['b','i'].includes(key)) {
+    e.preventDefault();
+    format(key === 'b' ? 'bold' : 'italic');
+  }
+});
+try {
+  const saved = JSON.parse(sessionStorage.getItem(draftKey));
+  if (typeof saved?.text === 'string' && typeof saved.originalName === 'string') {
+    source.value = saved.text;
+    originalName = saved.originalName;
+  }
+} catch { /* Storage is optional. */ }
+source.oninput = update;
+narrow.onchange = () => view(narrow.matches ? 'edit' : 'split');
+narrow.onchange();
+update();

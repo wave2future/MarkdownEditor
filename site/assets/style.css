@@ -112,3 +112,10 @@ footer>div{gap:14px 20px}footer .brand{width:100%}footer a{font-size:13px}
 .open-source:hover{background:#e1e8ff}
 .hero{padding-top:34px}
 @media(max-width:600px){.open-source{font-size:13px;margin-bottom:18px}.hero{padding-top:28px}}
+
+nav .online{color:var(--blue);white-space:nowrap}
+@media(max-width:1090px){nav .wide{display:none}}
+@media(max-width:930px){nav a[href$="support/"]{display:none}}
+@media(max-width:800px){nav a[href$="faq/"]{display:none}}
+@media(max-width:640px){nav .btn{display:none}.languages>div{right:0}nav .online{font-size:13px}}
+@media(max-width:355px){nav .brand{font-size:0;gap:0}}

@@ -31,6 +31,7 @@ def icon(name):
 scripts=Path(__file__).parent
 languages=json.loads((scripts/'languages.json').read_text(encoding='utf-8'))
 base_copy=json.loads((scripts/'site-copy.json').read_text(encoding='utf-8'))
+editor_copy=json.loads((scripts/'editor-copy.json').read_text(encoding='utf-8'))
 for lang,(home,native,locale) in languages.items():
     zh=lang=='zh-Hans'
     catalog=None if lang in ('en','zh-Hans') else json.loads(
@@ -47,6 +48,7 @@ for lang,(home,native,locale) in languages.items():
     privacy=t('Privacy Policy','隐私政策')
     features=t('Features','产品功能')
     brand=f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="44" height="44" alt="">Bo Markdown</a>'
+    (online,new_file,open_file,save_file,start,draft,warning,replace,error,scope,*tools)=editor_copy[lang]
     faq=t('FAQ','常见问题')
     items = [(row[0], *(catalog['faq'][row[0]] if catalog else row[1+int(zh)])) for row in questions]
 
@@ -60,6 +62,9 @@ for lang,(home,native,locale) in languages.items():
         picker=f'<details class="languages"><summary aria-label="{t("Language","语言")} · {native}">{icon("globe")}<span>{lang.upper()}</span></summary><div>{choices}</div></details>'
         locales=''.join(f'<meta property="og:locale:alternate" content="{region}">' for _,_,region in languages.values() if region!=locale)
         demo=''.join(f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','demo')) if not slug else ''
+        if slug=='editor':
+            demo='<link rel="stylesheet" href="/assets/editor.css">'+''.join(
+                f'<script defer src="/assets/{name}.js"></script>' for name in ('marked','purify','editor'))
         if not slug:
             desc=tagline+('。' if lang in ('zh-Hans','zh-Hant','ja') else '. ')+desc
         url=origin+home+suffix
@@ -112,7 +117,7 @@ for lang,(home,native,locale) in languages.items():
 <script type="application/ld+json">{schema}</script>
 <link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/assets/style.css">{demo}<script defer src="/assets/faq.js"></script>
 </head><body>
-<header><nav>{brand}<a class="wide" href="{home}#features">{features}</a><a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a>{picker}<a class="btn" href="{home}#download">{download}</a></nav></header>
+<header><nav>{brand}<a class="online" href="{home}editor/">{online}</a><a class="wide" href="{home}#features">{features}</a><a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a>{picker}<a class="btn" href="{home}#download">{download}</a></nav></header>
 <main>{html}</main>
 <footer><div>{brand}<a href="{home}faq/">{faq}</a><a href="{home}support/">{support}</a><a href="{home}terms/">{terms}</a><a href="{home}privacy/">{privacy}</a><a href="{repo}">GitHub {icon('arrow')}</a></div><small>© 2026 Bo Markdown</small></footer>
 </body></html>''',encoding='utf-8')
@@ -138,11 +143,22 @@ A field guide to **watching the stars** from the ridge.
 
 > 给眼睛一点时间，慢慢适应黑暗。""")
     modes=''.join(f'<button data-mode="{mode}">{label}</button>' for mode,label in [('edit',t('Edit','编辑')),('split',t('Split','分栏')),('preview',t('Preview','预览'))])
+    formats=''.join(f'<button data-format="{key}" title="{label}" aria-label="{label}">{symbol}</button>'
+                    for key,label,symbol in zip(('heading','bold','italic','code','list','quote'),tools,
+                    ('H1','<strong>B</strong>','<em>I</em>','&lt;/&gt;','☷','❞')))
+    page('editor',online,scope,f'''<section id="workspace" data-view="split" data-confirm="{replace}" data-error="{error}">
+<div class="files"><h1>{online}</h1><button id="new">{new_file}</button><button id="open">{open_file}</button>
+<input type="file" hidden accept=".md,.markdown,.txt,.mdown"><button class="btn" id="save">{icon('down')}{save_file}</button></div>
+<div class="sheet"><div class="bar"><section class="formats">{formats}</section><div>{modes}</div></div>
+<div class="panes"><textarea aria-label="{t('Markdown source','Markdown 源码')}" placeholder="{start}" autocapitalize="off" spellcheck="false"></textarea>
+<article class="paper" aria-label="{t('Preview','预览')}" data-empty="{t('Preview','预览')}"></article></div>
+<div class="status"><output data-warning="{warning}">{draft}</output><span id="filename"></span><div><span id="count">0</span> {t('characters','字')}</div></div></div>
+<a class="scope" href="{home}#download">{scope}</a></section>''')
     intro=t('Write in plain text, preview equations and diagrams, and keep your Markdown files on your device.','用纯文本写作，随时预览公式与图表。Markdown 文档保存在你的设备上。')
     hero=f'''<section class="hero">
 <a class="open-source" href="{repo}" rel="noopener">{tagline} {icon('arrow')}</a>
 <h1>{t("Write in Markdown.<br><em>See it take shape.</em>","用 Markdown 写作，<br><em>让想法成形。</em>")}</h1>
-<p>{intro}</p><div class="actions"><a class="btn" href="#download">{icon("down")}{t("Get Bo Markdown","下载 Bo Markdown")}</a><a class="btn plain" href="#demo">{t("Try the editor","在线体验")} ↘</a></div>
+<p>{intro}</p><div class="actions"><a class="btn" href="#download">{icon("down")}{t("Get Bo Markdown","下载 Bo Markdown")}</a><a class="btn plain" href="{home}editor/">{online} ↗</a></div>
 <div class="demo" id="demo" data-view="split">
 <div class="bar"><i></i><b>{icon('file')}{t('Stargazing.md','观星笔记.md')}</b><div>{modes}</div></div>
 <div class="panes"><textarea maxlength="10000" spellcheck="false" aria-label="{t('Markdown source','Markdown 源码')}">{escape(sample)}</textarea><article class="paper" aria-label="{t('Preview','预览')}"></article></div>
