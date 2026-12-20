@@ -36,3 +36,24 @@ local login keychain. Keep private keys out of this repository.
 
 Both platforms received five screenshots per language across eleven
 localizations. Availability was set to 174 regions excluding China mainland.
+
+## Universal iOS build 4
+
+Xcode uploaded 2.2.3 (4) on December 19 at 20:48:45 Eastern. This build
+adds iPad to the supported device families, supports all four iPad
+orientations and uses device-specific labels in the sidebar. It leaves
+the macOS build unchanged. The local receipt is dist/store/ios4-upload.log
+with SHA-256 `76a263b2c70feb98c478881a1c9a0ed0fda8094e0963cc042ea8a1c21d64c997`.
+
+The independently fetched annotated tag `v2.2.3-build.4` and branch
+`release/v2.2.3-build.4` both resolved to
+`756db447c60decfab24239bec11fcd3d6ddae32e`. The project records version
+2.2.3, build 4, with no gitlinks. After fetching tags, restore using
+`git worktree add --detach ../bo-universal v2.2.3-build.4`.
+
+The local Bo-Markdown-220.zip contains the 11-language screenshot sets
+for iPhone, Mac, iPad and Duo. The manifest records each PNG's hash,
+dimensions and order. Upload the iPad files at 2064 × 2752. Use the single
+iPhone Duo group for both open landscape (01, 04, 05 at 2853 × 2007) and
+closed portrait (02, 03 at 1398 × 2034). The archive is a local export
+and does not track App Store Connect upload status.
