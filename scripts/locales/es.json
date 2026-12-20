@@ -98,8 +98,8 @@
       "Empieza con tres acentos graves y mermaid. Escribe flowchart TD y A[Borrador] --> B[Revisión] en líneas separadas. Cierra con tres acentos graves y abre la vista previa."
     ],
     "web-demo": [
-      "¿Se guarda el texto de la demo?",
-      "No. Cópialo antes de recargar, restablecer o cambiar de idioma. Usa la aplicación para fórmulas y diagramas."
+      "¿El editor en línea guarda mi texto?",
+      "Permite ver fórmulas y diagramas Mermaid. Si el navegador lo permite, el borrador se guarda en esta pestaña. Descarga el archivo .md antes de cerrarla. La demo de inicio se reinicia al recargar."
     ],
     "file-compatibility": [
       "¿Se abre en otros editores?",

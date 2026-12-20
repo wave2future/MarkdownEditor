@@ -98,8 +98,8 @@
       "Inizia con tre accenti gravi e mermaid. Scrivi flowchart TD e A[Bozza] --> B[Revisione] su due righe. Chiudi con tre accenti gravi e apri l’anteprima."
     ],
     "web-demo": [
-      "La demo salva il testo?",
-      "No. Copialo prima di ricaricare, ripristinare o cambiare lingua. Per formule e diagrammi usa l’app."
+      "L’editor online salva il testo?",
+      "L’editor mostra formule e diagrammi Mermaid. Se il browser lo consente, la bozza resta in questa scheda. Scarica il file .md prima di chiuderla. La demo nella pagina iniziale si azzera al ricaricamento."
     ],
     "file-compatibility": [
       "Posso usare altri editor?",

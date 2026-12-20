@@ -1,0 +1,3 @@
+site/assets/preview/mermaid.js -diff linguist-vendored
+site/assets/preview/highlight.js -diff linguist-vendored
+site/assets/preview/katex.js -diff linguist-vendored

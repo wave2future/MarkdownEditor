@@ -43,3 +43,15 @@ footer{margin-top:30px}
   .bar div button{min-width:90px}
   [data-view=preview] .formats{display:none}
 }
+
+.paper img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}
+.paper .diagram{max-height:70vh}
+.paper .katex-display,.paper table{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.paper table{display:block;max-width:100%;margin:16px 0}
+.paper th{background:#edf2ff}
+.paper :is(th,td){padding:7px 12px;white-space:nowrap}
+.paper .katex svg{width:100%;height:inherit;fill:currentColor;stroke:none}
+.paper pre code.hljs{background:transparent;padding:0}
+.paper pre{margin:16px 0}
+.paper h3,.paper h4{margin:20px 0 10px}
+.scope button{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}

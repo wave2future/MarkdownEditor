@@ -98,8 +98,8 @@
       "Beginne mit drei Backticks und mermaid. Schreibe flowchart TD und A[Entwurf] --> B[Prüfung] auf getrennte Zeilen. Schließe mit drei Backticks und öffne die Vorschau."
     ],
     "web-demo": [
-      "Speichert die Demo meinen Text?",
-      "Nein. Kopiere ihn vor dem Neuladen, Zurücksetzen oder Sprachwechsel. Für Formeln und Diagramme nutze die App."
+      "Speichert der Online-Editor meinen Text?",
+      "Der Editor zeigt Formeln und Mermaid-Diagramme an. Bei aktiviertem Browserspeicher bleibt der Entwurf in diesem Tab. Lade die .md-Datei vor dem Schließen herunter. Die Demo auf der Startseite wird beim Neuladen zurückgesetzt."
     ],
     "file-compatibility": [
       "Kann ich andere Editoren nutzen?",

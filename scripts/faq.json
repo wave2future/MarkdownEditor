@@ -30,8 +30,8 @@
    ["How do I create a Mermaid flowchart?", "Start a code block with three backticks followed by mermaid. On the next two lines write flowchart TD and A[Draft] --> B[Review]. Close the block with three backticks on their own line. Switch to Preview in the app to see the diagram."],
    ["怎样用 Mermaid 画流程图？", "第一行写三个反引号，紧跟 mermaid。第二行写 flowchart TD，第三行写 A[初稿] --> B[审阅]。最后一行单独写三个反引号结束代码块。在应用里切换到预览即可查看图表。"]],
   ["web-demo",
-   ["Does the online Markdown demo save my text?", "No. The demo formats text in this browser tab. Copy your work before refreshing, resetting the example or switching languages. For saved files, math and diagrams, use the installed app."],
-   ["官网在线 Markdown 编辑器会保存输入的内容吗？", "不会。在线体验只在当前浏览器标签页中处理文字。刷新、恢复示例或切换语言前，请先复制要保留的内容。保存文档、预览公式和图表请使用安装版应用。"]],
+   ["Does the Online Editor save my work?", "The Online Editor previews math and Mermaid diagrams and keeps a draft in this tab when browser storage is available. Download the .md file before closing it. The homepage demo resets on refresh."],
+   ["在线编辑器会保存文稿吗？", "在线编辑器支持公式和 Mermaid 图表。浏览器允许存储时，草稿暂存在当前标签页，关闭前请下载 .md 文件。首页的小演示刷新后会重置。"]],
   ["file-compatibility",
    ["Can I open Bo Markdown files in another editor?", "Yes. A .md file contains plain text. Open it with any text editor or Markdown app. Tables, task lists, equations and diagrams may look different depending on the other app’s Markdown extensions."],
    ["Bo Markdown 的文档可以用其他编辑器打开吗？", "可以。.md 文件是纯文本文件，可以用其他文本编辑器或 Markdown 应用打开。不同应用支持的 Markdown 扩展语法有所不同，表格、任务列表、公式和图表的显示效果可能有差异。"]]

@@ -98,8 +98,8 @@
       "Saisissez trois accents graves puis mermaid. Ajoutez deux lignes avec flowchart TD puis A[Brouillon] --> B[Relecture]. Terminez par trois accents graves et ouvrez l’aperçu."
     ],
     "web-demo": [
-      "La démo enregistre-t-elle mon texte ?",
-      "Non. Copiez-le avant de recharger, de réinitialiser ou de changer de langue. Les formules et diagrammes nécessitent l’application."
+      "L’éditeur en ligne enregistre-t-il mon texte ?",
+      "L’éditeur affiche les formules et les diagrammes Mermaid. Si le navigateur le permet, le brouillon reste dans cet onglet. Téléchargez le fichier .md avant de le fermer. La démo de l’accueil se réinitialise au rechargement."
     ],
     "file-compatibility": [
       "Puis-je changer d’éditeur ?",

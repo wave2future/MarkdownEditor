@@ -4,9 +4,11 @@
 
 ## 在线编辑器
 
-首页的体验区保持临时演示。导航和首屏按钮进入独立的 /editor/ 或对应语言路径。编辑器使用浏览器 sessionStorage 保存单份标签页草稿，切换语言或刷新可恢复。关闭标签页前请下载 .md。打开文件只读取本地副本，不覆盖磁盘文件。支持 UTF-8 的 .md、.markdown、.mdown 和 .txt 文件，导入上限 1 MB。图片仅显示替代文本，HTML 按文本展示，数学公式及图表请在客户端预览。
+首页的体验区保持临时演示。导航和首屏按钮进入独立的 /editor/ 或对应语言路径。编辑器使用浏览器 sessionStorage 保存单份标签页草稿，切换语言或刷新可恢复。关闭标签页前请下载 .md。打开文件只读取本地副本，不覆盖磁盘文件。支持 UTF-8 的 .md、.markdown、.mdown 和 .txt 文件，导入上限 1 MB。在线编辑器支持 KaTeX、Mermaid、代码高亮、表格和任务列表。打开示例读取内置 Welcome 文档，木星图片使用 NASA 公开原图链接，预览加载站内副本。支持内嵌的 PNG、JPEG、GIF、WebP。其他远程图片和本地相对路径仅显示替代文本，HTML 按文本展示。
 
 脚本和样式在 site/assets/editor.js 及 editor.css。文案在 scripts/editor-copy.json，列顺序对应 build-site.py 中的解构和工具栏按钮。验证时检查桌面分栏、手机切换、刷新与切换语言、取消替换、导入和下载，以及带原始 HTML 和外部图片的预览是否避免网络请求。
+
+编辑器复用 renderer/markdown.js，运行生成器会同步到 site/assets/preview/markdown.js。更新依赖或示例图片后，先运行 `ESBUILD=dist/pages-tools/node_modules/.bin/esbuild node scripts/editor-vendor.cjs`（也可使用 PATH 中的 esbuild 0.28.2），再生成站点。Mermaid 仅在出现对应代码块时按需加载。浏览器测试需要 Playwright 和 Chromium，启动下方预览后执行 `SITE_URL=http://127.0.0.1:8716 node scripts/check-editor.cjs`，可用 CHROME 指定浏览器路径。
 
 ## 本地预览和 Cloudflare Pages
 

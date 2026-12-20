@@ -98,8 +98,8 @@
       "Comece com três acentos graves e mermaid. Escreva flowchart TD e A[Rascunho] --> B[Revisão] em linhas separadas. Feche com três acentos graves e abra a prévia."
     ],
     "web-demo": [
-      "A demonstração salva o texto?",
-      "Não. Copie antes de recarregar, restaurar ou mudar de idioma. Para fórmulas e diagramas, use o app."
+      "O editor online salva meu texto?",
+      "O editor mostra fórmulas e diagramas Mermaid. Se o navegador permitir, o rascunho fica nesta aba. Baixe o arquivo .md antes de fechá-la. A demonstração da página inicial é redefinida ao recarregar."
     ],
     "file-compatibility": [
       "Posso usar outros editores?",
