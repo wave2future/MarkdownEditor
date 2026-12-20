@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Λήψη",
+    "Support": "Βοήθεια",
+    "Terms of Service": "Όροι χρήσης",
+    "Privacy Policy": "Πολιτική απορρήτου",
+    "Features": "Λειτουργίες",
+    "FAQ": "FAQ",
+    "Edit": "Επεξεργασία",
+    "Split": "Δίπλα",
+    "Preview": "Προβολή",
+    "Get Bo Markdown": "Λήψη",
+    "Try the editor": "Επεξεργασία online",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Πηγή Markdown",
+    "Reset example": "Επαναφορά",
+    "Interactive demo · Changes are temporary": "Προσωρινές αλλαγές",
+    "characters": "χαρακτήρες",
+    "Edit and preview": "Γραφή και προβολή",
+    "Draw with text": "Σχεδίαση με κείμενο",
+    "Keep the original": "Κρατήστε το πρωτότυπο",
+    "From rough notes to a finished page.": "Από τις σημειώσεις στο έγγραφο",
+    "GitHub Release": "GitHub",
+    "Download APK": "Λήψη APK",
+    "Coming soon": "Προσεχώς",
+    "Choose your device.": "Επιλέξτε συσκευή",
+    "Android release notes": "Εκδόσεις Android",
+    "Verify the APK": "Έλεγχος APK",
+    "Need a hand?": "Χρειάζεστε βοήθεια;",
+    "Visit support": "Βοήθεια",
+    "Frequently asked questions": "Συχνές ερωτήσεις",
+    "See all questions": "Όλες οι ερωτήσεις",
+    "Writing and exporting": "Γραφή και εξαγωγή",
+    "Downloads and local files": "Λήψεις και τοπικά αρχεία",
+    "Formatting and compatibility": "Μορφή και συμβατότητα",
+    "Downloads": "Λήψεις και τοπικά αρχεία",
+    "Markdown editor FAQ": "Markdown · Συχνές ερωτήσεις",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Ενημέρωση 19 Δεκεμβρίου 2026",
+    "Language": "Γλώσσα",
+    "card": "Τύποι · Σχήματα · Κώδικας",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Επικολλήστε Markdown από το ChatGPT ή άλλο εργαλείο AI. Ελέγξτε τίτλους, λίστες και τύπους και αποθηκεύστε τις σημειώσεις τοπικά.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Γράψτε σε Markdown.<br><em>Δείτε το αποτέλεσμα.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Στον υπολογιστή δείτε την πηγή και το αποτέλεσμα δίπλα δίπλα. Στο κινητό πατήστε Προβολή.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ναι, οι τύποι KaTeX και τα διαγράμματα Mermaid λειτουργούν στην εφαρμογή χωρίς λογαριασμό ή σύνδεση. Οι εξωτερικές εικόνες απαιτούν διαδίκτυο.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Κρατήστε το .md. Εξαγάγετε PDF ή HTML στον υπολογιστή ή μοιραστείτε αντίγραφο στο κινητό.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Ανοίξτε το Welcome.md για παραδείγματα.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Τύποι · Σχήματα · Κώδικας",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Τοπικός επεξεργαστής αρχείων .md για σημειώσεις και τεκμηρίωση.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Δωρεάν επεξεργαστής Markdown ανοικτού κώδικα",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Δωρεάν επεξεργαστής Markdown ανοικτού κώδικα",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Επικολλήστε Markdown από το ChatGPT ή άλλο εργαλείο AI. Ελέγξτε τίτλους, λίστες και τύπους και αποθηκεύστε τις σημειώσεις τοπικά."
+  },
+  "shortcuts": [
+    "Τύποι",
+    "Κώδικας",
+    "Εικόνες",
+    "Σχήματα"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Τι είναι το Bo Markdown;",
+      "Τοπικός επεξεργαστής αρχείων .md για σημειώσεις και τεκμηρίωση."
+    ],
+    "ai-answers": [
+      "Γιατί βλέπω ## και ** από το ChatGPT;",
+      "Είναι σημάδια Markdown. Επικολλήστε και πατήστε Προβολή. Το ## Σύνοψη γίνεται τίτλος και το **σημαντικό** εμφανίζεται έντονο. Αν λείπουν ζητήστε την πηγή Markdown."
+    ],
+    "offline": [
+      "Λειτουργεί εκτός σύνδεσης;",
+      "Ναι, οι τύποι KaTeX και τα διαγράμματα Mermaid λειτουργούν στην εφαρμογή χωρίς λογαριασμό ή σύνδεση. Οι εξωτερικές εικόνες απαιτούν διαδίκτυο."
+    ],
+    "sync": [
+      "Υπάρχει συγχρονισμός;",
+      "Όχι αυτόματα. Κάντε εξαγωγή από Android ή κοινή χρήση από iPhone και ανοίξτε στην άλλη συσκευή."
+    ],
+    "export": [
+      "Πώς δημιουργώ PDF;",
+      "Στον υπολογιστή επιλέξτε εξαγωγή PDF ή HTML στο μενού Αρχείο."
+    ],
+    "downloads": [
+      "Πού βρίσκω την εφαρμογή;",
+      "Στις λήψεις υπάρχουν έκδοση Windows και υπογεγραμμένο APK για Android 8+."
+    ],
+    "windows": [
+      "Ποιο αρχείο για Windows;",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Η εισαγωγή στο Android αλλάζει το πρωτότυπο;",
+      "Όχι. Αντιγράφεται κείμενο UTF-8 έως 4 MiB. Κάντε εξαγωγή πριν την απεγκατάσταση."
+    ],
+    "local-files": [
+      "Πού είναι οι σημειώσεις;",
+      "Στον επιλεγμένο φάκελο του υπολογιστή ή στην εφαρμογή κινητού."
+    ],
+    "math": [
+      "Πώς γράφω τύπους;",
+      "Γράψτε $E=mc^2$ στο κείμενο ή $$ σε γραμμές πριν και μετά τον τύπο."
+    ],
+    "mermaid": [
+      "Πώς σχεδιάζω με Mermaid;",
+      "Γράψτε τρεις ανάποδες αποστρόφους και mermaid. Βάλτε flowchart TD και A --> B σε χωριστές γραμμές. Κλείστε με τρεις ανάποδες αποστρόφους."
+    ],
+    "web-demo": [
+      "Αποθηκεύεται το πρόχειρο online;",
+      "Στην καρτέλα αν το επιτρέπει το πρόγραμμα περιήγησης. Κατεβάστε το .md πριν κλείσετε. Η ανανέωση επαναφέρει τη δοκιμή στην αρχική σελίδα."
+    ],
+    "file-compatibility": [
+      "Μπορώ να αλλάξω επεξεργαστή;",
+      "Ναι, το .md είναι απλό κείμενο. Η εμφάνιση μπορεί να διαφέρει."
+    ]
+  },
+  "support": [
+    [
+      "Βοήθεια",
+      "Ανοίξτε το Welcome.md για παραδείγματα."
+    ],
+    [
+      "Αρχεία και αντίγραφα",
+      "Όχι αυτόματα. Κάντε εξαγωγή από Android ή κοινή χρήση από iPhone και ανοίξτε στην άλλη συσκευή. Όχι. Αντιγράφεται κείμενο UTF-8 έως 4 MiB. Κάντε εξαγωγή πριν την απεγκατάσταση."
+    ],
+    [
+      "Προβολή",
+      "Γράψτε $E=mc^2$ στο κείμενο ή $$ σε γραμμές πριν και μετά τον τύπο. Γράψτε τρεις ανάποδες αποστρόφους και mermaid. Βάλτε flowchart TD και A --> B σε χωριστές γραμμές. Κλείστε με τρεις ανάποδες αποστρόφους."
+    ],
+    [
+      "Αναφορά προβλήματος",
+      "Δώστε σύστημα, έκδοση και βήματα. Το GitHub είναι δημόσιο. Αφαιρέστε προσωπικά δεδομένα."
+    ]
+  ],
+  "privacy": [
+    [
+      "Έγγραφα",
+      "Δεν απαιτείται λογαριασμός. Δεν στέλνουμε σημειώσεις στους διακομιστές μας. Πρόχειρα και ιστορικό μένουν τοπικά."
+    ],
+    [
+      "Αρχεία και αντίγραφα",
+      "Αρχεία και ρυθμίσεις παραμένουν μέχρι τη διαγραφή. Ιστορικό και αντίγραφα μπορεί να παραμείνουν."
+    ],
+    [
+      "Επεξεργασία online",
+      "Το κείμενο επεξεργάζεται τοπικά χωρίς διαφημίσεις, ανάλυση ή cookies παρακολούθησης. Ο πάροχος μπορεί να επεξεργαστεί IP, πρόγραμμα περιήγησης και διαδρομή για ασφάλεια."
+    ],
+    [
+      "Άλλες υπηρεσίες",
+      "Σύνδεσμοι και εικόνες μπορεί να στείλουν αιτήματα. Το GitHub και οι πάροχοι αποθήκευσης έχουν δικές τους πολιτικές."
+    ],
+    [
+      "Αναφορά προβλήματος",
+      "Κάντε εξαγωγή πριν τη διαγραφή. Μη δημοσιεύετε ευαίσθητα δεδομένα."
+    ]
+  ],
+  "terms": [
+    [
+      "Όροι χρήσης",
+      "Ισχύουν για ιστότοπο, δοκιμή και λήψεις. Τηρείτε τους νόμους και τα δικαιώματα τρίτων."
+    ],
+    [
+      "Έγγραφα",
+      "Διατηρείτε τα δικαιώματα και την ευθύνη για το περιεχόμενο. Κρατάτε αντίγραφα και ελέγχετε τις εξαγωγές."
+    ],
+    [
+      "MIT",
+      "Το έργο έχει άδεια MIT. Τα στοιχεία έχουν δικές τους άδειες."
+    ],
+    [
+      "Λήψεις και τοπικά αρχεία",
+      "Οι λειτουργίες εξαρτώνται από έκδοση και πλατφόρμα. Δεν εγγυόμαστε ημερομηνίες. Ισχύουν οι όροι των καταστημάτων."
+    ],
+    [
+      "Bo Markdown",
+      "Η υπηρεσία παρέχεται ως έχει χωρίς εγγύηση συνέχειας, ακρίβειας προβολής ή ανάκτησης. Τα νόμιμα δικαιώματα διατηρούνται."
+    ],
+    [
+      "Ενημέρωση 19 Δεκεμβρίου 2026",
+      "Οι όροι μπορεί να αλλάξουν. Επικοινωνία μέσω GitHub Issues."
+    ]
+  ]
+}

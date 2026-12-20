@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Letöltés",
+    "Support": "Súgó",
+    "Terms of Service": "Felhasználási feltételek",
+    "Privacy Policy": "Adatvédelem",
+    "Features": "Funkciók",
+    "FAQ": "FAQ",
+    "Edit": "Szerkesztés",
+    "Split": "Osztott",
+    "Preview": "Előnézet",
+    "Get Bo Markdown": "Letöltés",
+    "Try the editor": "Online szerkesztő",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown-forrás",
+    "Reset example": "Visszaállítás",
+    "Interactive demo · Changes are temporary": "A változtatások ideiglenesek",
+    "characters": "karakter",
+    "Edit and preview": "Írás és előnézet",
+    "Draw with text": "Rajzolás szöveggel",
+    "Keep the original": "Őrizd meg az eredetit",
+    "From rough notes to a finished page.": "Jegyzetből dokumentum",
+    "GitHub Release": "GitHub",
+    "Download APK": "Letöltés APK",
+    "Coming soon": "Hamarosan",
+    "Choose your device.": "Válassz eszközt",
+    "Android release notes": "Android-verziók",
+    "Verify the APK": "APK ellenőrzése",
+    "Need a hand?": "Segítség kell?",
+    "Visit support": "Súgó",
+    "Frequently asked questions": "Gyakori kérdések",
+    "See all questions": "Minden kérdés",
+    "Writing and exporting": "Írás és exportálás",
+    "Downloads and local files": "Letöltések és helyi fájlok",
+    "Formatting and compatibility": "Formázás és kompatibilitás",
+    "Downloads": "Letöltések és helyi fájlok",
+    "Markdown editor FAQ": "Markdown · Gyakori kérdések",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Frissítve 2026. december 19.",
+    "Language": "Nyelv",
+    "card": "Képlet · Ábra · Kód",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Illeszd be a ChatGPT vagy más MI-eszköz Markdown-szövegét. Ellenőrizd a címeket, listákat és képleteket, majd mentsd a jegyzetet az eszközödre.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Írj Markdownban.<br><em>Lásd az eredményt.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Gépen a forrás és az előnézet egymás mellett látható. Telefonon válaszd az előnézetet.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Igen. A KaTeX-képletek és Mermaid-ábrák az alkalmazásban fiók és internet nélkül is működnek. A külső képekhez internet kell.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Tartsd meg a .md fájlt. Gépen exportálj PDF vagy HTML formátumba, mobilon ossz meg egy másolatot.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "A Welcome.md példákat tartalmaz.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Képlet · Ábra · Kód",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Helyi .md szerkesztő jegyzetekhez és dokumentációhoz.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Ingyenes, nyílt forrású Markdown-szerkesztő",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Ingyenes, nyílt forrású Markdown-szerkesztő",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Illeszd be a ChatGPT vagy más MI-eszköz Markdown-szövegét. Ellenőrizd a címeket, listákat és képleteket, majd mentsd a jegyzetet az eszközödre."
+  },
+  "shortcuts": [
+    "Képlet",
+    "Kód",
+    "Kép",
+    "Ábra"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Mi a Bo Markdown?",
+      "Helyi .md szerkesztő jegyzetekhez és dokumentációhoz."
+    ],
+    "ai-answers": [
+      "Miért látok ## és ** jeleket a ChatGPT válaszában?",
+      "Ezek Markdown-jelek. Beillesztés után nyisd meg az előnézetet. A ## Összegzés cím lesz, a **fontos** félkövér. Ha a jelek hiányoznak, kérd a Markdown-forrást."
+    ],
+    "offline": [
+      "Működik internet nélkül?",
+      "Igen. A KaTeX-képletek és Mermaid-ábrák az alkalmazásban fiók és internet nélkül is működnek. A külső képekhez internet kell."
+    ],
+    "sync": [
+      "Van szinkronizálás?",
+      "Nem automatikus. Exportálj Androidról vagy oszd meg iPhone-ról, majd nyisd meg a másik eszközön."
+    ],
+    "export": [
+      "Hogyan készítek PDF-et?",
+      "Gépen a Fájl menüben válaszd a PDF vagy HTML exportálását."
+    ],
+    "downloads": [
+      "Honnan tölthetem le?",
+      "A letöltéseknél van a Windows-verzió és az aláírt APK Android 8 vagy újabb rendszerre."
+    ],
+    "windows": [
+      "Melyik Windows-fájl kell?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Módosul az eredeti Androidon?",
+      "Nem. Legfeljebb 4 MiB UTF-8 szöveg másolható. Eltávolítás előtt exportálj."
+    ],
+    "local-files": [
+      "Hol vannak a jegyzetek?",
+      "Gépen a választott mappában, mobilon az alkalmazásban."
+    ],
+    "math": [
+      "Hogyan írhatok képletet?",
+      "Használd az $E=mc^2$ alakot vagy írj $$ jelet külön sorba a képlet elé és után."
+    ],
+    "mermaid": [
+      "Hogyan készítek Mermaid-ábrát?",
+      "Kezdd három fordított aposztróffal és a mermaid szóval. Írd külön sorba a flowchart TD és A --> B szöveget. Zárd három fordított aposztróffal."
+    ],
+    "web-demo": [
+      "Megmarad az online vázlat?",
+      "Ezen a lapon, ha a böngésző engedi. Bezárás előtt töltsd le a .md fájlt. A főoldal frissítése visszaállítja a bemutatót."
+    ],
+    "file-compatibility": [
+      "Használhatok más szerkesztőt?",
+      "Igen, a .md egyszerű szöveg. A megjelenés eltérhet."
+    ]
+  },
+  "support": [
+    [
+      "Súgó",
+      "A Welcome.md példákat tartalmaz."
+    ],
+    [
+      "Fájlok és mentések",
+      "Nem automatikus. Exportálj Androidról vagy oszd meg iPhone-ról, majd nyisd meg a másik eszközön. Nem. Legfeljebb 4 MiB UTF-8 szöveg másolható. Eltávolítás előtt exportálj."
+    ],
+    [
+      "Előnézet",
+      "Használd az $E=mc^2$ alakot vagy írj $$ jelet külön sorba a képlet elé és után. Kezdd három fordított aposztróffal és a mermaid szóval. Írd külön sorba a flowchart TD és A --> B szöveget. Zárd három fordított aposztróffal."
+    ],
+    [
+      "Hibajelentés",
+      "Add meg a rendszert, verziót és lépéseket. A GitHub nyilvános, töröld a személyes adatokat."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumentumok",
+      "Nem kell fiók. A jegyzetek nem kerülnek szervereinkre. A vázlatok és előzmények helyben maradnak."
+    ],
+    [
+      "Fájlok és mentések",
+      "A fájlok és beállítások törlésig maradnak. Az előzmények és mentések tovább megmaradhatnak."
+    ],
+    [
+      "Online szerkesztő",
+      "A szöveget a böngésző dolgozza fel reklám, elemzés és követősütik nélkül. A tárhelyszolgáltató biztonsági célból kezelheti az IP-címet, böngészőt és útvonalat."
+    ],
+    [
+      "Külső szolgáltatások",
+      "Külső képek és hivatkozások kéréseket indíthatnak. A GitHub és a tárhelyek saját szabályokat alkalmaznak."
+    ],
+    [
+      "Hibajelentés",
+      "Törlés előtt exportálj. Ne tegyél közzé érzékeny adatokat."
+    ]
+  ],
+  "terms": [
+    [
+      "Felhasználási feltételek",
+      "A webhelyre, bemutatóra és letöltésekre vonatkozik. Tartsd tiszteletben a törvényeket és mások jogait."
+    ],
+    [
+      "Dokumentumok",
+      "Tartalmad jogai és felelőssége téged illetnek. Készíts mentést és ellenőrizd az exportot."
+    ],
+    [
+      "MIT",
+      "A projekt MIT-licencű. Az összetevők saját licenccel rendelkeznek."
+    ],
+    [
+      "Letöltések és helyi fájlok",
+      "A funkciók verziótól és platformtól függnek. A megjelenés ideje nem garantált. Az áruházak feltételei érvényesek."
+    ],
+    [
+      "Bo Markdown",
+      "A szolgáltatásra nincs folytonossági, megjelenítési vagy helyreállítási garancia. Törvényes jogaid megmaradnak."
+    ],
+    [
+      "Frissítve 2026. december 19.",
+      "A feltételek változhatnak. Kapcsolat a GitHub Issues felületén."
+    ]
+  ]
+}

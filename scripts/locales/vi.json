@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Tải về",
+    "Support": "Hỗ trợ",
+    "Terms of Service": "Điều khoản dịch vụ",
+    "Privacy Policy": "Chính sách riêng tư",
+    "Features": "Tính năng",
+    "FAQ": "FAQ",
+    "Edit": "Sửa",
+    "Split": "Chia đôi",
+    "Preview": "Xem trước",
+    "Get Bo Markdown": "Tải về",
+    "Try the editor": "Soạn trực tuyến",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Mã Markdown",
+    "Reset example": "Đặt lại",
+    "Interactive demo · Changes are temporary": "Thay đổi chỉ có hiệu lực tạm thời",
+    "characters": "ký tự",
+    "Edit and preview": "Viết và xem",
+    "Draw with text": "Vẽ bằng văn bản",
+    "Keep the original": "Giữ bản gốc",
+    "From rough notes to a finished page.": "Từ ghi chú đến tài liệu hoàn chỉnh",
+    "GitHub Release": "GitHub",
+    "Download APK": "Tải về APK",
+    "Coming soon": "Sắp có",
+    "Choose your device.": "Chọn thiết bị",
+    "Android release notes": "Ghi chú bản Android",
+    "Verify the APK": "Kiểm tra APK",
+    "Need a hand?": "Cần trợ giúp?",
+    "Visit support": "Hỗ trợ",
+    "Frequently asked questions": "Câu hỏi thường gặp",
+    "See all questions": "Tất cả câu hỏi",
+    "Writing and exporting": "Viết và xuất",
+    "Downloads and local files": "Tải xuống và tệp cục bộ",
+    "Formatting and compatibility": "Định dạng và tương thích",
+    "Downloads": "Tải xuống và tệp cục bộ",
+    "Markdown editor FAQ": "Markdown · Câu hỏi thường gặp",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Cập nhật 19/12/2026",
+    "Language": "Ngôn ngữ",
+    "card": "Toán · Sơ đồ · Mã",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Dán Markdown từ ChatGPT hoặc công cụ AI khác. Xem tiêu đề, danh sách và công thức rồi lưu ghi chú trên thiết bị.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Viết bằng Markdown.<br><em>Xem ngay kết quả.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Trên máy tính, xem mã và kết quả cạnh nhau. Trên điện thoại, chọn Xem trước.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Có. Ứng dụng hiển thị công thức KaTeX và sơ đồ Mermaid ngoại tuyến, không cần tài khoản. Ảnh bên ngoài cần mạng.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Giữ tệp .md. Xuất PDF hoặc HTML trên máy tính, chia sẻ bản sao trên điện thoại.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Mở Welcome.md để xem ví dụ.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Toán · Sơ đồ · Mã",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Trình soạn tệp .md cục bộ cho ghi chú và tài liệu.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Trình soạn Markdown miễn phí, mã nguồn mở",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Trình soạn Markdown miễn phí, mã nguồn mở",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Dán Markdown từ ChatGPT hoặc công cụ AI khác. Xem tiêu đề, danh sách và công thức rồi lưu ghi chú trên thiết bị."
+  },
+  "shortcuts": [
+    "Toán",
+    "Mã",
+    "Ảnh",
+    "Sơ đồ"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown là gì?",
+      "Trình soạn tệp .md cục bộ cho ghi chú và tài liệu."
+    ],
+    "ai-answers": [
+      "Vì sao câu trả lời của ChatGPT có ## và **?",
+      "Đó là ký hiệu Markdown. Dán và chọn Xem trước. ## Tóm tắt thành tiêu đề và **ý chính** được in đậm. Nếu mất ký hiệu, hãy yêu cầu AI xuất mã Markdown."
+    ],
+    "offline": [
+      "Dùng ngoại tuyến được không?",
+      "Có. Ứng dụng hiển thị công thức KaTeX và sơ đồ Mermaid ngoại tuyến, không cần tài khoản. Ảnh bên ngoài cần mạng."
+    ],
+    "sync": [
+      "Có đồng bộ không?",
+      "Không tự động. Xuất từ Android hoặc chia sẻ từ iPhone rồi mở trên thiết bị khác."
+    ],
+    "export": [
+      "Làm sao tạo PDF?",
+      "Chọn xuất PDF hoặc HTML trong menu Tệp trên máy tính."
+    ],
+    "downloads": [
+      "Tải ở đâu?",
+      "Mục tải về có bản Windows và APK đã ký cho Android 8 trở lên."
+    ],
+    "windows": [
+      "Chọn tệp Windows nào?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Nhập vào Android có sửa bản gốc không?",
+      "Không. Ứng dụng sao chép văn bản UTF-8 tối đa 4 MiB. Hãy xuất trước khi gỡ."
+    ],
+    "local-files": [
+      "Ghi chú lưu ở đâu?",
+      "Trong thư mục đã chọn trên máy tính hoặc trong ứng dụng di động."
+    ],
+    "math": [
+      "Viết công thức thế nào?",
+      "Dùng $E=mc^2$ trong dòng hoặc đặt $$ ở dòng trước và sau công thức."
+    ],
+    "mermaid": [
+      "Cách vẽ sơ đồ Mermaid?",
+      "Gõ ba dấu huyền và mermaid, tiếp theo là flowchart TD và A --> B trên hai dòng. Kết thúc bằng ba dấu huyền."
+    ],
+    "web-demo": [
+      "Bản nháp trực tuyến có được lưu không?",
+      "Chỉ trong thẻ này nếu trình duyệt cho phép. Tải .md trước khi đóng. Tải lại trang chủ sẽ đặt lại bản thử."
+    ],
+    "file-compatibility": [
+      "Dùng trình soạn khác được không?",
+      "Có. Tệp .md là văn bản thuần, cách hiển thị có thể khác."
+    ]
+  },
+  "support": [
+    [
+      "Hỗ trợ",
+      "Mở Welcome.md để xem ví dụ."
+    ],
+    [
+      "Tệp và sao lưu",
+      "Không tự động. Xuất từ Android hoặc chia sẻ từ iPhone rồi mở trên thiết bị khác. Không. Ứng dụng sao chép văn bản UTF-8 tối đa 4 MiB. Hãy xuất trước khi gỡ."
+    ],
+    [
+      "Xem trước",
+      "Dùng $E=mc^2$ trong dòng hoặc đặt $$ ở dòng trước và sau công thức. Gõ ba dấu huyền và mermaid, tiếp theo là flowchart TD và A --> B trên hai dòng. Kết thúc bằng ba dấu huyền."
+    ],
+    [
+      "Báo lỗi",
+      "Nêu hệ điều hành, phiên bản và các bước. GitHub công khai, hãy xóa dữ liệu riêng tư."
+    ]
+  ],
+  "privacy": [
+    [
+      "Tài liệu",
+      "Không cần tài khoản. Ghi chú không gửi tới máy chủ của chúng tôi. Bản nháp và lịch sử lưu cục bộ."
+    ],
+    [
+      "Tệp và sao lưu",
+      "Tệp và cài đặt tồn tại đến khi xóa. Lịch sử và bản sao lưu hệ thống có thể còn lại."
+    ],
+    [
+      "Soạn trực tuyến",
+      "Văn bản được xử lý trong trình duyệt, không quảng cáo, phân tích hay cookie theo dõi. Nhà cung cấp có thể xử lý IP, trình duyệt và đường dẫn để bảo mật."
+    ],
+    [
+      "Bên thứ ba",
+      "Liên kết và ảnh ngoài có thể gửi yêu cầu. GitHub và dịch vụ lưu trữ có chính sách riêng."
+    ],
+    [
+      "Báo lỗi",
+      "Xuất trước khi xóa dữ liệu. Không đăng thông tin nhạy cảm."
+    ]
+  ],
+  "terms": [
+    [
+      "Điều khoản dịch vụ",
+      "Áp dụng cho trang web, bản thử và bản tải xuống. Tuân thủ pháp luật và quyền của người khác."
+    ],
+    [
+      "Tài liệu",
+      "Bạn giữ quyền và chịu trách nhiệm về nội dung. Hãy sao lưu và kiểm tra bản xuất."
+    ],
+    [
+      "MIT",
+      "Dự án dùng giấy phép MIT. Các thành phần có giấy phép riêng."
+    ],
+    [
+      "Tải xuống và tệp cục bộ",
+      "Tính năng tùy phiên bản và nền tảng. Không cam kết ngày phát hành. Áp dụng điều khoản cửa hàng."
+    ],
+    [
+      "Bo Markdown",
+      "Dịch vụ cung cấp nguyên trạng, không bảo đảm liên tục, hiển thị chính xác hay khôi phục. Quyền theo luật vẫn được bảo lưu."
+    ],
+    [
+      "Cập nhật 19/12/2026",
+      "Điều khoản có thể thay đổi. Liên hệ qua GitHub Issues."
+    ]
+  ]
+}

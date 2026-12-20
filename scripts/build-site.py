@@ -1,4 +1,4 @@
-"""Regenerate the static English and Chinese HTML in site/ with Python 3."""
+"""Regenerate the localized static HTML in site/ with Python 3."""
 from pathlib import Path
 from html import escape
 import json
@@ -41,6 +41,7 @@ welcome=escape((out.parent/'renderer/Welcome.md').read_text(encoding='utf-8'))
 editor_copy=json.loads((scripts/'editor-copy.json').read_text(encoding='utf-8'))
 for lang,(home,native,locale) in languages.items():
     zh=lang=='zh-Hans'
+    direction=' dir="rtl"' if lang in ('ar','he') else ''
     catalog=None if lang in ('en','zh-Hans') else json.loads(
         (scripts/'locales'/f'{lang}.json').read_text(encoding='utf-8'))
     def t(en,cn):
@@ -54,7 +55,7 @@ for lang,(home,native,locale) in languages.items():
     terms=t('Terms of Service','服务条款')
     privacy=t('Privacy Policy','隐私政策')
     features=t('Features','产品功能')
-    brand=f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="44" height="44" alt="">Bo Markdown</a>'
+    brand=f'<a class="brand" dir="ltr" href="{home}"><img src="/assets/icon.png" width="44" height="44" alt="">Bo Markdown</a>'
     (online,new_file,open_file,save_file,start,draft,warning,replace,error,scope,example,*tools)=editor_copy[lang]
     faq=t('FAQ','常见问题')
     items = [(row[0], *(catalog['faq'][row[0]] if catalog else row[1+int(zh)])) for row in questions]
@@ -63,7 +64,7 @@ for lang,(home,native,locale) in languages.items():
         folder=out/home.strip('/')/slug
         folder.mkdir(parents=True,exist_ok=True)
         suffix=slug+'/' if slug else ''
-        choices=''.join(f'<a lang="{code}" hreflang="{code}" href="{path}{suffix}"'+
+        choices=''.join(f'<a dir="auto" lang="{code}" hreflang="{code}" href="{path}{suffix}"'+
                         (' aria-current="page"' if code==lang else '')+f'>{label}</a>'
                         for code,(path,label,_) in languages.items())
         picker=f'<details class="languages"><summary aria-label="{t("Language","语言")} · {native}">{icon("globe")}<span>{lang.upper()}</span></summary><div>{choices}</div></details>'
@@ -118,7 +119,7 @@ for lang,(home,native,locale) in languages.items():
         desc=escape(desc)
         heading=escape(heading)
         (folder/'index.html').write_text(f'''<!doctype html>
-<html lang="{lang}"><head>
+<html lang="{lang}"{direction}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {style_policy}<title>{heading}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">{alternates}
@@ -146,13 +147,13 @@ for lang,(home,native,locale) in languages.items():
 <input type="file" hidden accept=".md,.markdown,.txt,.mdown"><button class="btn" id="save">{icon('down')}{save_file}</button></div>
 <div class="sheet"><div class="bar"><section class="formats">{formats}</section><div>{modes}</div></div>
 <div class="panes"><textarea aria-label="{t('Markdown source','Markdown 源码')}" placeholder="{start}" autocapitalize="off" spellcheck="false"></textarea>
-<article class="paper" aria-label="{t('Preview','预览')}" data-empty="{t('Preview','预览')}"></article></div>
+<article class="paper" dir="auto" aria-label="{t('Preview','预览')}" data-empty="{t('Preview','预览')}"></article></div>
 <div class="status"><output data-warning="{warning}">{draft}</output><span id="filename"></span><div><span id="count">0</span> {t('characters','字')}</div></div></div>
 <template id="welcome">{welcome}</template>
 <div class="scope"><button id="example">{example}</button> · {scope}</div></section>''')
     ai_question,ai_answer=next((q,a) for key,q,a in items if key=='ai-answers')
     guide.append(f'- [{ai_question}]({origin}{home}faq/#ai-answers) — {ai_answer}')
-    shortcuts={
+    shortcuts='|'.join(catalog['shortcuts']) if catalog and 'shortcuts' in catalog else {
         'en':'Math|Code|Images|Diagrams','zh-Hans':'公式|代码|图片|图表','zh-Hant':'公式|程式碼|圖片|圖表',
         'ja':'数式|コード|画像|図','ko':'수식|코드|이미지|도표','fr':'Maths|Code|Images|Schémas',
         'de':'Mathe|Code|Bilder|Diagramme','es':'Fórmulas|Código|Fotos|Diagramas',
@@ -167,7 +168,7 @@ for lang,(home,native,locale) in languages.items():
 <div class="demo" id="demo" data-view="split">
 <div class="bar"><i></i><b>{icon('file')}Welcome.md</b><div>{modes}</div></div>
 <div class="chapters" data-labels="{shortcuts}"></div>
-<div class="panes"><textarea maxlength="10000" spellcheck="false" aria-label="{t('Markdown source','Markdown 源码')}">{welcome}</textarea><article class="paper" aria-label="{t('Preview','预览')}"></article></div>
+<div class="panes"><textarea maxlength="10000" spellcheck="false" aria-label="{t('Markdown source','Markdown 源码')}">{welcome}</textarea><article class="paper" dir="auto" aria-label="{t('Preview','预览')}"></article></div>
 <div class="status"><button id="reset">{icon('reset')}{t('Reset example','恢复示例')}</button><span>{t('Interactive demo · Changes are temporary','在线体验 · 内容不保存')}</span><small><span id="count"></span> {t('characters','字')}</small></div></div></section>'''
     cards=[
         ('panes',t('Edit and preview','边写边看'),t('On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.','桌面端并排查看源码和排版。手机上轻点「预览」，即可专注阅读。')),

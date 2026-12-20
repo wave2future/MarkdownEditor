@@ -40,3 +40,5 @@ footer{margin-top:30px}
 }
 
 .scope button{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+[dir=rtl] .files h1{margin-right:0;margin-left:auto}
+@media(max-width:760px){[dir=rtl] .files .btn{margin-left:0;margin-right:auto}}

@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "डाउनलोड",
+    "Support": "सहायता",
+    "Terms of Service": "सेवा की शर्तें",
+    "Privacy Policy": "गोपनीयता नीति",
+    "Features": "सुविधाएँ",
+    "FAQ": "FAQ",
+    "Edit": "संपादन",
+    "Split": "साथ देखें",
+    "Preview": "पूर्वावलोकन",
+    "Get Bo Markdown": "डाउनलोड",
+    "Try the editor": "ऑनलाइन एडिटर",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown स्रोत",
+    "Reset example": "उदाहरण रीसेट करें",
+    "Interactive demo · Changes are temporary": "डेमो में बदलाव नहीं सहेजे जाते",
+    "characters": "अक्षर",
+    "Edit and preview": "लिखें और देखें",
+    "Draw with text": "शब्दों से आरेख बनाएँ",
+    "Keep the original": "मूल फ़ाइल रखें",
+    "From rough notes to a finished page.": "नोट्स से तैयार दस्तावेज़ तक",
+    "GitHub Release": "GitHub",
+    "Download APK": "डाउनलोड APK",
+    "Coming soon": "जल्द ही",
+    "Choose your device.": "अपना डिवाइस चुनें",
+    "Android release notes": "Android में नया",
+    "Verify the APK": "APK जाँचें",
+    "Need a hand?": "मदद चाहिए?",
+    "Visit support": "सहायता",
+    "Frequently asked questions": "अक्सर पूछे जाने वाले सवाल",
+    "See all questions": "सभी सवाल",
+    "Writing and exporting": "लेखन और निर्यात",
+    "Downloads and local files": "डाउनलोड और स्थानीय फ़ाइलें",
+    "Formatting and compatibility": "स्वरूप और संगतता",
+    "Downloads": "डाउनलोड और स्थानीय फ़ाइलें",
+    "Markdown editor FAQ": "Markdown · अक्सर पूछे जाने वाले सवाल",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "अपडेट 19 दिसंबर 2026",
+    "Language": "भाषा",
+    "card": "सूत्र · आरेख · कोड",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "ChatGPT या दूसरे AI टूल से Markdown चिपकाएँ। शीर्षक, सूचियाँ और सूत्र देखें और नोट्स अपने डिवाइस पर सहेजें।",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Markdown में लिखें।<br><em>नतीजा साथ देखें।</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "कंप्यूटर पर स्रोत और परिणाम साथ देखें। फ़ोन पर पूर्वावलोकन चुनें।",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "हाँ, बिना खाते के भी ऐप में KaTeX सूत्र और Mermaid आरेख ऑफ़लाइन दिखते हैं। बाहरी चित्रों को इंटरनेट चाहिए।",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "मूल .md रखें। कंप्यूटर पर PDF या HTML बनाएँ, फ़ोन पर प्रति साझा करें।",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "उदाहरण के लिए Welcome.md खोलें।",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · सूत्र · आरेख · कोड",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "स्थानीय .md फ़ाइलों में नोट्स और दस्तावेज़ लिखने और देखने का एडिटर।",
+    "Bo Markdown local Markdown editor": "Bo Markdown · मुफ़्त और ओपन सोर्स Markdown एडिटर",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "मुफ़्त और ओपन सोर्स Markdown एडिटर",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "ChatGPT या दूसरे AI टूल से Markdown चिपकाएँ। शीर्षक, सूचियाँ और सूत्र देखें और नोट्स अपने डिवाइस पर सहेजें।"
+  },
+  "shortcuts": [
+    "सूत्र",
+    "कोड",
+    "चित्र",
+    "आरेख"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown क्या है?",
+      "स्थानीय .md फ़ाइलों में नोट्स और दस्तावेज़ लिखने और देखने का एडिटर।"
+    ],
+    "ai-answers": [
+      "ChatGPT के जवाब में ## और ** क्यों हैं?",
+      "ये Markdown चिह्न हैं। जवाब चिपकाकर पूर्वावलोकन खोलें। ## सारांश शीर्षक बनेगा और **मुख्य** मोटा दिखेगा। चिह्न गायब हों तो AI से Markdown स्रोत माँगें।"
+    ],
+    "offline": [
+      "बिना इंटरनेट चलेगा?",
+      "हाँ, बिना खाते के भी ऐप में KaTeX सूत्र और Mermaid आरेख ऑफ़लाइन दिखते हैं। बाहरी चित्रों को इंटरनेट चाहिए।"
+    ],
+    "sync": [
+      "क्या नोट्स सिंक होते हैं?",
+      "अपने आप नहीं। Android पर निर्यात करें या iPhone पर साझा करके दूसरे डिवाइस पर खोलें।"
+    ],
+    "export": [
+      "PDF कैसे बनाएँ?",
+      "कंप्यूटर के फ़ाइल मेनू से PDF या HTML निर्यात करें।"
+    ],
+    "downloads": [
+      "डाउनलोड कहाँ से करें?",
+      "डाउनलोड अनुभाग में Windows और Android 8+ के लिए हस्ताक्षरित APK के लिंक हैं।"
+    ],
+    "windows": [
+      "Windows के लिए कौन सी फ़ाइल लें?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "क्या Android मूल फ़ाइल बदलता है?",
+      "नहीं। 4 MiB तक के UTF-8 पाठ की प्रति बनती है। ऐप हटाने से पहले निर्यात करें।"
+    ],
+    "local-files": [
+      "नोट्स कहाँ रहते हैं?",
+      "कंप्यूटर पर चुने हुए फ़ोल्डर में और मोबाइल पर ऐप में।"
+    ],
+    "math": [
+      "सूत्र कैसे लिखें?",
+      "पंक्ति में $E=mc^2$ या अलग सूत्र के ऊपर और नीचे $$ लिखें।"
+    ],
+    "mermaid": [
+      "Mermaid कैसे लिखें?",
+      "तीन बैकटिक और mermaid के बाद अलग पंक्तियों में flowchart TD और A --> B लिखें। तीन बैकटिक से बंद करें।"
+    ],
+    "web-demo": [
+      "ऑनलाइन ड्राफ़्ट सहेजा जाता है?",
+      "ब्राउज़र अनुमति दे तो इसी टैब में। बंद करने से पहले .md डाउनलोड करें। होमपेज डेमो रीलोड पर रीसेट होता है।"
+    ],
+    "file-compatibility": [
+      "दूसरे एडिटर में खोल सकते हैं?",
+      "हाँ, .md सादा पाठ है। स्वरूप बदल सकता है।"
+    ]
+  },
+  "support": [
+    [
+      "सहायता",
+      "उदाहरण के लिए Welcome.md खोलें।"
+    ],
+    [
+      "फ़ाइलें और बैकअप",
+      "अपने आप नहीं। Android पर निर्यात करें या iPhone पर साझा करके दूसरे डिवाइस पर खोलें। नहीं। 4 MiB तक के UTF-8 पाठ की प्रति बनती है। ऐप हटाने से पहले निर्यात करें।"
+    ],
+    [
+      "पूर्वावलोकन",
+      "पंक्ति में $E=mc^2$ या अलग सूत्र के ऊपर और नीचे $$ लिखें। तीन बैकटिक और mermaid के बाद अलग पंक्तियों में flowchart TD और A --> B लिखें। तीन बैकटिक से बंद करें।"
+    ],
+    [
+      "समस्या बताएँ",
+      "सिस्टम, संस्करण और चरण लिखें। GitHub सार्वजनिक है, निजी जानकारी हटाएँ।"
+    ]
+  ],
+  "privacy": [
+    [
+      "दस्तावेज़",
+      "खाते की ज़रूरत नहीं। नोट्स हमारे सर्वर पर नहीं भेजे जाते। ड्राफ़्ट और इतिहास स्थानीय हैं।"
+    ],
+    [
+      "फ़ाइलें और बैकअप",
+      "फ़ाइलें और सेटिंग हटाने तक रहती हैं। इतिहास और सिस्टम बैकअप बच सकते हैं।"
+    ],
+    [
+      "ऑनलाइन एडिटर",
+      "पाठ ब्राउज़र में संसाधित होता है। विज्ञापन, विश्लेषण या ट्रैकिंग कुकी नहीं हैं। होस्ट सुरक्षा के लिए IP, ब्राउज़र और पथ देख सकता है।"
+    ],
+    [
+      "अन्य सेवाएँ",
+      "बाहरी चित्र और लिंक अनुरोध भेज सकते हैं। GitHub और संग्रह सेवाओं की अपनी नीतियाँ हैं।"
+    ],
+    [
+      "समस्या बताएँ",
+      "डेटा हटाने से पहले निर्यात करें। निजी जानकारी प्रकाशित न करें।"
+    ]
+  ],
+  "terms": [
+    [
+      "सेवा की शर्तें",
+      "साइट, डेमो और डाउनलोड पर लागू। कानून और दूसरों के अधिकारों का सम्मान करें।"
+    ],
+    [
+      "दस्तावेज़",
+      "सामग्री के अधिकार और ज़िम्मेदारी आपकी है। बैकअप लें और निर्यात जाँचें।"
+    ],
+    [
+      "MIT",
+      "परियोजना MIT के तहत है। घटकों के अपने लाइसेंस हैं।"
+    ],
+    [
+      "डाउनलोड और स्थानीय फ़ाइलें",
+      "सुविधाएँ संस्करण और प्लेटफ़ॉर्म पर निर्भर हैं। रिलीज़ की तारीख तय नहीं है। स्टोर की अपनी शर्तें हैं।"
+    ],
+    [
+      "Bo Markdown",
+      "सेवा जैसी है वैसी दी जाती है। निरंतर उपलब्धता, सही प्रदर्शन या डेटा वापसी की गारंटी नहीं। कानूनी अधिकार सुरक्षित हैं।"
+    ],
+    [
+      "अपडेट 19 दिसंबर 2026",
+      "शर्तें बदल सकती हैं। संपर्क के लिए GitHub Issues देखें।"
+    ]
+  ]
+}

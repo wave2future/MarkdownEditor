@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Pobierz",
+    "Support": "Pomoc",
+    "Terms of Service": "Warunki korzystania",
+    "Privacy Policy": "Polityka prywatności",
+    "Features": "Funkcje",
+    "FAQ": "FAQ",
+    "Edit": "Edytuj",
+    "Split": "Podziel",
+    "Preview": "Podgląd",
+    "Get Bo Markdown": "Pobierz",
+    "Try the editor": "Edytor online",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Źródło Markdown",
+    "Reset example": "Przywróć przykład",
+    "Interactive demo · Changes are temporary": "Zmiany w demo są tymczasowe",
+    "characters": "znaków",
+    "Edit and preview": "Pisz i sprawdzaj",
+    "Draw with text": "Rysuj tekstem",
+    "Keep the original": "Zachowaj oryginał",
+    "From rough notes to a finished page.": "Od notatki do dokumentu",
+    "GitHub Release": "GitHub",
+    "Download APK": "Pobierz APK",
+    "Coming soon": "Wkrótce",
+    "Choose your device.": "Wybierz urządzenie",
+    "Android release notes": "Zmiany w Androidzie",
+    "Verify the APK": "Sprawdź APK",
+    "Need a hand?": "Potrzebujesz pomocy?",
+    "Visit support": "Pomoc",
+    "Frequently asked questions": "Częste pytania",
+    "See all questions": "Wszystkie pytania",
+    "Writing and exporting": "Pisanie i eksport",
+    "Downloads and local files": "Pobieranie i pliki lokalne",
+    "Formatting and compatibility": "Format i zgodność",
+    "Downloads": "Pobieranie i pliki lokalne",
+    "Markdown editor FAQ": "Markdown · Częste pytania",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Aktualizacja 19 grudnia 2026",
+    "Language": "Język",
+    "card": "Wzory · Diagramy · Kod",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Wklej Markdown z ChatGPT lub innego narzędzia AI. Sprawdź nagłówki, listy i wzory, a następnie zapisz notatki lokalnie.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Pisz w Markdown.<br><em>Zobacz efekt.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Na komputerze porównaj tekst z podglądem. Na telefonie wybierz Podgląd.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Tak. W aplikacji wzory KaTeX i diagramy Mermaid działają bez internetu i konta. Obrazy z sieci wymagają połączenia.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Zachowaj .md. Na komputerze eksportuj PDF lub HTML, na telefonie udostępnij kopię.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Otwórz Welcome.md z przykładami.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Wzory · Diagramy · Kod",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Lokalny edytor plików .md do notatek i dokumentacji.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Darmowy edytor Markdown z otwartym kodem",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Darmowy edytor Markdown z otwartym kodem",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Wklej Markdown z ChatGPT lub innego narzędzia AI. Sprawdź nagłówki, listy i wzory, a następnie zapisz notatki lokalnie."
+  },
+  "shortcuts": [
+    "Wzory",
+    "Kod",
+    "Obrazy",
+    "Diagramy"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Czym jest Bo Markdown?",
+      "Lokalny edytor plików .md do notatek i dokumentacji."
+    ],
+    "ai-answers": [
+      "Skąd ## i ** w odpowiedzi ChatGPT?",
+      "To znaczniki Markdown. Wklej tekst i włącz podgląd. ## Wnioski staną się nagłówkiem, a **ważne** będzie pogrubione. Jeśli brakuje znaczników, poproś AI o źródło Markdown."
+    ],
+    "offline": [
+      "Czy działa offline?",
+      "Tak. W aplikacji wzory KaTeX i diagramy Mermaid działają bez internetu i konta. Obrazy z sieci wymagają połączenia."
+    ],
+    "sync": [
+      "Czy notatki się synchronizują?",
+      "Nie automatycznie. Eksportuj z Androida lub udostępnij z iPhone’a i otwórz na drugim urządzeniu."
+    ],
+    "export": [
+      "Jak utworzyć PDF?",
+      "Na komputerze wybierz eksport PDF lub HTML w menu Plik."
+    ],
+    "downloads": [
+      "Skąd pobrać aplikację?",
+      "W sekcji pobierania znajdziesz wersję Windows i podpisany APK dla Androida 8+."
+    ],
+    "windows": [
+      "Który plik dla Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Czy import na Androidzie zmienia oryginał?",
+      "Nie. Kopiowany jest tekst UTF-8 do 4 MiB. Wyeksportuj go przed odinstalowaniem."
+    ],
+    "local-files": [
+      "Gdzie są notatki?",
+      "W wybranym folderze na komputerze lub w aplikacji mobilnej."
+    ],
+    "math": [
+      "Jak zapisać wzór?",
+      "Wpisz $E=mc^2$ w tekście lub $$ w wierszach przed i po wzorze."
+    ],
+    "mermaid": [
+      "Jak utworzyć diagram Mermaid?",
+      "Wpisz trzy odwrotne apostrofy i mermaid, potem flowchart TD i A --> B w osobnych wierszach. Zamknij trzema odwrotnymi apostrofami."
+    ],
+    "web-demo": [
+      "Czy szkic online jest zapisywany?",
+      "W tej karcie, jeśli przeglądarka pozwala. Pobierz .md przed zamknięciem. Odświeżenie strony głównej resetuje demo."
+    ],
+    "file-compatibility": [
+      "Czy mogę zmienić edytor?",
+      "Tak, .md to zwykły tekst. Wygląd może się różnić."
+    ]
+  },
+  "support": [
+    [
+      "Pomoc",
+      "Otwórz Welcome.md z przykładami."
+    ],
+    [
+      "Pliki i kopie zapasowe",
+      "Nie automatycznie. Eksportuj z Androida lub udostępnij z iPhone’a i otwórz na drugim urządzeniu. Nie. Kopiowany jest tekst UTF-8 do 4 MiB. Wyeksportuj go przed odinstalowaniem."
+    ],
+    [
+      "Podgląd",
+      "Wpisz $E=mc^2$ w tekście lub $$ w wierszach przed i po wzorze. Wpisz trzy odwrotne apostrofy i mermaid, potem flowchart TD i A --> B w osobnych wierszach. Zamknij trzema odwrotnymi apostrofami."
+    ],
+    [
+      "Zgłoś problem",
+      "Podaj system, wersję i kroki. GitHub jest publiczny, usuń prywatne dane."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumenty",
+      "Konto nie jest wymagane. Notatki nie trafiają na nasze serwery. Szkice i historia pozostają lokalnie."
+    ],
+    [
+      "Pliki i kopie zapasowe",
+      "Pliki i ustawienia zostają do usunięcia. Historia i kopie systemowe mogą pozostać."
+    ],
+    [
+      "Edytor online",
+      "Tekst jest przetwarzany w przeglądarce bez reklam, analityki i śledzących ciasteczek. Hosting może przetwarzać IP, przeglądarkę i ścieżkę dla bezpieczeństwa."
+    ],
+    [
+      "Usługi zewnętrzne",
+      "Odnośniki i obrazy mogą wysyłać żądania. GitHub i dostawcy pamięci mają własne zasady."
+    ],
+    [
+      "Zgłoś problem",
+      "Eksportuj przed usunięciem danych. Nie publikuj poufnych informacji."
+    ]
+  ],
+  "terms": [
+    [
+      "Warunki korzystania",
+      "Obejmuje stronę, demo i pobrania. Przestrzegaj prawa i praw innych osób."
+    ],
+    [
+      "Dokumenty",
+      "Zachowujesz prawa i odpowiedzialność za treści. Rób kopie i sprawdzaj eksport."
+    ],
+    [
+      "MIT",
+      "Projekt używa MIT. Składniki mają własne licencje."
+    ],
+    [
+      "Pobieranie i pliki lokalne",
+      "Funkcje zależą od wersji i platformy. Brak gwarancji dat premier. Obowiązują warunki sklepów."
+    ],
+    [
+      "Bo Markdown",
+      "Usługa w obecnej formie nie gwarantuje ciągłości, poprawnego renderowania ani odzyskania danych. Prawa ustawowe pozostają w mocy."
+    ],
+    [
+      "Aktualizacja 19 grudnia 2026",
+      "Warunki mogą się zmienić. Kontakt przez GitHub Issues."
+    ]
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Descarcă",
+    "Support": "Ajutor",
+    "Terms of Service": "Condiții de utilizare",
+    "Privacy Policy": "Confidențialitate",
+    "Features": "Funcții",
+    "FAQ": "FAQ",
+    "Edit": "Editare",
+    "Split": "Divizare",
+    "Preview": "Previzualizare",
+    "Get Bo Markdown": "Descarcă",
+    "Try the editor": "Editor online",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Sursă Markdown",
+    "Reset example": "Restabilește",
+    "Interactive demo · Changes are temporary": "Modificări temporare",
+    "characters": "caractere",
+    "Edit and preview": "Scrie și verifică",
+    "Draw with text": "Desenează cu text",
+    "Keep the original": "Păstrează originalul",
+    "From rough notes to a finished page.": "De la notițe la document",
+    "GitHub Release": "GitHub",
+    "Download APK": "Descarcă APK",
+    "Coming soon": "În curând",
+    "Choose your device.": "Alege dispozitivul",
+    "Android release notes": "Noutăți Android",
+    "Verify the APK": "Verifică APK",
+    "Need a hand?": "Ai nevoie de ajutor?",
+    "Visit support": "Ajutor",
+    "Frequently asked questions": "Întrebări frecvente",
+    "See all questions": "Toate întrebările",
+    "Writing and exporting": "Scriere și export",
+    "Downloads and local files": "Descărcări și fișiere locale",
+    "Formatting and compatibility": "Format și compatibilitate",
+    "Downloads": "Descărcări și fișiere locale",
+    "Markdown editor FAQ": "Markdown · Întrebări frecvente",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Actualizat la 19 decembrie 2026",
+    "Language": "Limbă",
+    "card": "Formule · Diagrame · Cod",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Lipește Markdown din ChatGPT sau alt instrument AI. Verifică titlurile, listele și formulele și salvează notițele pe dispozitiv.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Scrie în Markdown.<br><em>Vezi rezultatul.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Pe calculator vezi sursa și rezultatul alături. Pe telefon alege previzualizarea.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Da. Formulele KaTeX și diagramele Mermaid funcționează în aplicație fără cont sau internet. Imaginile externe necesită internet.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Păstrează fișierul .md. Exportă PDF sau HTML pe calculator ori partajează o copie de pe telefon.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Deschide Welcome.md pentru exemple.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Formule · Diagrame · Cod",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Un editor local de fișiere .md pentru notițe și documentație.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Editor Markdown gratuit cu sursă deschisă",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Editor Markdown gratuit cu sursă deschisă",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Lipește Markdown din ChatGPT sau alt instrument AI. Verifică titlurile, listele și formulele și salvează notițele pe dispozitiv."
+  },
+  "shortcuts": [
+    "Formule",
+    "Cod",
+    "Imagini",
+    "Diagrame"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Ce este Bo Markdown?",
+      "Un editor local de fișiere .md pentru notițe și documentație."
+    ],
+    "ai-answers": [
+      "De ce văd ## și ** în răspunsul ChatGPT?",
+      "Sunt marcaje Markdown. Lipește și deschide previzualizarea. ## Rezumat devine titlu, iar **important** apare aldin. Dacă lipsesc, cere sursa Markdown."
+    ],
+    "offline": [
+      "Funcționează offline?",
+      "Da. Formulele KaTeX și diagramele Mermaid funcționează în aplicație fără cont sau internet. Imaginile externe necesită internet."
+    ],
+    "sync": [
+      "Se sincronizează notițele?",
+      "Nu automat. Exportă din Android sau partajează de pe iPhone și deschide pe celălalt dispozitiv."
+    ],
+    "export": [
+      "Cum creez un PDF?",
+      "Pe calculator, alege exportul PDF sau HTML din meniul Fișier."
+    ],
+    "downloads": [
+      "De unde descarc?",
+      "La Descărcări găsești versiunea Windows și APK semnat pentru Android 8+."
+    ],
+    "windows": [
+      "Ce fișier pentru Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Importul pe Android schimbă originalul?",
+      "Nu. Se copiază text UTF-8 de până la 4 MiB. Exportă înainte de dezinstalare."
+    ],
+    "local-files": [
+      "Unde sunt notițele?",
+      "În folderul ales pe calculator sau în aplicația mobilă."
+    ],
+    "math": [
+      "Cum scriu formule?",
+      "Scrie $E=mc^2$ în text sau $$ pe liniile dinaintea și de după formulă."
+    ],
+    "mermaid": [
+      "Cum creez o diagramă Mermaid?",
+      "Scrie trei accente grave și mermaid, apoi flowchart TD și A --> B pe linii separate. Încheie cu trei accente grave."
+    ],
+    "web-demo": [
+      "Se salvează ciorna online?",
+      "În această filă dacă permite browserul. Descarcă .md înainte de închidere. Reîncărcarea paginii principale resetează demonstrația."
+    ],
+    "file-compatibility": [
+      "Pot schimba editorul?",
+      "Da. .md este text simplu. Afișarea poate varia."
+    ]
+  },
+  "support": [
+    [
+      "Ajutor",
+      "Deschide Welcome.md pentru exemple."
+    ],
+    [
+      "Fișiere și copii de rezervă",
+      "Nu automat. Exportă din Android sau partajează de pe iPhone și deschide pe celălalt dispozitiv. Nu. Se copiază text UTF-8 de până la 4 MiB. Exportă înainte de dezinstalare."
+    ],
+    [
+      "Previzualizare",
+      "Scrie $E=mc^2$ în text sau $$ pe liniile dinaintea și de după formulă. Scrie trei accente grave și mermaid, apoi flowchart TD și A --> B pe linii separate. Încheie cu trei accente grave."
+    ],
+    [
+      "Raportează o problemă",
+      "Indică sistemul, versiunea și pașii. GitHub este public. Elimină informațiile private."
+    ]
+  ],
+  "privacy": [
+    [
+      "Documente",
+      "Nu ai nevoie de cont. Notițele nu sunt trimise pe serverele noastre. Ciornele și istoricul rămân local."
+    ],
+    [
+      "Fișiere și copii de rezervă",
+      "Fișierele și setările rămân până la ștergere. Istoricul și copiile sistemului pot persista."
+    ],
+    [
+      "Editor online",
+      "Textul e procesat în browser fără reclame, analiză sau cookie-uri de urmărire. Gazda poate procesa IP, browser și cale pentru securitate."
+    ],
+    [
+      "Servicii terțe",
+      "Legăturile și imaginile externe pot trimite cereri. GitHub și serviciile de stocare au politici proprii."
+    ],
+    [
+      "Raportează o problemă",
+      "Exportă înainte de ștergere. Nu publica date sensibile."
+    ]
+  ],
+  "terms": [
+    [
+      "Condiții de utilizare",
+      "Se aplică site-ului, demonstrației și descărcărilor. Respectă legea și drepturile altora."
+    ],
+    [
+      "Documente",
+      "Păstrezi drepturile și răspunderea pentru conținut. Fă copii și verifică exporturile."
+    ],
+    [
+      "MIT",
+      "Proiectul folosește MIT. Componentele au licențe proprii."
+    ],
+    [
+      "Descărcări și fișiere locale",
+      "Funcțiile depind de versiune și platformă. Nu garantăm date de lansare. Se aplică regulile magazinelor."
+    ],
+    [
+      "Bo Markdown",
+      "Serviciul este oferit ca atare, fără garanții de continuitate, afișare corectă sau recuperare. Drepturile legale rămân valabile."
+    ],
+    [
+      "Actualizat la 19 decembrie 2026",
+      "Condițiile se pot schimba. Contact prin GitHub Issues."
+    ]
+  ]
+}

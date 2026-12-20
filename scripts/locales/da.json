@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Hent",
+    "Support": "Hjælp",
+    "Terms of Service": "Brugsvilkår",
+    "Privacy Policy": "Privatlivspolitik",
+    "Features": "Funktioner",
+    "FAQ": "FAQ",
+    "Edit": "Rediger",
+    "Split": "Del visning",
+    "Preview": "Vis",
+    "Get Bo Markdown": "Hent",
+    "Try the editor": "Online editor",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown-kilde",
+    "Reset example": "Nulstil",
+    "Interactive demo · Changes are temporary": "Midlertidig demo",
+    "characters": "tegn",
+    "Edit and preview": "Skriv og se",
+    "Draw with text": "Tegn med tekst",
+    "Keep the original": "Behold originalen",
+    "From rough notes to a finished page.": "Fra noter til dokument",
+    "GitHub Release": "GitHub",
+    "Download APK": "Hent APK",
+    "Coming soon": "Kommer snart",
+    "Choose your device.": "Vælg enhed",
+    "Android release notes": "Nyt i Android",
+    "Verify the APK": "Tjek APK",
+    "Need a hand?": "Brug for hjælp?",
+    "Visit support": "Hjælp",
+    "Frequently asked questions": "Ofte stillede spørgsmål",
+    "See all questions": "Alle spørgsmål",
+    "Writing and exporting": "Skrivning og eksport",
+    "Downloads and local files": "Downloads og lokale filer",
+    "Formatting and compatibility": "Format og kompatibilitet",
+    "Downloads": "Downloads og lokale filer",
+    "Markdown editor FAQ": "Markdown · Ofte stillede spørgsmål",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Opdateret 19. december 2026",
+    "Language": "Sprog",
+    "card": "Matematik · Diagram · Kode",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Indsæt Markdown fra ChatGPT eller andre AI-værktøjer. Se overskrifter, lister og formler, og gem noterne lokalt.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Skriv i Markdown.<br><em>Se resultatet.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Se kilde og resultat side om side på computeren. Tryk på Vis på mobilen.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ja, KaTeX-formler og Mermaid-diagrammer virker i appen uden konto eller internet. Eksterne billeder kræver net.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Behold .md-filen. Eksportér PDF eller HTML på computeren eller del en kopi fra mobilen.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Åbn Welcome.md for eksempler.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Matematik · Diagram · Kode",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "En lokal editor til noter og dokumentation i .md-filer.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Gratis Markdown-editor med åben kildekode",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Gratis Markdown-editor med åben kildekode",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Indsæt Markdown fra ChatGPT eller andre AI-værktøjer. Se overskrifter, lister og formler, og gem noterne lokalt."
+  },
+  "shortcuts": [
+    "Matematik",
+    "Kode",
+    "Fotos",
+    "Diagram"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Hvad er Bo Markdown?",
+      "En lokal editor til noter og dokumentation i .md-filer."
+    ],
+    "ai-answers": [
+      "Hvorfor viser ChatGPT-svar ## og **?",
+      "Det er Markdown. Indsæt og vælg Vis. ## Resumé bliver en overskrift og **vigtigt** står med fed. Mangler tegnene, så bed om Markdown-kilden."
+    ],
+    "offline": [
+      "Virker det offline?",
+      "Ja, KaTeX-formler og Mermaid-diagrammer virker i appen uden konto eller internet. Eksterne billeder kræver net."
+    ],
+    "sync": [
+      "Synkroniseres noter?",
+      "Ikke automatisk. Eksportér fra Android eller del fra iPhone og åbn på den anden enhed."
+    ],
+    "export": [
+      "Hvordan laver jeg PDF?",
+      "Vælg PDF- eller HTML-eksport i menuen Filer på computeren."
+    ],
+    "downloads": [
+      "Hvor henter jeg appen?",
+      "Under Downloads findes Windows og en signeret APK til Android 8+."
+    ],
+    "windows": [
+      "Hvilken Windows-fil?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Ændrer Android originalen?",
+      "Nej. UTF-8-tekst på op til 4 MiB kopieres. Eksportér før afinstallation."
+    ],
+    "local-files": [
+      "Hvor ligger noterne?",
+      "I den valgte mappe på computeren eller i mobilappen."
+    ],
+    "math": [
+      "Hvordan skriver jeg formler?",
+      "Brug $E=mc^2$ i teksten eller $$ på linjerne før og efter formlen."
+    ],
+    "mermaid": [
+      "Hvordan laver jeg Mermaid-diagrammer?",
+      "Skriv tre gravtegn og mermaid, så flowchart TD og A --> B på hver sin linje. Slut med tre gravtegn."
+    ],
+    "web-demo": [
+      "Gemmes kladden online?",
+      "I fanen hvis browseren tillader det. Hent .md inden lukning. Genindlæsning nulstiller forsidedemoen."
+    ],
+    "file-compatibility": [
+      "Kan jeg skifte editor?",
+      "Ja, .md er ren tekst. Visningen kan variere."
+    ]
+  },
+  "support": [
+    [
+      "Hjælp",
+      "Åbn Welcome.md for eksempler."
+    ],
+    [
+      "Filer og backup",
+      "Ikke automatisk. Eksportér fra Android eller del fra iPhone og åbn på den anden enhed. Nej. UTF-8-tekst på op til 4 MiB kopieres. Eksportér før afinstallation."
+    ],
+    [
+      "Vis",
+      "Brug $E=mc^2$ i teksten eller $$ på linjerne før og efter formlen. Skriv tre gravtegn og mermaid, så flowchart TD og A --> B på hver sin linje. Slut med tre gravtegn."
+    ],
+    [
+      "Meld fejl",
+      "Angiv system, version og trin. GitHub er offentligt. Fjern private oplysninger."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumenter",
+      "Ingen konto kræves. Noter sendes ikke til vores servere. Historik og kladder gemmes lokalt."
+    ],
+    [
+      "Filer og backup",
+      "Filer og indstillinger gemmes indtil sletning. Historik og systemkopier kan blive liggende."
+    ],
+    [
+      "Online editor",
+      "Tekst behandles i browseren uden annoncer, analyse eller sporingscookies. Værten kan behandle IP, browser og sti for sikkerhed."
+    ],
+    [
+      "Andre tjenester",
+      "Links og eksterne billeder kan sende forespørgsler. GitHub og lagertjenester har egne politikker."
+    ],
+    [
+      "Meld fejl",
+      "Eksportér før sletning. Del ikke følsomme oplysninger."
+    ]
+  ],
+  "terms": [
+    [
+      "Brugsvilkår",
+      "Gælder websted, demo og downloads. Overhold loven og andres rettigheder."
+    ],
+    [
+      "Dokumenter",
+      "Du beholder rettigheder og ansvar for indholdet. Tag backup og tjek eksporten."
+    ],
+    [
+      "MIT",
+      "Projektet bruger MIT. Komponenterne har egne licenser."
+    ],
+    [
+      "Downloads og lokale filer",
+      "Funktioner afhænger af version og platform. Ingen lovede udgivelsesdatoer. Butikkernes vilkår gælder."
+    ],
+    [
+      "Bo Markdown",
+      "Tjenesten leveres som den er uden garanti for drift, visning eller gendannelse. Lovbestemte rettigheder gælder."
+    ],
+    [
+      "Opdateret 19. december 2026",
+      "Vilkår kan ændres. Kontakt via GitHub Issues."
+    ]
+  ]
+}

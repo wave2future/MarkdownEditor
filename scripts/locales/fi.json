@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Lataa",
+    "Support": "Tuki",
+    "Terms of Service": "Käyttöehdot",
+    "Privacy Policy": "Tietosuoja",
+    "Features": "Ominaisuudet",
+    "FAQ": "FAQ",
+    "Edit": "Muokkaa",
+    "Split": "Jaa näkymä",
+    "Preview": "Esikatselu",
+    "Get Bo Markdown": "Lataa",
+    "Try the editor": "Verkkoeditori",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown-lähde",
+    "Reset example": "Palauta esimerkki",
+    "Interactive demo · Changes are temporary": "Muutokset ovat väliaikaisia",
+    "characters": "merkkiä",
+    "Edit and preview": "Kirjoita ja tarkista",
+    "Draw with text": "Piirrä tekstillä",
+    "Keep the original": "Säilytä alkuperäinen",
+    "From rough notes to a finished page.": "Muistiinpanoista asiakirjaksi",
+    "GitHub Release": "GitHub",
+    "Download APK": "Lataa APK",
+    "Coming soon": "Tulossa",
+    "Choose your device.": "Valitse laite",
+    "Android release notes": "Android-julkaisut",
+    "Verify the APK": "Tarkista APK",
+    "Need a hand?": "Tarvitsetko apua?",
+    "Visit support": "Tuki",
+    "Frequently asked questions": "Usein kysyttyä",
+    "See all questions": "Kaikki kysymykset",
+    "Writing and exporting": "Kirjoitus ja vienti",
+    "Downloads and local files": "Lataukset ja paikalliset tiedostot",
+    "Formatting and compatibility": "Muotoilu ja yhteensopivuus",
+    "Downloads": "Lataukset ja paikalliset tiedostot",
+    "Markdown editor FAQ": "Markdown · Usein kysyttyä",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Päivitetty 19.12.2026",
+    "Language": "Kieli",
+    "card": "Kaavat · Kaaviot · Koodi",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Liitä Markdown-teksti ChatGPT:stä tai muusta tekoälytyökalusta. Tarkista otsikot, luettelot ja kaavat ja tallenna laitteellesi.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Kirjoita Markdownilla.<br><em>Näe lopputulos.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Näytä lähde ja tulos rinnakkain tietokoneella. Valitse puhelimella Esikatselu.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Kyllä, KaTeX-kaavat ja Mermaid-kaaviot toimivat sovelluksessa ilman tiliä tai verkkoa. Ulkoiset kuvat vaativat yhteyden.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Säilytä .md-tiedosto. Vie PDF tai HTML tietokoneella tai jaa kopio puhelimella.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Katso esimerkit tiedostosta Welcome.md.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Kaavat · Kaaviot · Koodi",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Paikallinen .md-editori muistiinpanoille ja ohjeille.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Maksuton avoimen lähdekoodin Markdown-editori",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Maksuton avoimen lähdekoodin Markdown-editori",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Liitä Markdown-teksti ChatGPT:stä tai muusta tekoälytyökalusta. Tarkista otsikot, luettelot ja kaavat ja tallenna laitteellesi."
+  },
+  "shortcuts": [
+    "Kaavat",
+    "Koodi",
+    "Kuvat",
+    "Kaaviot"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Mikä on Bo Markdown?",
+      "Paikallinen .md-editori muistiinpanoille ja ohjeille."
+    ],
+    "ai-answers": [
+      "Miksi ChatGPT:n vastauksessa näkyy ## ja **?",
+      "Ne ovat Markdown-merkkejä. Liitä teksti ja avaa esikatselu. ## Kooste näkyy otsikkona ja **tärkeä** lihavoituna. Jos merkit puuttuvat, pyydä Markdown-lähdeteksti."
+    ],
+    "offline": [
+      "Toimiiko ilman verkkoa?",
+      "Kyllä, KaTeX-kaavat ja Mermaid-kaaviot toimivat sovelluksessa ilman tiliä tai verkkoa. Ulkoiset kuvat vaativat yhteyden."
+    ],
+    "sync": [
+      "Synkronoituvatko tiedostot?",
+      "Eivät automaattisesti. Vie Androidista tai jaa iPhonesta ja avaa toisella laitteella."
+    ],
+    "export": [
+      "Miten luon PDF:n?",
+      "Valitse tietokoneen Tiedosto-valikosta PDF- tai HTML-vienti."
+    ],
+    "downloads": [
+      "Mistä sovelluksen saa?",
+      "Latauksissa on Windows-versio ja allekirjoitettu APK Android 8:lle ja uudemmille."
+    ],
+    "windows": [
+      "Mikä tiedosto Windowsiin?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Muuttuuko alkuperäinen Androidissa?",
+      "Ei. Enintään 4 MiB UTF-8-tekstiä kopioidaan. Vie tiedostot ennen asennuksen poistoa."
+    ],
+    "local-files": [
+      "Missä muistiinpanot ovat?",
+      "Tietokoneen valitussa kansiossa tai mobiilisovelluksessa."
+    ],
+    "math": [
+      "Miten kirjoitan kaavan?",
+      "Kirjoita $E=mc^2$ tekstiin tai $$ omille riveilleen kaavan molemmin puolin."
+    ],
+    "mermaid": [
+      "Miten teen Mermaid-kaavion?",
+      "Aloita kolmella gravismerkillä ja sanalla mermaid. Kirjoita flowchart TD ja A --> B eri riveille. Päätä kolmella gravismerkillä."
+    ],
+    "web-demo": [
+      "Tallentuuko verkkoluonnos?",
+      "Tälle välilehdelle, jos selain sallii. Lataa .md ennen sulkemista. Sivun päivitys nollaa etusivun esimerkin."
+    ],
+    "file-compatibility": [
+      "Voinko vaihtaa editoria?",
+      "Kyllä, .md on tekstiä. Ulkoasu voi vaihdella."
+    ]
+  },
+  "support": [
+    [
+      "Tuki",
+      "Katso esimerkit tiedostosta Welcome.md."
+    ],
+    [
+      "Tiedostot ja varmuuskopiot",
+      "Eivät automaattisesti. Vie Androidista tai jaa iPhonesta ja avaa toisella laitteella. Ei. Enintään 4 MiB UTF-8-tekstiä kopioidaan. Vie tiedostot ennen asennuksen poistoa."
+    ],
+    [
+      "Esikatselu",
+      "Kirjoita $E=mc^2$ tekstiin tai $$ omille riveilleen kaavan molemmin puolin. Aloita kolmella gravismerkillä ja sanalla mermaid. Kirjoita flowchart TD ja A --> B eri riveille. Päätä kolmella gravismerkillä."
+    ],
+    [
+      "Ilmoita virheestä",
+      "Kerro järjestelmä, versio ja vaiheet. GitHub on julkinen. Poista yksityiset tiedot."
+    ]
+  ],
+  "privacy": [
+    [
+      "Asiakirjat",
+      "Tiliä ei tarvita. Muistiinpanoja ei lähetetä palvelimillemme. Luonnokset ja historia säilyvät paikallisesti."
+    ],
+    [
+      "Tiedostot ja varmuuskopiot",
+      "Tiedostot ja asetukset säilyvät poistoon asti. Historia ja varmuuskopiot voivat säilyä pidempään."
+    ],
+    [
+      "Verkkoeditori",
+      "Selain käsittelee tekstin ilman mainoksia, analytiikkaa tai seurantaevästeitä. Palveluntarjoaja voi käsitellä IP-osoitetta, selainta ja polkua turvallisuuden vuoksi."
+    ],
+    [
+      "Muut palvelut",
+      "Linkit ja ulkoiset kuvat voivat lähettää pyyntöjä. GitHubilla ja tallennuspalveluilla on omat käytännöt."
+    ],
+    [
+      "Ilmoita virheestä",
+      "Vie tiedot ennen poistoa. Älä julkaise arkaluonteisia tietoja."
+    ]
+  ],
+  "terms": [
+    [
+      "Käyttöehdot",
+      "Koskee sivustoa, demoa ja latauksia. Noudata lakia ja muiden oikeuksia."
+    ],
+    [
+      "Asiakirjat",
+      "Säilytät oikeudet sisältöön ja vastaat siitä. Varmuuskopioi ja tarkista viennit."
+    ],
+    [
+      "MIT",
+      "Projektin lisenssi on MIT. Osilla on omat lisenssit."
+    ],
+    [
+      "Lataukset ja paikalliset tiedostot",
+      "Ominaisuudet riippuvat versiosta ja alustasta. Julkaisuaikaa ei taata. Kauppojen ehdot pätevät."
+    ],
+    [
+      "Bo Markdown",
+      "Palvelu tarjotaan sellaisenaan ilman takuuta jatkuvuudesta, näkymän tarkkuudesta tai palautuksesta. Lakisääteiset oikeudet säilyvät."
+    ],
+    [
+      "Päivitetty 19.12.2026",
+      "Ehdot voivat muuttua. Yhteys GitHub Issues -palvelussa."
+    ]
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "تنزيل",
+    "Support": "الدعم",
+    "Terms of Service": "شروط الخدمة",
+    "Privacy Policy": "سياسة الخصوصية",
+    "Features": "الميزات",
+    "FAQ": "FAQ",
+    "Edit": "تحرير",
+    "Split": "تقسيم",
+    "Preview": "معاينة",
+    "Get Bo Markdown": "تنزيل",
+    "Try the editor": "محرر الويب",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "نص Markdown",
+    "Reset example": "استعادة المثال",
+    "Interactive demo · Changes are temporary": "تعديلات التجربة مؤقتة",
+    "characters": "حرف",
+    "Edit and preview": "اكتب وعاين",
+    "Draw with text": "ارسم بالنص",
+    "Keep the original": "احتفظ بالأصل",
+    "From rough notes to a finished page.": "من ملاحظات سريعة إلى مستند منسق",
+    "GitHub Release": "GitHub",
+    "Download APK": "تنزيل APK",
+    "Coming soon": "قريبًا",
+    "Choose your device.": "اختر جهازك",
+    "Android release notes": "إصدارات Android",
+    "Verify the APK": "تحقق من APK",
+    "Need a hand?": "هل تحتاج إلى مساعدة؟",
+    "Visit support": "الدعم",
+    "Frequently asked questions": "الأسئلة الشائعة",
+    "See all questions": "كل الأسئلة",
+    "Writing and exporting": "الكتابة والتصدير",
+    "Downloads and local files": "التنزيلات والملفات المحلية",
+    "Formatting and compatibility": "التنسيق والتوافق",
+    "Downloads": "التنزيلات والملفات المحلية",
+    "Markdown editor FAQ": "Markdown · الأسئلة الشائعة",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "آخر تحديث 19 ديسمبر 2026",
+    "Language": "اللغة",
+    "card": "معادلات · مخططات · كود",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "الصق نص Markdown من ChatGPT أو أي أداة ذكاء اصطناعي. عاين العناوين والقوائم والمعادلات واحفظ ملاحظاتك على جهازك.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "اكتب بلغة Markdown.<br><em>شاهد النتيجة فورًا.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "اعرض النص والنتيجة جنبًا إلى جنب على الحاسوب. على الهاتف اضغط على معاينة.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "نعم، يدعم التطبيق معادلات KaTeX ومخططات Mermaid دون حساب أو اتصال. تحتاج الصور الخارجية إلى الإنترنت.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "احتفظ بملف ‎.md وصدّر نسخة PDF أو HTML على الحاسوب أو شارك نسخة من الهاتف.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "افتح Welcome.md للاطلاع على الأمثلة.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · معادلات · مخططات · كود",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "محرر محلي لكتابة الملاحظات والمستندات بصيغة ‎.md ومعاينتها.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · محرر Markdown مجاني ومفتوح المصدر",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "محرر Markdown مجاني ومفتوح المصدر",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "الصق نص Markdown من ChatGPT أو أي أداة ذكاء اصطناعي. عاين العناوين والقوائم والمعادلات واحفظ ملاحظاتك على جهازك."
+  },
+  "shortcuts": [
+    "معادلات",
+    "كود",
+    "صور",
+    "مخططات"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "ما هو Bo Markdown؟",
+      "محرر محلي لكتابة الملاحظات والمستندات بصيغة ‎.md ومعاينتها."
+    ],
+    "ai-answers": [
+      "لماذا أرى ## و ** في إجابات ChatGPT؟",
+      "هذه رموز تنسيق Markdown. الصق الإجابة واضغط على معاينة ليظهر «## ملخص» عنوانًا و«**مهم**» بالخط العريض. إذا اختفت الرموز فاطلب نص Markdown الأصلي."
+    ],
+    "offline": [
+      "هل يعمل دون إنترنت؟",
+      "نعم، يدعم التطبيق معادلات KaTeX ومخططات Mermaid دون حساب أو اتصال. تحتاج الصور الخارجية إلى الإنترنت."
+    ],
+    "sync": [
+      "هل تتزامن الملاحظات؟",
+      "ليس تلقائيًا. صدّر الملف من Android أو شاركه من iPhone ثم افتحه على الجهاز الآخر."
+    ],
+    "export": [
+      "كيف أنشئ ملف PDF؟",
+      "من قائمة الملف على الحاسوب اختر التصدير بصيغة PDF أو HTML."
+    ],
+    "downloads": [
+      "أين أجد التطبيق؟",
+      "يوفر قسم التنزيلات نسخة Windows وملف APK موقّعًا لنظام Android 8 أو أحدث."
+    ],
+    "windows": [
+      "ما ملف Windows المطلوب؟",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "هل يغيّر الاستيراد الأصل على Android؟",
+      "لا. يُنسخ نص UTF-8 حتى 4 ميبيبايت. صدّر النسخة قبل إزالة التطبيق."
+    ],
+    "local-files": [
+      "أين تحفظ الملاحظات؟",
+      "في المجلد المحدد على الحاسوب وداخل التطبيق على الهاتف."
+    ],
+    "math": [
+      "كيف أكتب معادلة؟",
+      "استخدم ‎$E=mc^2$‎ داخل السطر أو ضع $$ في سطر قبل المعادلة وآخر بعدها."
+    ],
+    "mermaid": [
+      "كيف أرسم مخطط Mermaid؟",
+      "اكتب ثلاث علامات اقتباس عكسية ثم mermaid. اكتب ‎flowchart TD‎ ثم ‎A --> B‎ في سطرين وأغلق بثلاث علامات عكسية."
+    ],
+    "web-demo": [
+      "هل تُحفظ مسودة محرر الويب؟",
+      "تبقى في التبويب إن سمح المتصفح. نزّل ملف ‎.md قبل الإغلاق. تعود التجربة إلى أصلها عند تحديث الصفحة الرئيسية."
+    ],
+    "file-compatibility": [
+      "هل يمكن استخدام محرر آخر؟",
+      "نعم، ملفات ‎.md نص عادي وقد يختلف العرض."
+    ]
+  },
+  "support": [
+    [
+      "الدعم",
+      "افتح Welcome.md للاطلاع على الأمثلة."
+    ],
+    [
+      "الملفات والنسخ الاحتياطي",
+      "ليس تلقائيًا. صدّر الملف من Android أو شاركه من iPhone ثم افتحه على الجهاز الآخر. لا. يُنسخ نص UTF-8 حتى 4 ميبيبايت. صدّر النسخة قبل إزالة التطبيق."
+    ],
+    [
+      "معاينة",
+      "استخدم ‎$E=mc^2$‎ داخل السطر أو ضع $$ في سطر قبل المعادلة وآخر بعدها. اكتب ثلاث علامات اقتباس عكسية ثم mermaid. اكتب ‎flowchart TD‎ ثم ‎A --> B‎ في سطرين وأغلق بثلاث علامات عكسية."
+    ],
+    [
+      "الإبلاغ عن مشكلة",
+      "اذكر النظام والإصدار والخطوات. البلاغات على GitHub علنية، احذف البيانات الخاصة."
+    ]
+  ],
+  "privacy": [
+    [
+      "المستندات",
+      "لا حاجة إلى حساب. لا نرسل ملاحظاتك إلى خوادمنا. تبقى المسودات والسجلات محليًا."
+    ],
+    [
+      "الملفات والنسخ الاحتياطي",
+      "تبقى الملفات والإعدادات حتى حذفها. قد تبقى نسخ النظام وسجلات الإصدارات."
+    ],
+    [
+      "محرر الويب",
+      "يعالج المتصفح النص بلا إعلانات أو تحليلات أو ملفات تتبع. قد يعالج المضيف عنوان IP والمتصفح والمسار لحماية الموقع."
+    ],
+    [
+      "خدمات خارجية",
+      "قد ترسل الروابط والصور الخارجية طلبات. تسري سياسات GitHub ومزودي التخزين."
+    ],
+    [
+      "الإبلاغ عن مشكلة",
+      "صدّر ملفاتك قبل مسح البيانات. لا تنشر معلومات حساسة."
+    ]
+  ],
+  "terms": [
+    [
+      "شروط الخدمة",
+      "تسري على الموقع والتجربة والتنزيلات. احترم القانون وحقوق الغير."
+    ],
+    [
+      "المستندات",
+      "تحتفظ بحقوقك وتتحمل مسؤولية المحتوى. احتفظ بنسخ احتياطية وتحقق من التصدير."
+    ],
+    [
+      "MIT",
+      "المشروع مرخص بموجب MIT ولكل مكون ترخيصه."
+    ],
+    [
+      "التنزيلات والملفات المحلية",
+      "تختلف الميزات حسب النظام والإصدار. لا نضمن موعد الإصدار وتسري شروط المتاجر."
+    ],
+    [
+      "Bo Markdown",
+      "الخدمة كما هي دون ضمان الاستمرارية أو دقة العرض أو الاستعادة. حقوقك القانونية الإلزامية محفوظة."
+    ],
+    [
+      "آخر تحديث 19 ديسمبر 2026",
+      "قد تتغير الشروط. تواصل عبر GitHub Issues."
+    ]
+  ]
+}

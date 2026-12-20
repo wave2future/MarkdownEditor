@@ -113,6 +113,196 @@
 - [Конфиденциальность](https://bomarkdown.com/ru/privacy/): Регистрация не нужна. Заметки не передаются на наши серверы. Черновики, пути, история и мобильные копии могут храниться на устройстве.
 - [Поддержка](https://bomarkdown.com/ru/support/): Откройте примеры в Welcome to Bo Markdown. Версия Windows 2.2.2 называется Markdown Editor, некоторые команды отличаются.
 
+## हिन्दी
+
+- [ऑनलाइन एडिटर](https://bomarkdown.com/hi/editor/): सूत्र · आरेख · कोड
+- [ChatGPT के जवाब में ## और ** क्यों हैं?](https://bomarkdown.com/hi/faq/#ai-answers) — ये Markdown चिह्न हैं। जवाब चिपकाकर पूर्वावलोकन खोलें। ## सारांश शीर्षक बनेगा और **मुख्य** मोटा दिखेगा। चिह्न गायब हों तो AI से Markdown स्रोत माँगें।
+- [Markdown · सूत्र · आरेख · कोड](https://bomarkdown.com/hi/): मुफ़्त और ओपन सोर्स Markdown एडिटर. ChatGPT या दूसरे AI टूल से Markdown चिपकाएँ। शीर्षक, सूचियाँ और सूत्र देखें और नोट्स अपने डिवाइस पर सहेजें।
+- [Markdown · अक्सर पूछे जाने वाले सवाल](https://bomarkdown.com/hi/faq/): स्थानीय .md फ़ाइलों में नोट्स और दस्तावेज़ लिखने और देखने का एडिटर।
+- [सेवा की शर्तें](https://bomarkdown.com/hi/terms/): साइट, डेमो और डाउनलोड पर लागू। कानून और दूसरों के अधिकारों का सम्मान करें।
+- [गोपनीयता नीति](https://bomarkdown.com/hi/privacy/): खाते की ज़रूरत नहीं। नोट्स हमारे सर्वर पर नहीं भेजे जाते। ड्राफ़्ट और इतिहास स्थानीय हैं।
+- [सहायता](https://bomarkdown.com/hi/support/): उदाहरण के लिए Welcome.md खोलें।
+
+## Bahasa Indonesia
+
+- [Editor online](https://bomarkdown.com/id/editor/): Rumus · Diagram · Kode
+- [Mengapa ada ## dan ** di jawaban ChatGPT?](https://bomarkdown.com/id/faq/#ai-answers) — Itu penanda Markdown. Tempel jawaban lalu buka Pratinjau. ## Ringkasan menjadi judul dan **penting** tampil tebal. Jika hilang, minta sumber Markdown dari AI.
+- [Markdown · Rumus · Diagram · Kode](https://bomarkdown.com/id/): Editor Markdown gratis dan bersumber terbuka. Tempel Markdown dari ChatGPT atau alat AI lain. Tinjau judul, daftar, dan rumus lalu simpan catatan di perangkat.
+- [Markdown · Pertanyaan umum](https://bomarkdown.com/id/faq/): Editor berkas .md lokal untuk catatan dan dokumentasi.
+- [Ketentuan layanan](https://bomarkdown.com/id/terms/): Berlaku untuk situs, demo, dan unduhan. Patuhi hukum dan hak orang lain.
+- [Kebijakan privasi](https://bomarkdown.com/id/privacy/): Tanpa akun. Catatan tidak dikirim ke server kami. Draf dan riwayat tersimpan lokal.
+- [Bantuan](https://bomarkdown.com/id/support/): Buka Welcome.md untuk melihat contoh.
+
+## Tiếng Việt
+
+- [Soạn trực tuyến](https://bomarkdown.com/vi/editor/): Toán · Sơ đồ · Mã
+- [Vì sao câu trả lời của ChatGPT có ## và **?](https://bomarkdown.com/vi/faq/#ai-answers) — Đó là ký hiệu Markdown. Dán và chọn Xem trước. ## Tóm tắt thành tiêu đề và **ý chính** được in đậm. Nếu mất ký hiệu, hãy yêu cầu AI xuất mã Markdown.
+- [Markdown · Toán · Sơ đồ · Mã](https://bomarkdown.com/vi/): Trình soạn Markdown miễn phí, mã nguồn mở. Dán Markdown từ ChatGPT hoặc công cụ AI khác. Xem tiêu đề, danh sách và công thức rồi lưu ghi chú trên thiết bị.
+- [Markdown · Câu hỏi thường gặp](https://bomarkdown.com/vi/faq/): Trình soạn tệp .md cục bộ cho ghi chú và tài liệu.
+- [Điều khoản dịch vụ](https://bomarkdown.com/vi/terms/): Áp dụng cho trang web, bản thử và bản tải xuống. Tuân thủ pháp luật và quyền của người khác.
+- [Chính sách riêng tư](https://bomarkdown.com/vi/privacy/): Không cần tài khoản. Ghi chú không gửi tới máy chủ của chúng tôi. Bản nháp và lịch sử lưu cục bộ.
+- [Hỗ trợ](https://bomarkdown.com/vi/support/): Mở Welcome.md để xem ví dụ.
+
+## Türkçe
+
+- [Çevrimiçi editör](https://bomarkdown.com/tr/editor/): Formül · Şema · Kod
+- [ChatGPT yanıtında neden ## ve ** var?](https://bomarkdown.com/tr/faq/#ai-answers) — Bunlar Markdown işaretleridir. Yanıtı yapıştırıp Önizle’ye dokunun. ## Özet başlık, **önemli** kalın olur. İşaretler yoksa yapay zekâdan Markdown kaynağını isteyin.
+- [Markdown · Formül · Şema · Kod](https://bomarkdown.com/tr/): Ücretsiz ve açık kaynaklı Markdown editörü. ChatGPT veya başka bir yapay zekâ aracından Markdown yapıştırın. Başlıkları, listeleri ve formülleri önizleyip notlarınızı cihazınıza kaydedin.
+- [Markdown · Sık sorulan sorular](https://bomarkdown.com/tr/faq/): Notlar ve belgeler için yerel .md dosya editörü.
+- [Kullanım koşulları](https://bomarkdown.com/tr/terms/): Site, demo ve indirmeleri kapsar. Yasalara ve başkalarının haklarına uyun.
+- [Gizlilik politikası](https://bomarkdown.com/tr/privacy/): Hesap gerekmez. Notlar sunucularımıza gönderilmez. Taslak ve geçmiş yerel tutulur.
+- [Destek](https://bomarkdown.com/tr/support/): Örnekler için Welcome.md dosyasını açın.
+
+## العربية
+
+- [محرر الويب](https://bomarkdown.com/ar/editor/): معادلات · مخططات · كود
+- [لماذا أرى ## و ** في إجابات ChatGPT؟](https://bomarkdown.com/ar/faq/#ai-answers) — هذه رموز تنسيق Markdown. الصق الإجابة واضغط على معاينة ليظهر «## ملخص» عنوانًا و«**مهم**» بالخط العريض. إذا اختفت الرموز فاطلب نص Markdown الأصلي.
+- [Markdown · معادلات · مخططات · كود](https://bomarkdown.com/ar/): محرر Markdown مجاني ومفتوح المصدر. الصق نص Markdown من ChatGPT أو أي أداة ذكاء اصطناعي. عاين العناوين والقوائم والمعادلات واحفظ ملاحظاتك على جهازك.
+- [Markdown · الأسئلة الشائعة](https://bomarkdown.com/ar/faq/): محرر محلي لكتابة الملاحظات والمستندات بصيغة ‎.md ومعاينتها.
+- [شروط الخدمة](https://bomarkdown.com/ar/terms/): تسري على الموقع والتجربة والتنزيلات. احترم القانون وحقوق الغير.
+- [سياسة الخصوصية](https://bomarkdown.com/ar/privacy/): لا حاجة إلى حساب. لا نرسل ملاحظاتك إلى خوادمنا. تبقى المسودات والسجلات محليًا.
+- [الدعم](https://bomarkdown.com/ar/support/): افتح Welcome.md للاطلاع على الأمثلة.
+
+## עברית
+
+- [עורך מקוון](https://bomarkdown.com/he/editor/): נוסחאות · תרשימים · קוד
+- [למה מופיעים ## ו־** בתשובות של ChatGPT?](https://bomarkdown.com/he/faq/#ai-answers) — אלו סימני Markdown. הדביקו ועברו לתצוגה. ״## סיכום״ יוצג ככותרת ו״**חשוב**״ יודגש. אם הסימנים חסרים בקשו את מקור ה־Markdown.
+- [Markdown · נוסחאות · תרשימים · קוד](https://bomarkdown.com/he/): עורך Markdown חינמי בקוד פתוח. הדביקו Markdown מ־ChatGPT או מכלי בינה מלאכותית אחר. בדקו את הכותרות, הרשימות והנוסחאות ושמרו את ההערות במכשיר.
+- [Markdown · שאלות נפוצות](https://bomarkdown.com/he/faq/): עורך מקומי לכתיבת הערות ומסמכים בקובצי ‎.md ולתצוגה מקדימה.
+- [תנאי שימוש](https://bomarkdown.com/he/terms/): חל על האתר, ההדגמה וההורדות. כבדו את החוק ואת זכויות הזולת.
+- [מדיניות פרטיות](https://bomarkdown.com/he/privacy/): אין צורך בחשבון. הערות אינן נשלחות לשרתים שלנו. טיוטות והיסטוריה נשמרות מקומית.
+- [תמיכה](https://bomarkdown.com/he/support/): פתחו את Welcome.md לדוגמאות.
+
+## ไทย
+
+- [แก้ไขออนไลน์](https://bomarkdown.com/th/editor/): สูตร · แผนภาพ · โค้ด
+- [ทำไมข้อความจาก ChatGPT มี ## และ **](https://bomarkdown.com/th/faq/#ai-answers) — เป็นสัญลักษณ์ Markdown วางแล้วดูตัวอย่าง ## สรุป จะเป็นหัวข้อ และ **สำคัญ** เป็นตัวหนา หากสัญลักษณ์หายให้ขอซอร์ส Markdown จาก AI
+- [Markdown · สูตร · แผนภาพ · โค้ด](https://bomarkdown.com/th/): โปรแกรมแก้ไข Markdown ฟรีและโอเพนซอร์ส. วาง Markdown จาก ChatGPT หรือเครื่องมือ AI อื่น ดูหัวข้อ รายการ และสูตร แล้วบันทึกโน้ตไว้ในเครื่อง
+- [Markdown · คำถามที่พบบ่อย](https://bomarkdown.com/th/faq/): เครื่องมือเขียนและดูบันทึกหรือเอกสาร .md ในเครื่อง
+- [ข้อกำหนดการใช้งาน](https://bomarkdown.com/th/terms/): ครอบคลุมเว็บ ตัวอย่างและดาวน์โหลด เคารพกฎหมายและสิทธิผู้อื่น
+- [นโยบายความเป็นส่วนตัว](https://bomarkdown.com/th/privacy/): ไม่ต้องมีบัญชี ไม่ส่งบันทึกไปเซิร์ฟเวอร์ของเรา ฉบับร่างและประวัติอยู่ในเครื่อง
+- [ช่วยเหลือ](https://bomarkdown.com/th/support/): เปิด Welcome.md เพื่อดูตัวอย่าง
+
+## Polski
+
+- [Edytor online](https://bomarkdown.com/pl/editor/): Wzory · Diagramy · Kod
+- [Skąd ## i ** w odpowiedzi ChatGPT?](https://bomarkdown.com/pl/faq/#ai-answers) — To znaczniki Markdown. Wklej tekst i włącz podgląd. ## Wnioski staną się nagłówkiem, a **ważne** będzie pogrubione. Jeśli brakuje znaczników, poproś AI o źródło Markdown.
+- [Markdown · Wzory · Diagramy · Kod](https://bomarkdown.com/pl/): Darmowy edytor Markdown z otwartym kodem. Wklej Markdown z ChatGPT lub innego narzędzia AI. Sprawdź nagłówki, listy i wzory, a następnie zapisz notatki lokalnie.
+- [Markdown · Częste pytania](https://bomarkdown.com/pl/faq/): Lokalny edytor plików .md do notatek i dokumentacji.
+- [Warunki korzystania](https://bomarkdown.com/pl/terms/): Obejmuje stronę, demo i pobrania. Przestrzegaj prawa i praw innych osób.
+- [Polityka prywatności](https://bomarkdown.com/pl/privacy/): Konto nie jest wymagane. Notatki nie trafiają na nasze serwery. Szkice i historia pozostają lokalnie.
+- [Pomoc](https://bomarkdown.com/pl/support/): Otwórz Welcome.md z przykładami.
+
+## Nederlands
+
+- [Online editor](https://bomarkdown.com/nl/editor/): Formules · Diagrammen · Code
+- [Waarom zie ik ## en ** uit ChatGPT?](https://bomarkdown.com/nl/faq/#ai-answers) — Dit is Markdown-opmaak. Plak de tekst en kies Voorbeeld. ## Overzicht wordt een kop en **belangrijk** wordt vet. Ontbreken de tekens, vraag de AI dan om Markdown-broncode.
+- [Markdown · Formules · Diagrammen · Code](https://bomarkdown.com/nl/): Gratis opensource Markdown-editor. Plak Markdown uit ChatGPT of een andere AI-tool. Bekijk koppen, lijsten en formules en bewaar je notities op je apparaat.
+- [Markdown · Veelgestelde vragen](https://bomarkdown.com/nl/faq/): Een lokale editor voor notities en documentatie in .md-bestanden.
+- [Gebruiksvoorwaarden](https://bomarkdown.com/nl/terms/): Geldt voor site, demo en downloads. Respecteer de wet en rechten van anderen.
+- [Privacybeleid](https://bomarkdown.com/nl/privacy/): Geen account nodig. Notities gaan niet naar onze servers. Concepten en geschiedenis blijven lokaal.
+- [Hulp](https://bomarkdown.com/nl/support/): Open Welcome.md voor voorbeelden.
+
+## Українська
+
+- [Онлайн-редактор](https://bomarkdown.com/uk/editor/): Формули · Схеми · Код
+- [Чому у відповіді ChatGPT є ## і **?](https://bomarkdown.com/uk/faq/#ai-answers) — Це розмітка Markdown. Вставте відповідь і відкрийте перегляд. ## Підсумок стане заголовком, а **важливо** буде жирним. Якщо знаки зникли, попросіть ШІ надати вихідний Markdown.
+- [Markdown · Формули · Схеми · Код](https://bomarkdown.com/uk/): Безкоштовний редактор Markdown з відкритим кодом. Вставте Markdown із ChatGPT чи іншого інструмента ШІ. Перевірте заголовки, списки й формули та збережіть нотатки на пристрої.
+- [Markdown · Часті запитання](https://bomarkdown.com/uk/faq/): Локальний редактор файлів .md для нотаток і документації.
+- [Умови користування](https://bomarkdown.com/uk/terms/): Охоплює сайт, демо й завантаження. Поважайте закон і права інших.
+- [Політика конфіденційності](https://bomarkdown.com/uk/privacy/): Обліковий запис не потрібен. Нотатки не передаються на наші сервери. Історія та чернетки локальні.
+- [Підтримка](https://bomarkdown.com/uk/support/): Приклади є у Welcome.md.
+
+## Bahasa Melayu
+
+- [Editor web](https://bomarkdown.com/ms/editor/): Rumus · Rajah · Kod
+- [Mengapa jawapan ChatGPT mengandungi ## dan **?](https://bomarkdown.com/ms/faq/#ai-answers) — Itu tanda Markdown. Tampal dan buka pratonton. ## Rumusan menjadi tajuk dan **penting** menjadi tebal. Jika tanda hilang, minta sumber Markdown daripada AI.
+- [Markdown · Rumus · Rajah · Kod](https://bomarkdown.com/ms/): Penyunting Markdown percuma dan sumber terbuka. Tampal Markdown daripada ChatGPT atau alat AI lain. Semak tajuk, senarai dan formula lalu simpan nota pada peranti.
+- [Markdown · Soalan lazim](https://bomarkdown.com/ms/faq/): Penyunting fail .md setempat untuk nota dan dokumentasi.
+- [Terma perkhidmatan](https://bomarkdown.com/ms/terms/): Meliputi laman, demo dan muat turun. Patuhi undang-undang dan hak orang lain.
+- [Dasar privasi](https://bomarkdown.com/ms/privacy/): Akaun tidak diperlukan. Nota tidak dihantar ke pelayan kami. Draf dan sejarah kekal setempat.
+- [Bantuan](https://bomarkdown.com/ms/support/): Buka Welcome.md untuk contoh.
+
+## Svenska
+
+- [Webbredigerare](https://bomarkdown.com/sv/editor/): Matte · Diagram · Kod
+- [Varför syns ## och ** från ChatGPT?](https://bomarkdown.com/sv/faq/#ai-answers) — Det är Markdown. Klistra in och välj Visa. ## Slutsats blir en rubrik och **viktigt** får fetstil. Saknas tecknen, be om Markdown-källan.
+- [Markdown · Matte · Diagram · Kod](https://bomarkdown.com/sv/): Gratis Markdown-redigerare med öppen källkod. Klistra in Markdown från ChatGPT eller andra AI-verktyg. Granska rubriker, listor och formler och spara lokalt.
+- [Markdown · Vanliga frågor](https://bomarkdown.com/sv/faq/): En lokal redigerare för anteckningar och dokumentation i .md-filer.
+- [Användarvillkor](https://bomarkdown.com/sv/terms/): Gäller webbplats, demo och hämtningar. Följ lagen och respektera andras rättigheter.
+- [Integritetspolicy](https://bomarkdown.com/sv/privacy/): Inget konto krävs. Anteckningar skickas inte till våra servrar. Historik och utkast lagras lokalt.
+- [Hjälp](https://bomarkdown.com/sv/support/): Öppna Welcome.md för exempel.
+
+## Dansk
+
+- [Online editor](https://bomarkdown.com/da/editor/): Matematik · Diagram · Kode
+- [Hvorfor viser ChatGPT-svar ## og **?](https://bomarkdown.com/da/faq/#ai-answers) — Det er Markdown. Indsæt og vælg Vis. ## Resumé bliver en overskrift og **vigtigt** står med fed. Mangler tegnene, så bed om Markdown-kilden.
+- [Markdown · Matematik · Diagram · Kode](https://bomarkdown.com/da/): Gratis Markdown-editor med åben kildekode. Indsæt Markdown fra ChatGPT eller andre AI-værktøjer. Se overskrifter, lister og formler, og gem noterne lokalt.
+- [Markdown · Ofte stillede spørgsmål](https://bomarkdown.com/da/faq/): En lokal editor til noter og dokumentation i .md-filer.
+- [Brugsvilkår](https://bomarkdown.com/da/terms/): Gælder websted, demo og downloads. Overhold loven og andres rettigheder.
+- [Privatlivspolitik](https://bomarkdown.com/da/privacy/): Ingen konto kræves. Noter sendes ikke til vores servere. Historik og kladder gemmes lokalt.
+- [Hjælp](https://bomarkdown.com/da/support/): Åbn Welcome.md for eksempler.
+
+## Norsk bokmål
+
+- [Netteditor](https://bomarkdown.com/nb/editor/): Matte · Diagram · Kode
+- [Hvorfor ser jeg ## og ** fra ChatGPT?](https://bomarkdown.com/nb/faq/#ai-answers) — Det er Markdown. Lim inn og velg Vis. ## Sammendrag blir en overskrift og **viktig** blir fet tekst. Be om Markdown-kilden hvis tegnene mangler.
+- [Markdown · Matte · Diagram · Kode](https://bomarkdown.com/nb/): Gratis Markdown-editor med åpen kildekode. Lim inn Markdown fra ChatGPT eller andre KI-verktøy. Se overskrifter, lister og formler og lagre notatene lokalt.
+- [Markdown · Vanlige spørsmål](https://bomarkdown.com/nb/faq/): En lokal editor for notater og dokumentasjon i .md-filer.
+- [Bruksvilkår](https://bomarkdown.com/nb/terms/): Gjelder nettsted, demo og nedlastinger. Følg loven og respekter andres rettigheter.
+- [Personvern](https://bomarkdown.com/nb/privacy/): Ingen konto kreves. Notater sendes ikke til serverne våre. Historikk og utkast lagres lokalt.
+- [Hjelp](https://bomarkdown.com/nb/support/): Åpne Welcome.md for eksempler.
+
+## Suomi
+
+- [Verkkoeditori](https://bomarkdown.com/fi/editor/): Kaavat · Kaaviot · Koodi
+- [Miksi ChatGPT:n vastauksessa näkyy ## ja **?](https://bomarkdown.com/fi/faq/#ai-answers) — Ne ovat Markdown-merkkejä. Liitä teksti ja avaa esikatselu. ## Kooste näkyy otsikkona ja **tärkeä** lihavoituna. Jos merkit puuttuvat, pyydä Markdown-lähdeteksti.
+- [Markdown · Kaavat · Kaaviot · Koodi](https://bomarkdown.com/fi/): Maksuton avoimen lähdekoodin Markdown-editori. Liitä Markdown-teksti ChatGPT:stä tai muusta tekoälytyökalusta. Tarkista otsikot, luettelot ja kaavat ja tallenna laitteellesi.
+- [Markdown · Usein kysyttyä](https://bomarkdown.com/fi/faq/): Paikallinen .md-editori muistiinpanoille ja ohjeille.
+- [Käyttöehdot](https://bomarkdown.com/fi/terms/): Koskee sivustoa, demoa ja latauksia. Noudata lakia ja muiden oikeuksia.
+- [Tietosuoja](https://bomarkdown.com/fi/privacy/): Tiliä ei tarvita. Muistiinpanoja ei lähetetä palvelimillemme. Luonnokset ja historia säilyvät paikallisesti.
+- [Tuki](https://bomarkdown.com/fi/support/): Katso esimerkit tiedostosta Welcome.md.
+
+## Čeština
+
+- [Online editor](https://bomarkdown.com/cs/editor/): Vzorce · Diagramy · Kód
+- [Proč v odpovědi ChatGPT vidím ## a **?](https://bomarkdown.com/cs/faq/#ai-answers) — Jsou to značky Markdownu. Vložte text a zvolte Náhled. ## Shrnutí bude nadpis a **důležité** bude tučně. Chybí-li značky, požádejte AI o zdroj Markdown.
+- [Markdown · Vzorce · Diagramy · Kód](https://bomarkdown.com/cs/): Bezplatný editor Markdown s otevřeným kódem. Vložte Markdown z ChatGPT nebo jiného nástroje AI. Zkontrolujte nadpisy, seznamy a vzorce a uložte poznámky do zařízení.
+- [Markdown · Časté dotazy](https://bomarkdown.com/cs/faq/): Místní editor souborů .md pro poznámky a dokumentaci.
+- [Podmínky použití](https://bomarkdown.com/cs/terms/): Platí pro web, ukázku a stažení. Dodržujte zákony a práva ostatních.
+- [Ochrana soukromí](https://bomarkdown.com/cs/privacy/): Účet není potřeba. Poznámky neposíláme na naše servery. Historie a koncepty zůstávají místně.
+- [Podpora](https://bomarkdown.com/cs/support/): Příklady najdete ve Welcome.md.
+
+## Română
+
+- [Editor online](https://bomarkdown.com/ro/editor/): Formule · Diagrame · Cod
+- [De ce văd ## și ** în răspunsul ChatGPT?](https://bomarkdown.com/ro/faq/#ai-answers) — Sunt marcaje Markdown. Lipește și deschide previzualizarea. ## Rezumat devine titlu, iar **important** apare aldin. Dacă lipsesc, cere sursa Markdown.
+- [Markdown · Formule · Diagrame · Cod](https://bomarkdown.com/ro/): Editor Markdown gratuit cu sursă deschisă. Lipește Markdown din ChatGPT sau alt instrument AI. Verifică titlurile, listele și formulele și salvează notițele pe dispozitiv.
+- [Markdown · Întrebări frecvente](https://bomarkdown.com/ro/faq/): Un editor local de fișiere .md pentru notițe și documentație.
+- [Condiții de utilizare](https://bomarkdown.com/ro/terms/): Se aplică site-ului, demonstrației și descărcărilor. Respectă legea și drepturile altora.
+- [Confidențialitate](https://bomarkdown.com/ro/privacy/): Nu ai nevoie de cont. Notițele nu sunt trimise pe serverele noastre. Ciornele și istoricul rămân local.
+- [Ajutor](https://bomarkdown.com/ro/support/): Deschide Welcome.md pentru exemple.
+
+## Magyar
+
+- [Online szerkesztő](https://bomarkdown.com/hu/editor/): Képlet · Ábra · Kód
+- [Miért látok ## és ** jeleket a ChatGPT válaszában?](https://bomarkdown.com/hu/faq/#ai-answers) — Ezek Markdown-jelek. Beillesztés után nyisd meg az előnézetet. A ## Összegzés cím lesz, a **fontos** félkövér. Ha a jelek hiányoznak, kérd a Markdown-forrást.
+- [Markdown · Képlet · Ábra · Kód](https://bomarkdown.com/hu/): Ingyenes, nyílt forrású Markdown-szerkesztő. Illeszd be a ChatGPT vagy más MI-eszköz Markdown-szövegét. Ellenőrizd a címeket, listákat és képleteket, majd mentsd a jegyzetet az eszközödre.
+- [Markdown · Gyakori kérdések](https://bomarkdown.com/hu/faq/): Helyi .md szerkesztő jegyzetekhez és dokumentációhoz.
+- [Felhasználási feltételek](https://bomarkdown.com/hu/terms/): A webhelyre, bemutatóra és letöltésekre vonatkozik. Tartsd tiszteletben a törvényeket és mások jogait.
+- [Adatvédelem](https://bomarkdown.com/hu/privacy/): Nem kell fiók. A jegyzetek nem kerülnek szervereinkre. A vázlatok és előzmények helyben maradnak.
+- [Súgó](https://bomarkdown.com/hu/support/): A Welcome.md példákat tartalmaz.
+
+## Ελληνικά
+
+- [Επεξεργασία online](https://bomarkdown.com/el/editor/): Τύποι · Σχήματα · Κώδικας
+- [Γιατί βλέπω ## και ** από το ChatGPT;](https://bomarkdown.com/el/faq/#ai-answers) — Είναι σημάδια Markdown. Επικολλήστε και πατήστε Προβολή. Το ## Σύνοψη γίνεται τίτλος και το **σημαντικό** εμφανίζεται έντονο. Αν λείπουν ζητήστε την πηγή Markdown.
+- [Markdown · Τύποι · Σχήματα · Κώδικας](https://bomarkdown.com/el/): Δωρεάν επεξεργαστής Markdown ανοικτού κώδικα. Επικολλήστε Markdown από το ChatGPT ή άλλο εργαλείο AI. Ελέγξτε τίτλους, λίστες και τύπους και αποθηκεύστε τις σημειώσεις τοπικά.
+- [Markdown · Συχνές ερωτήσεις](https://bomarkdown.com/el/faq/): Τοπικός επεξεργαστής αρχείων .md για σημειώσεις και τεκμηρίωση.
+- [Όροι χρήσης](https://bomarkdown.com/el/terms/): Ισχύουν για ιστότοπο, δοκιμή και λήψεις. Τηρείτε τους νόμους και τα δικαιώματα τρίτων.
+- [Πολιτική απορρήτου](https://bomarkdown.com/el/privacy/): Δεν απαιτείται λογαριασμός. Δεν στέλνουμε σημειώσεις στους διακομιστές μας. Πρόχειρα και ιστορικό μένουν τοπικά.
+- [Βοήθεια](https://bomarkdown.com/el/support/): Ανοίξτε το Welcome.md για παραδείγματα.
+
 ## Official releases
 
 - [Windows 2.2.2, listed as Markdown Editor](https://github.com/wave2future/MarkdownEditor/releases/tag/v2.2.2)

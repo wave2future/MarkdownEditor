@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Downloaden",
+    "Support": "Hulp",
+    "Terms of Service": "Gebruiksvoorwaarden",
+    "Privacy Policy": "Privacybeleid",
+    "Features": "Functies",
+    "FAQ": "FAQ",
+    "Edit": "Bewerken",
+    "Split": "Splitsen",
+    "Preview": "Voorbeeld",
+    "Get Bo Markdown": "Downloaden",
+    "Try the editor": "Online editor",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown-bron",
+    "Reset example": "Herstellen",
+    "Interactive demo · Changes are temporary": "Wijzigingen zijn tijdelijk",
+    "characters": "tekens",
+    "Edit and preview": "Schrijf en bekijk",
+    "Draw with text": "Tekenen met tekst",
+    "Keep the original": "Bewaar het origineel",
+    "From rough notes to a finished page.": "Van notitie tot document",
+    "GitHub Release": "GitHub",
+    "Download APK": "Downloaden APK",
+    "Coming soon": "Binnenkort",
+    "Choose your device.": "Kies je apparaat",
+    "Android release notes": "Android-versienotities",
+    "Verify the APK": "APK controleren",
+    "Need a hand?": "Hulp nodig?",
+    "Visit support": "Hulp",
+    "Frequently asked questions": "Veelgestelde vragen",
+    "See all questions": "Alle vragen",
+    "Writing and exporting": "Schrijven en exporteren",
+    "Downloads and local files": "Downloads en lokale bestanden",
+    "Formatting and compatibility": "Opmaak en compatibiliteit",
+    "Downloads": "Downloads en lokale bestanden",
+    "Markdown editor FAQ": "Markdown · Veelgestelde vragen",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Bijgewerkt op 19 december 2026",
+    "Language": "Taal",
+    "card": "Formules · Diagrammen · Code",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Plak Markdown uit ChatGPT of een andere AI-tool. Bekijk koppen, lijsten en formules en bewaar je notities op je apparaat.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Schrijf in Markdown.<br><em>Zie het resultaat.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Bekijk bron en opmaak naast elkaar op je computer. Tik op Voorbeeld op je telefoon.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ja. KaTeX-formules en Mermaid-diagrammen werken in de app zonder account of internet. Externe afbeeldingen vereisen internet.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Bewaar .md. Exporteer PDF of HTML op je computer of deel een kopie vanaf je telefoon.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Open Welcome.md voor voorbeelden.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Formules · Diagrammen · Code",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Een lokale editor voor notities en documentatie in .md-bestanden.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Gratis opensource Markdown-editor",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Gratis opensource Markdown-editor",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Plak Markdown uit ChatGPT of een andere AI-tool. Bekijk koppen, lijsten en formules en bewaar je notities op je apparaat."
+  },
+  "shortcuts": [
+    "Formules",
+    "Code",
+    "Beelden",
+    "Diagrammen"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Wat is Bo Markdown?",
+      "Een lokale editor voor notities en documentatie in .md-bestanden."
+    ],
+    "ai-answers": [
+      "Waarom zie ik ## en ** uit ChatGPT?",
+      "Dit is Markdown-opmaak. Plak de tekst en kies Voorbeeld. ## Overzicht wordt een kop en **belangrijk** wordt vet. Ontbreken de tekens, vraag de AI dan om Markdown-broncode."
+    ],
+    "offline": [
+      "Werkt het offline?",
+      "Ja. KaTeX-formules en Mermaid-diagrammen werken in de app zonder account of internet. Externe afbeeldingen vereisen internet."
+    ],
+    "sync": [
+      "Wordt alles gesynchroniseerd?",
+      "Niet automatisch. Exporteer op Android of deel vanaf iPhone en open de kopie op je andere apparaat."
+    ],
+    "export": [
+      "Hoe maak ik een PDF?",
+      "Kies op je computer PDF of HTML exporteren in het menu Bestand."
+    ],
+    "downloads": [
+      "Waar download ik de app?",
+      "Bij Downloads vind je Windows en een ondertekende APK voor Android 8+."
+    ],
+    "windows": [
+      "Welk Windows-bestand?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Verandert Android het origineel?",
+      "Nee. De app kopieert UTF-8-tekst tot 4 MiB. Exporteer voor het verwijderen."
+    ],
+    "local-files": [
+      "Waar staan mijn notities?",
+      "In de gekozen map op je computer of in de mobiele app."
+    ],
+    "math": [
+      "Hoe schrijf ik een formule?",
+      "Gebruik $E=mc^2$ in tekst of zet $$ op de regels voor en na de formule."
+    ],
+    "mermaid": [
+      "Hoe maak ik een Mermaid-diagram?",
+      "Typ drie backticks en mermaid. Zet flowchart TD en A --> B op aparte regels en sluit af met drie backticks."
+    ],
+    "web-demo": [
+      "Bewaart de online editor mijn tekst?",
+      "In dit tabblad als je browser het toestaat. Download .md voor het sluiten. Verversen wist de demo op de startpagina."
+    ],
+    "file-compatibility": [
+      "Kan ik een andere editor gebruiken?",
+      "Ja, .md is platte tekst. De weergave kan verschillen."
+    ]
+  },
+  "support": [
+    [
+      "Hulp",
+      "Open Welcome.md voor voorbeelden."
+    ],
+    [
+      "Opslag en back-ups",
+      "Niet automatisch. Exporteer op Android of deel vanaf iPhone en open de kopie op je andere apparaat. Nee. De app kopieert UTF-8-tekst tot 4 MiB. Exporteer voor het verwijderen."
+    ],
+    [
+      "Voorbeeld",
+      "Gebruik $E=mc^2$ in tekst of zet $$ op de regels voor en na de formule. Typ drie backticks en mermaid. Zet flowchart TD en A --> B op aparte regels en sluit af met drie backticks."
+    ],
+    [
+      "Probleem melden",
+      "Vermeld systeem, versie en stappen. GitHub is openbaar. Verwijder privégegevens."
+    ]
+  ],
+  "privacy": [
+    [
+      "Documenten",
+      "Geen account nodig. Notities gaan niet naar onze servers. Concepten en geschiedenis blijven lokaal."
+    ],
+    [
+      "Opslag en back-ups",
+      "Bestanden en instellingen blijven tot verwijdering. Geschiedenis en systeemback-ups kunnen blijven bestaan."
+    ],
+    [
+      "Online editor",
+      "Tekst blijft in de browser zonder advertenties, analyse of trackingcookies. De host kan IP, browser en pad verwerken voor beveiliging."
+    ],
+    [
+      "Andere diensten",
+      "Links en externe afbeeldingen kunnen verzoeken sturen. GitHub en opslagdiensten hebben eigen regels."
+    ],
+    [
+      "Probleem melden",
+      "Exporteer voordat je wist. Publiceer geen gevoelige gegevens."
+    ]
+  ],
+  "terms": [
+    [
+      "Gebruiksvoorwaarden",
+      "Geldt voor site, demo en downloads. Respecteer de wet en rechten van anderen."
+    ],
+    [
+      "Documenten",
+      "Je behoudt je rechten en bent verantwoordelijk voor je inhoud. Maak back-ups en controleer exports."
+    ],
+    [
+      "MIT",
+      "Het project gebruikt MIT. Onderdelen behouden hun eigen licentie."
+    ],
+    [
+      "Downloads en lokale bestanden",
+      "Functies verschillen per platform en versie. Geen gegarandeerde releasedatum. Winkelvoorwaarden gelden."
+    ],
+    [
+      "Bo Markdown",
+      "Geen garantie op continuïteit, juiste weergave of herstel. Wettelijke rechten blijven gelden."
+    ],
+    [
+      "Bijgewerkt op 19 december 2026",
+      "Voorwaarden kunnen wijzigen. Contact via GitHub Issues."
+    ]
+  ]
+}

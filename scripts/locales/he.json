@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "הורדה",
+    "Support": "תמיכה",
+    "Terms of Service": "תנאי שימוש",
+    "Privacy Policy": "מדיניות פרטיות",
+    "Features": "תכונות",
+    "FAQ": "FAQ",
+    "Edit": "עריכה",
+    "Split": "פיצול",
+    "Preview": "תצוגה",
+    "Get Bo Markdown": "הורדה",
+    "Try the editor": "עורך מקוון",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "מקור Markdown",
+    "Reset example": "איפוס הדוגמה",
+    "Interactive demo · Changes are temporary": "השינויים בהדגמה זמניים",
+    "characters": "תווים",
+    "Edit and preview": "עריכה ותצוגה",
+    "Draw with text": "תרשימים מטקסט",
+    "Keep the original": "שמירת המקור",
+    "From rough notes to a finished page.": "מהערות למסמך מעוצב",
+    "GitHub Release": "GitHub",
+    "Download APK": "הורדה APK",
+    "Coming soon": "בקרוב",
+    "Choose your device.": "בחירת מכשיר",
+    "Android release notes": "הערות גרסה ל־Android",
+    "Verify the APK": "אימות APK",
+    "Need a hand?": "צריכים עזרה?",
+    "Visit support": "תמיכה",
+    "Frequently asked questions": "שאלות נפוצות",
+    "See all questions": "לכל השאלות",
+    "Writing and exporting": "כתיבה וייצוא",
+    "Downloads and local files": "הורדות וקבצים מקומיים",
+    "Formatting and compatibility": "עיצוב ותאימות",
+    "Downloads": "הורדות וקבצים מקומיים",
+    "Markdown editor FAQ": "Markdown · שאלות נפוצות",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "עדכון אחרון 19 בדצמבר 2026",
+    "Language": "שפה",
+    "card": "נוסחאות · תרשימים · קוד",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "הדביקו Markdown מ־ChatGPT או מכלי בינה מלאכותית אחר. בדקו את הכותרות, הרשימות והנוסחאות ושמרו את ההערות במכשיר.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "כתבו ב־Markdown.<br><em>ראו את התוצאה.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "במחשב אפשר לראות מקור ותוצאה זה לצד זה. בטלפון בחרו בתצוגה.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "כן. באפליקציה נוסחאות KaTeX ותרשימי Mermaid זמינים ללא חשבון או חיבור. תמונות חיצוניות דורשות רשת.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "שמרו קובץ ‎.md וייצאו PDF או HTML במחשב או שתפו עותק מהטלפון.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "פתחו את Welcome.md לדוגמאות.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · נוסחאות · תרשימים · קוד",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "עורך מקומי לכתיבת הערות ומסמכים בקובצי ‎.md ולתצוגה מקדימה.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · עורך Markdown חינמי בקוד פתוח",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "עורך Markdown חינמי בקוד פתוח",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "הדביקו Markdown מ־ChatGPT או מכלי בינה מלאכותית אחר. בדקו את הכותרות, הרשימות והנוסחאות ושמרו את ההערות במכשיר."
+  },
+  "shortcuts": [
+    "נוסחאות",
+    "קוד",
+    "תמונות",
+    "תרשימים"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "מהו Bo Markdown?",
+      "עורך מקומי לכתיבת הערות ומסמכים בקובצי ‎.md ולתצוגה מקדימה."
+    ],
+    "ai-answers": [
+      "למה מופיעים ## ו־** בתשובות של ChatGPT?",
+      "אלו סימני Markdown. הדביקו ועברו לתצוגה. ״## סיכום״ יוצג ככותרת ו״**חשוב**״ יודגש. אם הסימנים חסרים בקשו את מקור ה־Markdown."
+    ],
+    "offline": [
+      "אפשר לעבוד ללא אינטרנט?",
+      "כן. באפליקציה נוסחאות KaTeX ותרשימי Mermaid זמינים ללא חשבון או חיבור. תמונות חיצוניות דורשות רשת."
+    ],
+    "sync": [
+      "האם יש סנכרון?",
+      "לא אוטומטי. ייצאו מ־Android או שתפו מ־iPhone ופתחו במכשיר השני."
+    ],
+    "export": [
+      "איך יוצרים PDF?",
+      "במחשב בחרו ייצוא PDF או HTML בתפריט הקובץ."
+    ],
+    "downloads": [
+      "מאיפה מורידים?",
+      "באזור ההורדות יש גרסת Windows וקובץ APK חתום ל־Android 8 ומעלה."
+    ],
+    "windows": [
+      "איזה קובץ מתאים ל־Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "האם הייבוא ב־Android משנה את המקור?",
+      "לא. טקסט UTF-8 עד 4 MiB מועתק. ייצאו לפני הסרת האפליקציה."
+    ],
+    "local-files": [
+      "היכן נשמרות הערות?",
+      "בתיקייה שבחרתם במחשב או באפליקציה בטלפון."
+    ],
+    "math": [
+      "איך כותבים נוסחה?",
+      "כתבו ‎$E=mc^2$‎ בתוך שורה או הציבו $$ בשורות לפני הנוסחה ואחריה."
+    ],
+    "mermaid": [
+      "איך יוצרים תרשים Mermaid?",
+      "התחילו בשלושה גרשים הפוכים ואז mermaid. כתבו ‎flowchart TD‎ ואז ‎A --> B‎ בשורות נפרדות וסיימו בשלושה גרשים הפוכים."
+    ],
+    "web-demo": [
+      "האם העורך המקוון שומר טיוטה?",
+      "בלשונית הנוכחית אם הדפדפן מאפשר. הורידו ‎.md לפני הסגירה. רענון דף הבית מאפס את ההדגמה."
+    ],
+    "file-compatibility": [
+      "אפשר להשתמש בעורך אחר?",
+      "כן. ‎.md הוא טקסט פשוט. התצוגה עשויה להשתנות."
+    ]
+  },
+  "support": [
+    [
+      "תמיכה",
+      "פתחו את Welcome.md לדוגמאות."
+    ],
+    [
+      "קבצים וגיבוי",
+      "לא אוטומטי. ייצאו מ־Android או שתפו מ־iPhone ופתחו במכשיר השני. לא. טקסט UTF-8 עד 4 MiB מועתק. ייצאו לפני הסרת האפליקציה."
+    ],
+    [
+      "תצוגה",
+      "כתבו ‎$E=mc^2$‎ בתוך שורה או הציבו $$ בשורות לפני הנוסחה ואחריה. התחילו בשלושה גרשים הפוכים ואז mermaid. כתבו ‎flowchart TD‎ ואז ‎A --> B‎ בשורות נפרדות וסיימו בשלושה גרשים הפוכים."
+    ],
+    [
+      "דיווח על בעיה",
+      "ציינו מערכת, גרסה ושלבים. GitHub ציבורי, הסירו מידע פרטי."
+    ]
+  ],
+  "privacy": [
+    [
+      "מסמכים",
+      "אין צורך בחשבון. הערות אינן נשלחות לשרתים שלנו. טיוטות והיסטוריה נשמרות מקומית."
+    ],
+    [
+      "קבצים וגיבוי",
+      "קבצים והגדרות נשמרים עד למחיקה. היסטוריה וגיבויי מערכת עשויים להישאר."
+    ],
+    [
+      "עורך מקוון",
+      "הטקסט מעובד בדפדפן ללא פרסום, ניתוח שימוש או עוגיות מעקב. ספק האירוח עשוי לעבד כתובת IP, דפדפן ונתיב לצורכי אבטחה."
+    ],
+    [
+      "שירותים חיצוניים",
+      "קישורים ותמונות חיצוניות עשויים לשלוח בקשות. ל־GitHub ולספקי אחסון מדיניות משלהם."
+    ],
+    [
+      "דיווח על בעיה",
+      "ייצאו לפני מחיקה. אל תפרסמו מידע רגיש."
+    ]
+  ],
+  "terms": [
+    [
+      "תנאי שימוש",
+      "חל על האתר, ההדגמה וההורדות. כבדו את החוק ואת זכויות הזולת."
+    ],
+    [
+      "מסמכים",
+      "הזכויות והאחריות לתוכן נשארות בידיכם. גבו ובדקו את הייצוא."
+    ],
+    [
+      "MIT",
+      "הפרויקט ברישיון MIT. לכל רכיב רישיון משלו."
+    ],
+    [
+      "הורדות וקבצים מקומיים",
+      "התכונות תלויות בגרסה ובמערכת. אין התחייבות למועד השקה. חלים תנאי החנויות."
+    ],
+    [
+      "Bo Markdown",
+      "השירות ניתן כמות שהוא ללא הבטחה לרציפות, לדיוק התצוגה או לשחזור. זכויות חובה נשמרות."
+    ],
+    [
+      "עדכון אחרון 19 בדצמבר 2026",
+      "התנאים עשויים להשתנות. פנו דרך GitHub Issues."
+    ]
+  ]
+}

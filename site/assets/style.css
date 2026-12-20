@@ -129,3 +129,17 @@ nav .online{color:var(--blue);white-space:nowrap}
 .demo .paper img,.demo .paper pre:has(.language-mermaid){max-height:calc(100% - 40px);object-fit:contain}
 .demo .paper pre:has(.language-mermaid){height:calc(100% - 40px)}
 @media(max-width:480px){.chapters{justify-content:space-between;padding:5px 4px;gap:0}.chapters button{padding:6px 4px;font-size:12px}}
+
+/* Keep Markdown syntax and formulas left-to-right inside a mirrored page. */
+[dir=rtl] .brand,[dir=rtl] .platforms article div{margin-right:0;margin-left:auto}
+[dir=rtl] .languages>div{right:auto;left:0}
+[dir=rtl] .demo,[dir=rtl] .paper{text-align:start}
+[dir=rtl] textarea,[dir=rtl] pre,[dir=rtl] code,[dir=rtl] .katex,[dir=rtl] .formats,[dir=rtl] .bar b{direction:ltr;unicode-bidi:isolate;text-align:left}
+[dir=rtl] textarea{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .paper :is(p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote){unicode-bidi:plaintext}
+[dir=rtl] .bar i{box-shadow:-19px 0 #ffc244,-38px 0 #36c979}
+[dir=rtl] .bar b{left:auto;right:50%;transform:translateX(50%)}
+[dir=rtl] :is(h1,h2,h3,.brand),:lang(hi) :is(h1,h2,h3),:lang(th) :is(h1,h2,h3){letter-spacing:normal;line-height:1.4}
+[dir=rtl] .label,:lang(hi) .label,:lang(th) .label{letter-spacing:normal}
+@media(max-width:1000px){[dir=rtl] .bar b{right:32%}}
+@media(max-width:760px){[dir=rtl] .bar b{right:auto;transform:none}}

@@ -1,6 +1,6 @@
 # Bo Markdown 官网
 
-静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 11 种语言，每种均有 editor、faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。首页演示和独立编辑器共用 renderer/Welcome.md、site/assets/preview.js 和 preview.css。首页支持 HTTPS 图片预览，浏览器会向图片网站请求资源，不发送来源页。示例中的木星图使用本站副本。首页刷新会重置内容，不会影响独立编辑器草稿。
+静态站点目录为 `site/`，英文首页在 `/`，简体中文在 `/zh/`。共 30 种语言，每种均有 editor、faq、support、privacy、terms 子目录。全部页面、图标、脚本和字体样式均可直接使用，没有后端、密钥或外部 CDN 依赖。首页演示和独立编辑器共用 renderer/Welcome.md、site/assets/preview.js 和 preview.css。首页支持 HTTPS 图片预览，浏览器会向图片网站请求资源，不发送来源页。示例中的木星图使用本站副本。首页刷新会重置内容，不会影响独立编辑器草稿。
 
 ## 在线编辑器
 
@@ -22,7 +22,7 @@
 
 语言菜单、静态路径和分享区域代码由 `scripts/languages.json` 定义。英文 /、简体中文 /zh/、繁体中文 /zh-tw/、日本語 /ja/、한국어 /ko/、Français /fr/、Deutsch /de/、Español /es/、Português (Brasil) /pt-br/、Italiano /it/、Русский /ru/。切换语言会保留页面及链接中的 FAQ 问题 ID，演示内容不会跨页面保存。
 
-英文、简体中文沿用基础文案。其余语言在 `scripts/locales/<语言代码>.json`，ui 以英文原文为键，faq 以固定 ID 为键。修改英文键或新增 FAQ 时同步更新各语言文件，再运行生成器。支持和政策页按语言独立组织，正式上线前应复核政策译文。每种语言有 6 个页面，共 66 个网址。分享图使用各语言 ui.card 文案。
+英文、简体中文沿用基础文案。其余语言在 `scripts/locales/<语言代码>.json`，ui 以英文原文为键，faq 以固定 ID 为键。修改英文键或新增 FAQ 时同步更新各语言文件，再运行生成器。支持和政策页按语言独立组织，正式上线前应复核政策译文。每种语言有 6 个页面，共 180 个网址。分享图使用各语言 ui.card 文案。
 
 ## 后续维护
 
@@ -34,14 +34,16 @@
 
 ## 搜索与问答内容
 
-官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、11 个 hreflang 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
+官网使用 https://bomarkdown.com ，默认英文，简体中文路径为 /zh/。生产环境以该域名为准，其他域名可按路径永久重定向至主域。保留末尾斜杠。所有正式页面均生成绝对 canonical、30 个 hreflang 和 x-default 互链。404 页面不加入索引。站点地图在 /sitemap.xml，爬虫配置在 /robots.txt，/llms.txt 额外提供供机器读取的产品与来源索引。
 
 编辑 scripts/faq.json 后运行 python3 scripts/build-site.py。每条记录的第一项是固定片段 ID，随后是英中问答。前五条同时出现在首页，独立 FAQ 页按主题分组。引用中文问题可使用 https://bomarkdown.com/zh/faq/#mermaid 。生成器同时更新 JSON-LD、站点地图及 llms.txt，平台发布状态变化后请同步更新下载区、FAQ、支持说明和机器索引。更新品牌分享图时从仓库根目录执行 node_modules/.bin/electron scripts/site-cards.cjs。
 
-发布后检查正式域名的 robots.txt、sitemap.xml 和两种语言的分享图片可访问。在 Google Search Console 和 Bing Webmaster Tools 验证域名后提交 https://bomarkdown.com/sitemap.xml 。检查 Cloudflare 访问策略是否符合对搜索及 AI 抓取的预期。可在站长工具中检查索引和查询表现，结构化数据及机器索引不保证排名或被引用。
+发布后检查正式域名的 robots.txt、sitemap.xml 和各语言的分享图片可访问。在 Google Search Console 和 Bing Webmaster Tools 验证域名后提交 https://bomarkdown.com/sitemap.xml 。检查 Cloudflare 访问策略是否符合对搜索及 AI 抓取的预期。可在站长工具中检查索引和查询表现，结构化数据及机器索引不保证排名或被引用。
 
 ## 当前 Cloudflare Pages 生产发布
 
 项目名称为 bomarkdown，生产分支为 main，使用 Direct Upload。当前公开地址为 https://bomarkdown.pages.dev/ 。提交代码后需要单独上传。执行 `python3 scripts/build-site.py` 和 `python3 scripts/pages-preview.py` 后，使用 `wrangler pages deploy dist/pages-dev --project-name bomarkdown --branch main`。该副本使用 pages.dev 的规范链接、分享图和站点地图。只上传生成目录。
 
 确认 bomarkdown.com 已绑定且 HTTPS 生效后，用 `wrangler pages deploy site --project-name bomarkdown --branch main` 切换到正式域名版本。dist/Bo-Markdown-Pages.zip 同样使用正式域名。届时更新主域跳转及搜索平台的站点地图。
+
+新增语言时同步更新 scripts/languages.json 和 scripts/editor-copy.json。阿拉伯语和希伯来语使用从右到左的界面。运行 python3 scripts/build-site.py，再运行 node_modules/.bin/electron scripts/site-cards.cjs --missing 补齐分享图，最后运行 python3 scripts/check-site.py 检查所有页面和站点地图。

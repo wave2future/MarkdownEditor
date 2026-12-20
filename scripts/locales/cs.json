@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Stáhnout",
+    "Support": "Podpora",
+    "Terms of Service": "Podmínky použití",
+    "Privacy Policy": "Ochrana soukromí",
+    "Features": "Funkce",
+    "FAQ": "FAQ",
+    "Edit": "Upravit",
+    "Split": "Rozdělit",
+    "Preview": "Náhled",
+    "Get Bo Markdown": "Stáhnout",
+    "Try the editor": "Online editor",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Zdroj Markdown",
+    "Reset example": "Obnovit ukázku",
+    "Interactive demo · Changes are temporary": "Změny jsou dočasné",
+    "characters": "znaků",
+    "Edit and preview": "Psaní a náhled",
+    "Draw with text": "Kreslete textem",
+    "Keep the original": "Uchovejte originál",
+    "From rough notes to a finished page.": "Od poznámek k dokumentu",
+    "GitHub Release": "GitHub",
+    "Download APK": "Stáhnout APK",
+    "Coming soon": "Již brzy",
+    "Choose your device.": "Vyberte zařízení",
+    "Android release notes": "Novinky pro Android",
+    "Verify the APK": "Ověřit APK",
+    "Need a hand?": "Potřebujete pomoc?",
+    "Visit support": "Podpora",
+    "Frequently asked questions": "Časté dotazy",
+    "See all questions": "Všechny dotazy",
+    "Writing and exporting": "Psaní a export",
+    "Downloads and local files": "Stahování a místní soubory",
+    "Formatting and compatibility": "Formát a kompatibilita",
+    "Downloads": "Stahování a místní soubory",
+    "Markdown editor FAQ": "Markdown · Časté dotazy",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Aktualizováno 19. prosince 2026",
+    "Language": "Jazyk",
+    "card": "Vzorce · Diagramy · Kód",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Vložte Markdown z ChatGPT nebo jiného nástroje AI. Zkontrolujte nadpisy, seznamy a vzorce a uložte poznámky do zařízení.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Pište v Markdownu.<br><em>Sledujte výsledek.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Na počítači zobrazte zdroj a výsledek vedle sebe. Na telefonu zvolte Náhled.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ano. Vzorce KaTeX a diagramy Mermaid fungují v aplikaci bez účtu i internetu. Externí obrázky potřebují připojení.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Ponechte si .md. Na počítači exportujte PDF nebo HTML, na telefonu sdílejte kopii.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Příklady najdete ve Welcome.md.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Vzorce · Diagramy · Kód",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Místní editor souborů .md pro poznámky a dokumentaci.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Bezplatný editor Markdown s otevřeným kódem",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Bezplatný editor Markdown s otevřeným kódem",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Vložte Markdown z ChatGPT nebo jiného nástroje AI. Zkontrolujte nadpisy, seznamy a vzorce a uložte poznámky do zařízení."
+  },
+  "shortcuts": [
+    "Vzorce",
+    "Kód",
+    "Obrázky",
+    "Diagramy"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Co je Bo Markdown?",
+      "Místní editor souborů .md pro poznámky a dokumentaci."
+    ],
+    "ai-answers": [
+      "Proč v odpovědi ChatGPT vidím ## a **?",
+      "Jsou to značky Markdownu. Vložte text a zvolte Náhled. ## Shrnutí bude nadpis a **důležité** bude tučně. Chybí-li značky, požádejte AI o zdroj Markdown."
+    ],
+    "offline": [
+      "Funguje bez internetu?",
+      "Ano. Vzorce KaTeX a diagramy Mermaid fungují v aplikaci bez účtu i internetu. Externí obrázky potřebují připojení."
+    ],
+    "sync": [
+      "Synchronizují se poznámky?",
+      "Ne automaticky. Exportujte z Androidu nebo sdílejte z iPhonu a otevřete na druhém zařízení."
+    ],
+    "export": [
+      "Jak vytvořit PDF?",
+      "Na počítači vyberte export PDF nebo HTML v nabídce Soubor."
+    ],
+    "downloads": [
+      "Kde stáhnout aplikaci?",
+      "V sekci Stahování je verze pro Windows a podepsané APK pro Android 8+."
+    ],
+    "windows": [
+      "Který soubor pro Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Změní import v Androidu originál?",
+      "Ne. Kopíruje se text UTF-8 do 4 MiB. Před odinstalací soubory exportujte."
+    ],
+    "local-files": [
+      "Kde jsou poznámky?",
+      "Ve vybrané složce počítače nebo v mobilní aplikaci."
+    ],
+    "math": [
+      "Jak zapsat vzorec?",
+      "Zadejte $E=mc^2$ v textu nebo $$ na řádky před a za vzorcem."
+    ],
+    "mermaid": [
+      "Jak vytvořit diagram Mermaid?",
+      "Napište tři zpětné apostrofy a mermaid. Na další řádky vložte flowchart TD a A --> B. Uzavřete třemi zpětnými apostrofy."
+    ],
+    "web-demo": [
+      "Ukládá se koncept online?",
+      "Na této kartě, pokud to prohlížeč dovolí. Před zavřením stáhněte .md. Obnovení úvodní stránky vrátí ukázku do výchozího stavu."
+    ],
+    "file-compatibility": [
+      "Mohu změnit editor?",
+      "Ano, .md je prostý text. Zobrazení se může lišit."
+    ]
+  },
+  "support": [
+    [
+      "Podpora",
+      "Příklady najdete ve Welcome.md."
+    ],
+    [
+      "Soubory a zálohy",
+      "Ne automaticky. Exportujte z Androidu nebo sdílejte z iPhonu a otevřete na druhém zařízení. Ne. Kopíruje se text UTF-8 do 4 MiB. Před odinstalací soubory exportujte."
+    ],
+    [
+      "Náhled",
+      "Zadejte $E=mc^2$ v textu nebo $$ na řádky před a za vzorcem. Napište tři zpětné apostrofy a mermaid. Na další řádky vložte flowchart TD a A --> B. Uzavřete třemi zpětnými apostrofy."
+    ],
+    [
+      "Nahlásit chybu",
+      "Uveďte systém, verzi a postup. GitHub je veřejný, odstraňte osobní údaje."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumenty",
+      "Účet není potřeba. Poznámky neposíláme na naše servery. Historie a koncepty zůstávají místně."
+    ],
+    [
+      "Soubory a zálohy",
+      "Soubory a nastavení zůstávají do smazání. Historie a systémové zálohy mohou zůstat déle."
+    ],
+    [
+      "Online editor",
+      "Text zpracovává prohlížeč bez reklam, analytiky a sledovacích cookies. Hosting může z bezpečnostních důvodů zpracovat IP, prohlížeč a cestu."
+    ],
+    [
+      "Další služby",
+      "Odkazy a externí obrázky mohou odesílat požadavky. GitHub a úložiště mají vlastní zásady."
+    ],
+    [
+      "Nahlásit chybu",
+      "Před smazáním exportujte data. Nezveřejňujte citlivé informace."
+    ]
+  ],
+  "terms": [
+    [
+      "Podmínky použití",
+      "Platí pro web, ukázku a stažení. Dodržujte zákony a práva ostatních."
+    ],
+    [
+      "Dokumenty",
+      "Ponecháváte si práva k obsahu a odpovídáte za něj. Zálohujte a kontrolujte exporty."
+    ],
+    [
+      "MIT",
+      "Projekt používá MIT. Součásti mají vlastní licence."
+    ],
+    [
+      "Stahování a místní soubory",
+      "Funkce závisí na verzi a platformě. Datum vydání není zaručeno. Platí podmínky obchodů."
+    ],
+    [
+      "Bo Markdown",
+      "Služba je poskytována bez záruky dostupnosti, přesnosti zobrazení či obnovy. Zákonná práva zůstávají zachována."
+    ],
+    [
+      "Aktualizováno 19. prosince 2026",
+      "Podmínky se mohou změnit. Kontakt přes GitHub Issues."
+    ]
+  ]
+}

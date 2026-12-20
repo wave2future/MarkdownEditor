@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Last ned",
+    "Support": "Hjelp",
+    "Terms of Service": "Bruksvilkår",
+    "Privacy Policy": "Personvern",
+    "Features": "Funksjoner",
+    "FAQ": "FAQ",
+    "Edit": "Rediger",
+    "Split": "Del visning",
+    "Preview": "Vis",
+    "Get Bo Markdown": "Last ned",
+    "Try the editor": "Netteditor",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown-kilde",
+    "Reset example": "Tilbakestill",
+    "Interactive demo · Changes are temporary": "Midlertidig demo",
+    "characters": "tegn",
+    "Edit and preview": "Skriv og se",
+    "Draw with text": "Tegn med tekst",
+    "Keep the original": "Behold originalen",
+    "From rough notes to a finished page.": "Fra notater til dokument",
+    "GitHub Release": "GitHub",
+    "Download APK": "Last ned APK",
+    "Coming soon": "Kommer snart",
+    "Choose your device.": "Velg enhet",
+    "Android release notes": "Nytt i Android",
+    "Verify the APK": "Sjekk APK",
+    "Need a hand?": "Trenger du hjelp?",
+    "Visit support": "Hjelp",
+    "Frequently asked questions": "Vanlige spørsmål",
+    "See all questions": "Alle spørsmål",
+    "Writing and exporting": "Skriving og eksport",
+    "Downloads and local files": "Nedlastinger og lokale filer",
+    "Formatting and compatibility": "Format og kompatibilitet",
+    "Downloads": "Nedlastinger og lokale filer",
+    "Markdown editor FAQ": "Markdown · Vanlige spørsmål",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Oppdatert 19. desember 2026",
+    "Language": "Språk",
+    "card": "Matte · Diagram · Kode",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Lim inn Markdown fra ChatGPT eller andre KI-verktøy. Se overskrifter, lister og formler og lagre notatene lokalt.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Skriv i Markdown.<br><em>Se resultatet.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Se kilden og resultatet side om side på datamaskinen. Trykk på Vis på mobilen.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ja, KaTeX-formler og Mermaid-diagrammer virker i appen uten konto eller nett. Eksterne bilder krever nett.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Behold .md-filen. Eksporter PDF eller HTML på datamaskinen eller del en kopi fra mobilen.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Åpne Welcome.md for eksempler.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Matte · Diagram · Kode",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "En lokal editor for notater og dokumentasjon i .md-filer.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Gratis Markdown-editor med åpen kildekode",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Gratis Markdown-editor med åpen kildekode",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Lim inn Markdown fra ChatGPT eller andre KI-verktøy. Se overskrifter, lister og formler og lagre notatene lokalt."
+  },
+  "shortcuts": [
+    "Matte",
+    "Kode",
+    "Bilder",
+    "Diagram"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Hva er Bo Markdown?",
+      "En lokal editor for notater og dokumentasjon i .md-filer."
+    ],
+    "ai-answers": [
+      "Hvorfor ser jeg ## og ** fra ChatGPT?",
+      "Det er Markdown. Lim inn og velg Vis. ## Sammendrag blir en overskrift og **viktig** blir fet tekst. Be om Markdown-kilden hvis tegnene mangler."
+    ],
+    "offline": [
+      "Virker det uten nett?",
+      "Ja, KaTeX-formler og Mermaid-diagrammer virker i appen uten konto eller nett. Eksterne bilder krever nett."
+    ],
+    "sync": [
+      "Synkroniseres notatene?",
+      "Ikke automatisk. Eksporter fra Android eller del fra iPhone og åpne på den andre enheten."
+    ],
+    "export": [
+      "Hvordan lager jeg PDF?",
+      "Velg PDF- eller HTML-eksport i Fil-menyen på datamaskinen."
+    ],
+    "downloads": [
+      "Hvor laster jeg ned?",
+      "Under Nedlastinger finner du Windows og signert APK for Android 8+."
+    ],
+    "windows": [
+      "Hvilken Windows-fil?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Endrer Android originalen?",
+      "Nei. UTF-8-tekst opptil 4 MiB kopieres. Eksporter før avinstallering."
+    ],
+    "local-files": [
+      "Hvor ligger notatene?",
+      "I valgt mappe på datamaskinen eller i mobilappen."
+    ],
+    "math": [
+      "Hvordan skriver jeg formler?",
+      "Bruk $E=mc^2$ i teksten eller $$ på linjene før og etter formelen."
+    ],
+    "mermaid": [
+      "Hvordan lager jeg Mermaid-diagrammer?",
+      "Skriv tre gravistegn og mermaid, så flowchart TD og A --> B på hver sin linje. Avslutt med tre gravistegn."
+    ],
+    "web-demo": [
+      "Lagres utkast på nett?",
+      "I fanen hvis nettleseren tillater det. Last ned .md før du lukker. Oppdatering nullstiller demoen på forsiden."
+    ],
+    "file-compatibility": [
+      "Kan jeg bytte editor?",
+      "Ja, .md er ren tekst. Visningen kan variere."
+    ]
+  },
+  "support": [
+    [
+      "Hjelp",
+      "Åpne Welcome.md for eksempler."
+    ],
+    [
+      "Filer og sikkerhetskopier",
+      "Ikke automatisk. Eksporter fra Android eller del fra iPhone og åpne på den andre enheten. Nei. UTF-8-tekst opptil 4 MiB kopieres. Eksporter før avinstallering."
+    ],
+    [
+      "Vis",
+      "Bruk $E=mc^2$ i teksten eller $$ på linjene før og etter formelen. Skriv tre gravistegn og mermaid, så flowchart TD og A --> B på hver sin linje. Avslutt med tre gravistegn."
+    ],
+    [
+      "Meld feil",
+      "Oppgi system, versjon og trinn. GitHub er offentlig. Fjern private opplysninger."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumenter",
+      "Ingen konto kreves. Notater sendes ikke til serverne våre. Historikk og utkast lagres lokalt."
+    ],
+    [
+      "Filer og sikkerhetskopier",
+      "Filer og innstillinger beholdes til de slettes. Historikk og sikkerhetskopier kan bli igjen."
+    ],
+    [
+      "Netteditor",
+      "Teksten behandles i nettleseren uten reklame, analyse eller sporingskapsler. Verten kan behandle IP, nettleser og sti for sikkerhet."
+    ],
+    [
+      "Andre tjenester",
+      "Lenker og eksterne bilder kan sende forespørsler. GitHub og lagringstjenester har egne regler."
+    ],
+    [
+      "Meld feil",
+      "Eksporter før sletting. Ikke publiser sensitive opplysninger."
+    ]
+  ],
+  "terms": [
+    [
+      "Bruksvilkår",
+      "Gjelder nettsted, demo og nedlastinger. Følg loven og respekter andres rettigheter."
+    ],
+    [
+      "Dokumenter",
+      "Du beholder rettigheter og ansvar for innholdet. Ta sikkerhetskopi og kontroller eksporten."
+    ],
+    [
+      "MIT",
+      "Prosjektet bruker MIT. Komponentene har egne lisenser."
+    ],
+    [
+      "Nedlastinger og lokale filer",
+      "Funksjoner avhenger av versjon og plattform. Ingen lovede datoer. Butikkenes vilkår gjelder."
+    ],
+    [
+      "Bo Markdown",
+      "Tjenesten leveres som den er uten garanti for drift, visning eller gjenoppretting. Lovfestede rettigheter gjelder."
+    ],
+    [
+      "Oppdatert 19. desember 2026",
+      "Vilkårene kan endres. Kontakt via GitHub Issues."
+    ]
+  ]
+}

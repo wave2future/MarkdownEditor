@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Unduh",
+    "Support": "Bantuan",
+    "Terms of Service": "Ketentuan layanan",
+    "Privacy Policy": "Kebijakan privasi",
+    "Features": "Fitur",
+    "FAQ": "FAQ",
+    "Edit": "Edit",
+    "Split": "Bagi",
+    "Preview": "Pratinjau",
+    "Get Bo Markdown": "Unduh",
+    "Try the editor": "Editor online",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Sumber Markdown",
+    "Reset example": "Atur ulang",
+    "Interactive demo · Changes are temporary": "Perubahan demo sementara",
+    "characters": "karakter",
+    "Edit and preview": "Tulis dan lihat",
+    "Draw with text": "Buat diagram dari teks",
+    "Keep the original": "Simpan naskah asli",
+    "From rough notes to a finished page.": "Dari catatan ke dokumen siap pakai",
+    "GitHub Release": "GitHub",
+    "Download APK": "Unduh APK",
+    "Coming soon": "Segera hadir",
+    "Choose your device.": "Pilih perangkat",
+    "Android release notes": "Catatan rilis Android",
+    "Verify the APK": "Periksa APK",
+    "Need a hand?": "Perlu bantuan?",
+    "Visit support": "Bantuan",
+    "Frequently asked questions": "Pertanyaan umum",
+    "See all questions": "Semua pertanyaan",
+    "Writing and exporting": "Menulis dan mengekspor",
+    "Downloads and local files": "Unduhan dan berkas lokal",
+    "Formatting and compatibility": "Format dan kompatibilitas",
+    "Downloads": "Unduhan dan berkas lokal",
+    "Markdown editor FAQ": "Markdown · Pertanyaan umum",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Diperbarui 19 Desember 2026",
+    "Language": "Bahasa",
+    "card": "Rumus · Diagram · Kode",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Tempel Markdown dari ChatGPT atau alat AI lain. Tinjau judul, daftar, dan rumus lalu simpan catatan di perangkat.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Tulis dalam Markdown.<br><em>Lihat hasilnya.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Lihat teks dan hasil berdampingan di komputer. Di ponsel, ketuk Pratinjau.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Ya. Rumus KaTeX dan diagram Mermaid tersedia luring tanpa akun di aplikasi. Gambar eksternal perlu internet.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Simpan .md asli. Ekspor PDF atau HTML di komputer atau bagikan salinan di ponsel.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Buka Welcome.md untuk melihat contoh.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Rumus · Diagram · Kode",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Editor berkas .md lokal untuk catatan dan dokumentasi.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Editor Markdown gratis dan bersumber terbuka",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Editor Markdown gratis dan bersumber terbuka",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Tempel Markdown dari ChatGPT atau alat AI lain. Tinjau judul, daftar, dan rumus lalu simpan catatan di perangkat."
+  },
+  "shortcuts": [
+    "Rumus",
+    "Kode",
+    "Gambar",
+    "Diagram"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Apa itu Bo Markdown?",
+      "Editor berkas .md lokal untuk catatan dan dokumentasi."
+    ],
+    "ai-answers": [
+      "Mengapa ada ## dan ** di jawaban ChatGPT?",
+      "Itu penanda Markdown. Tempel jawaban lalu buka Pratinjau. ## Ringkasan menjadi judul dan **penting** tampil tebal. Jika hilang, minta sumber Markdown dari AI."
+    ],
+    "offline": [
+      "Bisa digunakan luring?",
+      "Ya. Rumus KaTeX dan diagram Mermaid tersedia luring tanpa akun di aplikasi. Gambar eksternal perlu internet."
+    ],
+    "sync": [
+      "Apakah catatan disinkronkan?",
+      "Tidak otomatis. Ekspor dari Android atau bagikan dari iPhone lalu buka di perangkat lain."
+    ],
+    "export": [
+      "Bagaimana membuat PDF?",
+      "Di komputer pilih ekspor PDF atau HTML dari menu Berkas."
+    ],
+    "downloads": [
+      "Di mana mengunduh aplikasi?",
+      "Bagian unduhan menyediakan versi Windows dan APK bertanda tangan untuk Android 8+."
+    ],
+    "windows": [
+      "Berkas mana untuk Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Apakah impor Android mengubah berkas asli?",
+      "Tidak. Teks UTF-8 hingga 4 MiB disalin. Ekspor sebelum menghapus aplikasi."
+    ],
+    "local-files": [
+      "Di mana catatan disimpan?",
+      "Di folder pilihan di komputer atau dalam aplikasi seluler."
+    ],
+    "math": [
+      "Bagaimana menulis rumus?",
+      "Gunakan $E=mc^2$ dalam teks atau $$ di baris sebelum dan sesudah rumus."
+    ],
+    "mermaid": [
+      "Bagaimana membuat diagram Mermaid?",
+      "Mulai dengan tiga aksen balik dan mermaid. Tulis flowchart TD lalu A --> B di baris terpisah. Tutup dengan tiga aksen balik."
+    ],
+    "web-demo": [
+      "Apakah editor online menyimpan draf?",
+      "Hanya di tab ini jika diizinkan. Unduh .md sebelum menutupnya. Demo beranda diatur ulang saat dimuat ulang."
+    ],
+    "file-compatibility": [
+      "Bisa memakai editor lain?",
+      "Ya, .md adalah teks biasa. Tampilan bisa berbeda."
+    ]
+  },
+  "support": [
+    [
+      "Bantuan",
+      "Buka Welcome.md untuk melihat contoh."
+    ],
+    [
+      "Berkas dan cadangan",
+      "Tidak otomatis. Ekspor dari Android atau bagikan dari iPhone lalu buka di perangkat lain. Tidak. Teks UTF-8 hingga 4 MiB disalin. Ekspor sebelum menghapus aplikasi."
+    ],
+    [
+      "Pratinjau",
+      "Gunakan $E=mc^2$ dalam teks atau $$ di baris sebelum dan sesudah rumus. Mulai dengan tiga aksen balik dan mermaid. Tulis flowchart TD lalu A --> B di baris terpisah. Tutup dengan tiga aksen balik."
+    ],
+    [
+      "Laporkan masalah",
+      "Sertakan sistem, versi, dan langkah. GitHub bersifat publik. Hapus data pribadi."
+    ]
+  ],
+  "privacy": [
+    [
+      "Dokumen",
+      "Tanpa akun. Catatan tidak dikirim ke server kami. Draf dan riwayat tersimpan lokal."
+    ],
+    [
+      "Berkas dan cadangan",
+      "Berkas dan pengaturan bertahan hingga dihapus. Cadangan sistem dan riwayat bisa tersisa."
+    ],
+    [
+      "Editor online",
+      "Teks diproses di peramban tanpa iklan, analitik, atau kuki pelacak. Penyedia hosting dapat memproses IP, peramban, dan jalur untuk keamanan."
+    ],
+    [
+      "Pihak ketiga",
+      "Tautan dan gambar luar dapat mengirim permintaan. GitHub dan penyimpanan memiliki kebijakan sendiri."
+    ],
+    [
+      "Laporkan masalah",
+      "Ekspor sebelum menghapus data. Jangan publikasikan data sensitif."
+    ]
+  ],
+  "terms": [
+    [
+      "Ketentuan layanan",
+      "Berlaku untuk situs, demo, dan unduhan. Patuhi hukum dan hak orang lain."
+    ],
+    [
+      "Dokumen",
+      "Hak dan tanggung jawab atas konten tetap milik Anda. Buat cadangan dan periksa ekspor."
+    ],
+    [
+      "MIT",
+      "Proyek berlisensi MIT. Komponen memakai lisensi masing-masing."
+    ],
+    [
+      "Unduhan dan berkas lokal",
+      "Fitur berbeda menurut versi dan platform. Jadwal rilis tidak dijamin. Ketentuan toko berlaku."
+    ],
+    [
+      "Bo Markdown",
+      "Layanan disediakan apa adanya tanpa jaminan kelangsungan, ketepatan tampilan, atau pemulihan. Hak wajib tetap berlaku."
+    ],
+    [
+      "Diperbarui 19 Desember 2026",
+      "Ketentuan dapat berubah. Hubungi kami melalui GitHub Issues."
+    ]
+  ]
+}

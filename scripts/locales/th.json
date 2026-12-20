@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "ดาวน์โหลด",
+    "Support": "ช่วยเหลือ",
+    "Terms of Service": "ข้อกำหนดการใช้งาน",
+    "Privacy Policy": "นโยบายความเป็นส่วนตัว",
+    "Features": "คุณสมบัติ",
+    "FAQ": "FAQ",
+    "Edit": "แก้ไข",
+    "Split": "แบ่งจอ",
+    "Preview": "ดูตัวอย่าง",
+    "Get Bo Markdown": "ดาวน์โหลด",
+    "Try the editor": "แก้ไขออนไลน์",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "ต้นฉบับ Markdown",
+    "Reset example": "คืนค่าตัวอย่าง",
+    "Interactive demo · Changes are temporary": "การแก้ไขนี้เป็นเพียงการทดลอง",
+    "characters": "ตัวอักษร",
+    "Edit and preview": "เขียนและดูตัวอย่าง",
+    "Draw with text": "วาดด้วยข้อความ",
+    "Keep the original": "เก็บต้นฉบับ",
+    "From rough notes to a finished page.": "จากบันทึกสู่เอกสาร",
+    "GitHub Release": "GitHub",
+    "Download APK": "ดาวน์โหลด APK",
+    "Coming soon": "เร็ว ๆ นี้",
+    "Choose your device.": "เลือกอุปกรณ์",
+    "Android release notes": "บันทึกรุ่น Android",
+    "Verify the APK": "ตรวจสอบ APK",
+    "Need a hand?": "ต้องการความช่วยเหลือไหม",
+    "Visit support": "ช่วยเหลือ",
+    "Frequently asked questions": "คำถามที่พบบ่อย",
+    "See all questions": "ดูทุกคำถาม",
+    "Writing and exporting": "การเขียนและส่งออก",
+    "Downloads and local files": "ดาวน์โหลดและไฟล์ในเครื่อง",
+    "Formatting and compatibility": "รูปแบบและความเข้ากันได้",
+    "Downloads": "ดาวน์โหลดและไฟล์ในเครื่อง",
+    "Markdown editor FAQ": "Markdown · คำถามที่พบบ่อย",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "อัปเดต 19 ธันวาคม 2026",
+    "Language": "ภาษา",
+    "card": "สูตร · แผนภาพ · โค้ด",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "วาง Markdown จาก ChatGPT หรือเครื่องมือ AI อื่น ดูหัวข้อ รายการ และสูตร แล้วบันทึกโน้ตไว้ในเครื่อง",
+    "Write in Markdown.<br><em>See it take shape.</em>": "เขียนด้วย Markdown<br><em>ดูผลได้ทันที</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "ดูต้นฉบับคู่กับผลลัพธ์บนคอมพิวเตอร์ หรือแตะดูตัวอย่างบนมือถือ",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "ได้ แอปแสดงสูตร KaTeX และแผนภาพ Mermaid โดยไม่ต้องมีบัญชีหรืออินเทอร์เน็ต รูปภายนอกต้องใช้อินเทอร์เน็ต",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "เก็บไฟล์ .md ไว้ ส่งออก PDF หรือ HTML บนคอมพิวเตอร์ หรือแชร์สำเนาจากมือถือ",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "เปิด Welcome.md เพื่อดูตัวอย่าง",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · สูตร · แผนภาพ · โค้ด",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "เครื่องมือเขียนและดูบันทึกหรือเอกสาร .md ในเครื่อง",
+    "Bo Markdown local Markdown editor": "Bo Markdown · โปรแกรมแก้ไข Markdown ฟรีและโอเพนซอร์ส",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "โปรแกรมแก้ไข Markdown ฟรีและโอเพนซอร์ส",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "วาง Markdown จาก ChatGPT หรือเครื่องมือ AI อื่น ดูหัวข้อ รายการ และสูตร แล้วบันทึกโน้ตไว้ในเครื่อง"
+  },
+  "shortcuts": [
+    "สูตร",
+    "โค้ด",
+    "รูปภาพ",
+    "แผนภาพ"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown คืออะไร",
+      "เครื่องมือเขียนและดูบันทึกหรือเอกสาร .md ในเครื่อง"
+    ],
+    "ai-answers": [
+      "ทำไมข้อความจาก ChatGPT มี ## และ **",
+      "เป็นสัญลักษณ์ Markdown วางแล้วดูตัวอย่าง ## สรุป จะเป็นหัวข้อ และ **สำคัญ** เป็นตัวหนา หากสัญลักษณ์หายให้ขอซอร์ส Markdown จาก AI"
+    ],
+    "offline": [
+      "ใช้แบบออฟไลน์ได้ไหม",
+      "ได้ แอปแสดงสูตร KaTeX และแผนภาพ Mermaid โดยไม่ต้องมีบัญชีหรืออินเทอร์เน็ต รูปภายนอกต้องใช้อินเทอร์เน็ต"
+    ],
+    "sync": [
+      "ซิงค์อัตโนมัติไหม",
+      "ไม่ ส่งออกจาก Android หรือแชร์จาก iPhone แล้วเปิดบนอีกเครื่อง"
+    ],
+    "export": [
+      "สร้าง PDF อย่างไร",
+      "เลือกส่งออก PDF หรือ HTML จากเมนูไฟล์บนคอมพิวเตอร์"
+    ],
+    "downloads": [
+      "ดาวน์โหลดที่ไหน",
+      "ส่วนดาวน์โหลดมีรุ่น Windows และ APK ที่ลงนามสำหรับ Android 8 ขึ้นไป"
+    ],
+    "windows": [
+      "ใช้ไฟล์ใดบน Windows",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "นำเข้าบน Android แล้วต้นฉบับเปลี่ยนไหม",
+      "ไม่ แอปคัดลอกข้อความ UTF-8 ไม่เกิน 4 MiB โปรดส่งออกก่อนถอนการติดตั้ง"
+    ],
+    "local-files": [
+      "เก็บโน้ตที่ไหน",
+      "ในโฟลเดอร์ที่เลือกบนคอมพิวเตอร์หรือในแอปบนมือถือ"
+    ],
+    "math": [
+      "เขียนสูตรอย่างไร",
+      "เขียน $E=mc^2$ ในบรรทัดหรือใส่ $$ ก่อนและหลังสูตรคนละบรรทัด"
+    ],
+    "mermaid": [
+      "สร้าง Mermaid อย่างไร",
+      "เริ่มด้วยแบ็กทิกสามตัวตามด้วย mermaid เขียน flowchart TD และ A --> B แยกบรรทัด ปิดด้วยแบ็กทิกสามตัว"
+    ],
+    "web-demo": [
+      "เว็บเก็บฉบับร่างไหม",
+      "เก็บในแท็บนี้หากเบราว์เซอร์อนุญาต ดาวน์โหลด .md ก่อนปิด การรีโหลดหน้าแรกจะรีเซ็ตตัวอย่าง"
+    ],
+    "file-compatibility": [
+      "ใช้โปรแกรมอื่นได้ไหม",
+      "ได้ .md เป็นข้อความธรรมดา การแสดงผลอาจต่างกัน"
+    ]
+  },
+  "support": [
+    [
+      "ช่วยเหลือ",
+      "เปิด Welcome.md เพื่อดูตัวอย่าง"
+    ],
+    [
+      "ไฟล์และข้อมูลสำรอง",
+      "ไม่ ส่งออกจาก Android หรือแชร์จาก iPhone แล้วเปิดบนอีกเครื่อง ไม่ แอปคัดลอกข้อความ UTF-8 ไม่เกิน 4 MiB โปรดส่งออกก่อนถอนการติดตั้ง"
+    ],
+    [
+      "ดูตัวอย่าง",
+      "เขียน $E=mc^2$ ในบรรทัดหรือใส่ $$ ก่อนและหลังสูตรคนละบรรทัด เริ่มด้วยแบ็กทิกสามตัวตามด้วย mermaid เขียน flowchart TD และ A --> B แยกบรรทัด ปิดด้วยแบ็กทิกสามตัว"
+    ],
+    [
+      "รายงานปัญหา",
+      "แจ้งระบบ รุ่น และขั้นตอนบน GitHub ซึ่งเป็นสาธารณะ โปรดลบข้อมูลส่วนตัว"
+    ]
+  ],
+  "privacy": [
+    [
+      "เอกสาร",
+      "ไม่ต้องมีบัญชี ไม่ส่งบันทึกไปเซิร์ฟเวอร์ของเรา ฉบับร่างและประวัติอยู่ในเครื่อง"
+    ],
+    [
+      "ไฟล์และข้อมูลสำรอง",
+      "ไฟล์และการตั้งค่าคงอยู่จนกว่าจะลบ ประวัติและข้อมูลสำรองอาจยังอยู่"
+    ],
+    [
+      "แก้ไขออนไลน์",
+      "ประมวลผลข้อความในเบราว์เซอร์ ไม่มีโฆษณา การวิเคราะห์ หรือคุกกี้ติดตาม ผู้ให้บริการอาจประมวลผล IP เบราว์เซอร์และเส้นทางเพื่อความปลอดภัย"
+    ],
+    [
+      "บริการภายนอก",
+      "ลิงก์และรูปภายนอกอาจส่งคำขอ GitHub และพื้นที่เก็บไฟล์มีนโยบายของตน"
+    ],
+    [
+      "รายงานปัญหา",
+      "ส่งออกก่อนลบข้อมูล อย่าเผยแพร่ข้อมูลละเอียดอ่อน"
+    ]
+  ],
+  "terms": [
+    [
+      "ข้อกำหนดการใช้งาน",
+      "ครอบคลุมเว็บ ตัวอย่างและดาวน์โหลด เคารพกฎหมายและสิทธิผู้อื่น"
+    ],
+    [
+      "เอกสาร",
+      "คุณถือสิทธิและรับผิดชอบเนื้อหา โปรดสำรองและตรวจสอบไฟล์ที่ส่งออก"
+    ],
+    [
+      "MIT",
+      "โครงการใช้ MIT แต่ละส่วนมีใบอนุญาตของตน"
+    ],
+    [
+      "ดาวน์โหลดและไฟล์ในเครื่อง",
+      "คุณสมบัติต่างกันตามระบบและรุ่น ไม่รับประกันวันเปิดตัว ร้านค้ามีเงื่อนไขของตน"
+    ],
+    [
+      "Bo Markdown",
+      "บริการตามสภาพ ไม่รับประกันความต่อเนื่อง ความถูกต้องของการแสดงผลหรือการกู้คืน สิทธิตามกฎหมายยังคงอยู่"
+    ],
+    [
+      "อัปเดต 19 ธันวาคม 2026",
+      "ข้อกำหนดอาจเปลี่ยนแปลง ติดต่อผ่าน GitHub Issues"
+    ]
+  ]
+}

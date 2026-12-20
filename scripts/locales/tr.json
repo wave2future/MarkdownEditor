@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "İndir",
+    "Support": "Destek",
+    "Terms of Service": "Kullanım koşulları",
+    "Privacy Policy": "Gizlilik politikası",
+    "Features": "Özellikler",
+    "FAQ": "FAQ",
+    "Edit": "Düzenle",
+    "Split": "Böl",
+    "Preview": "Önizle",
+    "Get Bo Markdown": "İndir",
+    "Try the editor": "Çevrimiçi editör",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Markdown kaynağı",
+    "Reset example": "Sıfırla",
+    "Interactive demo · Changes are temporary": "Deneme değişiklikleri geçicidir",
+    "characters": "karakter",
+    "Edit and preview": "Yazın ve önizleyin",
+    "Draw with text": "Metinden şema oluşturun",
+    "Keep the original": "Aslını saklayın",
+    "From rough notes to a finished page.": "Taslaklardan belgelere",
+    "GitHub Release": "GitHub",
+    "Download APK": "İndir APK",
+    "Coming soon": "Yakında",
+    "Choose your device.": "Cihazınızı seçin",
+    "Android release notes": "Android sürüm notları",
+    "Verify the APK": "APK’yı doğrula",
+    "Need a hand?": "Yardım mı lazım?",
+    "Visit support": "Destek",
+    "Frequently asked questions": "Sık sorulan sorular",
+    "See all questions": "Tüm sorular",
+    "Writing and exporting": "Yazma ve dışa aktarma",
+    "Downloads and local files": "İndirmeler ve yerel dosyalar",
+    "Formatting and compatibility": "Biçim ve uyumluluk",
+    "Downloads": "İndirmeler ve yerel dosyalar",
+    "Markdown editor FAQ": "Markdown · Sık sorulan sorular",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Güncelleme 19 Aralık 2026",
+    "Language": "Dil",
+    "card": "Formül · Şema · Kod",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "ChatGPT veya başka bir yapay zekâ aracından Markdown yapıştırın. Başlıkları, listeleri ve formülleri önizleyip notlarınızı cihazınıza kaydedin.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Markdown ile yazın.<br><em>Sonucu anında görün.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "Bilgisayarda kaynağı ve sonucu yan yana görün. Telefonda Önizle’ye dokunun.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Evet. Uygulamada KaTeX formülleri ve Mermaid şemaları hesap ve internet olmadan çalışır. Harici resimler internet ister.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": ".md dosyanızı saklayın. Bilgisayarda PDF veya HTML olarak dışa aktarın, telefonda bir kopya paylaşın.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Örnekler için Welcome.md dosyasını açın.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Formül · Şema · Kod",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Notlar ve belgeler için yerel .md dosya editörü.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Ücretsiz ve açık kaynaklı Markdown editörü",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Ücretsiz ve açık kaynaklı Markdown editörü",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "ChatGPT veya başka bir yapay zekâ aracından Markdown yapıştırın. Başlıkları, listeleri ve formülleri önizleyip notlarınızı cihazınıza kaydedin."
+  },
+  "shortcuts": [
+    "Formül",
+    "Kod",
+    "Resim",
+    "Şema"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Bo Markdown nedir?",
+      "Notlar ve belgeler için yerel .md dosya editörü."
+    ],
+    "ai-answers": [
+      "ChatGPT yanıtında neden ## ve ** var?",
+      "Bunlar Markdown işaretleridir. Yanıtı yapıştırıp Önizle’ye dokunun. ## Özet başlık, **önemli** kalın olur. İşaretler yoksa yapay zekâdan Markdown kaynağını isteyin."
+    ],
+    "offline": [
+      "Çevrimdışı çalışır mı?",
+      "Evet. Uygulamada KaTeX formülleri ve Mermaid şemaları hesap ve internet olmadan çalışır. Harici resimler internet ister."
+    ],
+    "sync": [
+      "Notlar eşitlenir mi?",
+      "Otomatik değil. Android’den dışa aktarın veya iPhone’dan paylaşın ve diğer cihazda açın."
+    ],
+    "export": [
+      "PDF nasıl oluşturulur?",
+      "Bilgisayarda Dosya menüsünden PDF veya HTML olarak dışa aktarın."
+    ],
+    "downloads": [
+      "Nereden indirebilirim?",
+      "İndirmelerde Windows sürümü ve Android 8+ için imzalı APK var."
+    ],
+    "windows": [
+      "Windows için hangi dosya?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Android içe aktarırken aslı değişir mi?",
+      "Hayır. En fazla 4 MiB UTF-8 metin kopyalanır. Uygulamayı kaldırmadan önce dışa aktarın."
+    ],
+    "local-files": [
+      "Notlar nerede?",
+      "Bilgisayarda seçtiğiniz klasörde, mobilde uygulamada."
+    ],
+    "math": [
+      "Nasıl formül yazarım?",
+      "Satır içinde $E=mc^2$ kullanın veya formülün önceki ve sonraki satırına $$ yazın."
+    ],
+    "mermaid": [
+      "Mermaid şeması nasıl çizilir?",
+      "Üç ters tırnak ve mermaid yazın. Ayrı satırlarda flowchart TD ve A --> B yazıp üç ters tırnakla kapatın."
+    ],
+    "web-demo": [
+      "Çevrimiçi taslak kaydedilir mi?",
+      "Tarayıcı izin verirse bu sekmede tutulur. Kapatmadan önce .md dosyasını indirin. Ana sayfa demosu yenilenince sıfırlanır."
+    ],
+    "file-compatibility": [
+      "Başka editör kullanabilir miyim?",
+      "Evet. .md düz metindir. Görünüm değişebilir."
+    ]
+  },
+  "support": [
+    [
+      "Destek",
+      "Örnekler için Welcome.md dosyasını açın."
+    ],
+    [
+      "Dosyalar ve yedekler",
+      "Otomatik değil. Android’den dışa aktarın veya iPhone’dan paylaşın ve diğer cihazda açın. Hayır. En fazla 4 MiB UTF-8 metin kopyalanır. Uygulamayı kaldırmadan önce dışa aktarın."
+    ],
+    [
+      "Önizle",
+      "Satır içinde $E=mc^2$ kullanın veya formülün önceki ve sonraki satırına $$ yazın. Üç ters tırnak ve mermaid yazın. Ayrı satırlarda flowchart TD ve A --> B yazıp üç ters tırnakla kapatın."
+    ],
+    [
+      "Sorun bildir",
+      "Sistem, sürüm ve adımları yazın. GitHub herkese açıktır, özel bilgileri silin."
+    ]
+  ],
+  "privacy": [
+    [
+      "Belgeler",
+      "Hesap gerekmez. Notlar sunucularımıza gönderilmez. Taslak ve geçmiş yerel tutulur."
+    ],
+    [
+      "Dosyalar ve yedekler",
+      "Dosya ve ayarlar silinene kadar kalır. Sistem yedekleri ve geçmiş kalabilir."
+    ],
+    [
+      "Çevrimiçi editör",
+      "Metin tarayıcıda işlenir. Reklam, analiz veya takip çerezi yoktur. Barındırma sağlayıcısı güvenlik için IP, tarayıcı ve yolu işleyebilir."
+    ],
+    [
+      "Üçüncü taraflar",
+      "Bağlantılar ve harici resimler istek gönderebilir. GitHub ve depolama hizmetlerinin kendi politikaları geçerlidir."
+    ],
+    [
+      "Sorun bildir",
+      "Silmeden önce dışa aktarın. Hassas bilgi paylaşmayın."
+    ]
+  ],
+  "terms": [
+    [
+      "Kullanım koşulları",
+      "Site, demo ve indirmeleri kapsar. Yasalara ve başkalarının haklarına uyun."
+    ],
+    [
+      "Belgeler",
+      "İçeriğinizin hakları ve sorumluluğu sizdedir. Yedek alın ve çıktıları doğrulayın."
+    ],
+    [
+      "MIT",
+      "Proje MIT lisanslıdır. Bileşenlerin kendi lisansları vardır."
+    ],
+    [
+      "İndirmeler ve yerel dosyalar",
+      "Özellikler sürüme ve platforma bağlıdır. Yayın tarihi garanti edilmez. Mağaza koşulları geçerlidir."
+    ],
+    [
+      "Bo Markdown",
+      "Hizmet olduğu gibi sunulur. Süreklilik, doğru görünüm veya kurtarma garantisi yoktur. Yasal haklarınız saklıdır."
+    ],
+    [
+      "Güncelleme 19 Aralık 2026",
+      "Koşullar değişebilir. GitHub Issues üzerinden ulaşın."
+    ]
+  ]
+}

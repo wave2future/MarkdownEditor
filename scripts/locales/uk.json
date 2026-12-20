@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "Download": "Завантажити",
+    "Support": "Підтримка",
+    "Terms of Service": "Умови користування",
+    "Privacy Policy": "Політика конфіденційності",
+    "Features": "Можливості",
+    "FAQ": "FAQ",
+    "Edit": "Редагувати",
+    "Split": "Поділити",
+    "Preview": "Перегляд",
+    "Get Bo Markdown": "Завантажити",
+    "Try the editor": "Онлайн-редактор",
+    "Stargazing.md": "Welcome.md",
+    "Markdown source": "Код Markdown",
+    "Reset example": "Відновити",
+    "Interactive demo · Changes are temporary": "Зміни в демо тимчасові",
+    "characters": "символів",
+    "Edit and preview": "Пишіть і переглядайте",
+    "Draw with text": "Схеми з тексту",
+    "Keep the original": "Зберігайте оригінал",
+    "From rough notes to a finished page.": "Від нотаток до документа",
+    "GitHub Release": "GitHub",
+    "Download APK": "Завантажити APK",
+    "Coming soon": "Незабаром",
+    "Choose your device.": "Виберіть пристрій",
+    "Android release notes": "Новини Android",
+    "Verify the APK": "Перевірити APK",
+    "Need a hand?": "Потрібна допомога?",
+    "Visit support": "Підтримка",
+    "Frequently asked questions": "Часті запитання",
+    "See all questions": "Усі запитання",
+    "Writing and exporting": "Написання й експорт",
+    "Downloads and local files": "Завантаження й локальні файли",
+    "Formatting and compatibility": "Формат і сумісність",
+    "Downloads": "Завантаження й локальні файли",
+    "Markdown editor FAQ": "Markdown · Часті запитання",
+    "Open GitHub Issues": "GitHub Issues",
+    "Updated December 19, 2026": "Оновлено 19 грудня 2026 року",
+    "Language": "Мова",
+    "card": "Формули · Схеми · Код",
+    "Turn AI answers into readable notes. Paste Markdown from ChatGPT or another AI tool, preview headings, lists and equations, and save a local copy.": "Вставте Markdown із ChatGPT чи іншого інструмента ШІ. Перевірте заголовки, списки й формули та збережіть нотатки на пристрої.",
+    "Write in Markdown.<br><em>See it take shape.</em>": "Пишіть у Markdown.<br><em>Бачте результат.</em>",
+    "On desktop, put your source and formatted page side by side. On a phone, tap Preview to read without the markup.": "На комп’ютері порівнюйте текст і результат поруч. На телефоні виберіть перегляд.",
+    "Turn a Mermaid block into a flowchart or typeset a formula with KaTeX. Both work offline in the current desktop and mobile builds.": "Так. Формули KaTeX і схеми Mermaid у застосунку працюють без мережі й облікового запису. Зовнішні зображення потребують інтернету.",
+    "Keep your work in ordinary .md files. Export a PDF or HTML page on desktop, or share a Markdown copy from your phone.": "Збережіть .md. Експортуйте PDF чи HTML на комп’ютері або поділіться копією з телефона.",
+    "v2.2.2 · Listed as Markdown Editor": "v2.2.2 · Markdown Editor",
+    "v1.0.0 · Android 8.0 or later": "v1.0.0 · Android 8.0+",
+    "Mac App Store submission pending": "Mac App Store",
+    "App Store submission pending": "App Store",
+    "Learn how to open files, save a copy and troubleshoot previews.": "Приклади є у Welcome.md.",
+    "Offline Markdown editor for notes, math and diagrams": "Markdown · Формули · Схеми · Код",
+    "Answers about Bo Markdown downloads, offline editing, local storage, Android imports, PDF export, math, Mermaid and file compatibility.": "Локальний редактор файлів .md для нотаток і документації.",
+    "Bo Markdown local Markdown editor": "Bo Markdown · Безкоштовний редактор Markdown з відкритим кодом",
+    "# Above the clouds\n\nA field guide to **watching the stars** from the ridge.\n\n## What to bring\n\n- [x] A warm jacket\n- [x] Binoculars\n- [ ] A red flashlight\n\n> Let your eyes adjust to the dark.": "# Welcome to Bo Markdown",
+    "Free and open source Markdown editor": "Безкоштовний редактор Markdown з відкритим кодом",
+    "Write offline with KaTeX and Mermaid. Try Bo Markdown online or download it for Windows and Android.": "Вставте Markdown із ChatGPT чи іншого інструмента ШІ. Перевірте заголовки, списки й формули та збережіть нотатки на пристрої."
+  },
+  "shortcuts": [
+    "Формули",
+    "Код",
+    "Фото",
+    "Схеми"
+  ],
+  "faq": {
+    "what-is-bo-markdown": [
+      "Що таке Bo Markdown?",
+      "Локальний редактор файлів .md для нотаток і документації."
+    ],
+    "ai-answers": [
+      "Чому у відповіді ChatGPT є ## і **?",
+      "Це розмітка Markdown. Вставте відповідь і відкрийте перегляд. ## Підсумок стане заголовком, а **важливо** буде жирним. Якщо знаки зникли, попросіть ШІ надати вихідний Markdown."
+    ],
+    "offline": [
+      "Чи працює без мережі?",
+      "Так. Формули KaTeX і схеми Mermaid у застосунку працюють без мережі й облікового запису. Зовнішні зображення потребують інтернету."
+    ],
+    "sync": [
+      "Чи є синхронізація?",
+      "Не автоматична. Експортуйте з Android або поділіться з iPhone та відкрийте на іншому пристрої."
+    ],
+    "export": [
+      "Як створити PDF?",
+      "На комп’ютері виберіть експорт PDF чи HTML у меню файлу."
+    ],
+    "downloads": [
+      "Де завантажити?",
+      "У розділі завантажень є версія для Windows і підписаний APK для Android 8+."
+    ],
+    "windows": [
+      "Який файл для Windows?",
+      "GitHub → Assets → Markdown.Editor.Setup.2.2.2.Windows.exe"
+    ],
+    "android": [
+      "Імпорт на Android змінює оригінал?",
+      "Ні. Копіюється текст UTF-8 до 4 МіБ. Експортуйте перед видаленням застосунку."
+    ],
+    "local-files": [
+      "Де мої нотатки?",
+      "У вибраній папці комп’ютера або в мобільному застосунку."
+    ],
+    "math": [
+      "Як написати формулу?",
+      "Введіть $E=mc^2$ у рядку або $$ до й після формули на окремих рядках."
+    ],
+    "mermaid": [
+      "Як створити схему Mermaid?",
+      "Почніть трьома зворотними апострофами й mermaid. На окремих рядках напишіть flowchart TD та A --> B. Закрийте трьома зворотними апострофами."
+    ],
+    "web-demo": [
+      "Онлайн-редактор зберігає чернетку?",
+      "У цій вкладці, якщо дозволяє браузер. Завантажте .md перед закриттям. Оновлення головної сторінки скидає демо."
+    ],
+    "file-compatibility": [
+      "Можна змінити редактор?",
+      "Так, .md містить звичайний текст. Вигляд може різнитися."
+    ]
+  },
+  "support": [
+    [
+      "Підтримка",
+      "Приклади є у Welcome.md."
+    ],
+    [
+      "Файли й резервні копії",
+      "Не автоматична. Експортуйте з Android або поділіться з iPhone та відкрийте на іншому пристрої. Ні. Копіюється текст UTF-8 до 4 МіБ. Експортуйте перед видаленням застосунку."
+    ],
+    [
+      "Перегляд",
+      "Введіть $E=mc^2$ у рядку або $$ до й після формули на окремих рядках. Почніть трьома зворотними апострофами й mermaid. На окремих рядках напишіть flowchart TD та A --> B. Закрийте трьома зворотними апострофами."
+    ],
+    [
+      "Повідомити про помилку",
+      "Укажіть систему, версію та кроки. GitHub публічний, вилучіть приватні дані."
+    ]
+  ],
+  "privacy": [
+    [
+      "Документи",
+      "Обліковий запис не потрібен. Нотатки не передаються на наші сервери. Історія та чернетки локальні."
+    ],
+    [
+      "Файли й резервні копії",
+      "Файли й налаштування залишаються до видалення. Історія та системні копії можуть зберігатися довше."
+    ],
+    [
+      "Онлайн-редактор",
+      "Текст обробляється в браузері без реклами, аналітики й cookie відстеження. Хостинг може обробляти IP, браузер і шлях для захисту."
+    ],
+    [
+      "Сторонні служби",
+      "Посилання й зовнішні зображення можуть надсилати запити. GitHub і сховища мають власні правила."
+    ],
+    [
+      "Повідомити про помилку",
+      "Експортуйте перед очищенням. Не публікуйте конфіденційні дані."
+    ]
+  ],
+  "terms": [
+    [
+      "Умови користування",
+      "Охоплює сайт, демо й завантаження. Поважайте закон і права інших."
+    ],
+    [
+      "Документи",
+      "Ви зберігаєте права й відповідаєте за вміст. Робіть копії й перевіряйте експорт."
+    ],
+    [
+      "MIT",
+      "Проєкт має ліцензію MIT. Компоненти мають власні ліцензії."
+    ],
+    [
+      "Завантаження й локальні файли",
+      "Функції залежать від версії та платформи. Дату випуску не гарантовано. Діють правила магазинів."
+    ],
+    [
+      "Bo Markdown",
+      "Сервіс надається як є без гарантій безперервності, точності відображення чи відновлення. Законні права збережено."
+    ],
+    [
+      "Оновлено 19 грудня 2026 року",
+      "Умови можуть змінюватися. Контакт через GitHub Issues."
+    ]
+  ]
+}
