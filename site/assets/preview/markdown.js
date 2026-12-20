@@ -18,15 +18,23 @@ function setDocBaseUrl(filePath) {
   docBaseUrl = filePath ? window.api.pathToFileUrl(filePath) : null;
 }
 
+const jupiterOriginal = 'https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/1/150260main_image_feature_592_ys_full.jpg';
+const jupiterImages = new Set([
+  jupiterOriginal,
+  'https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/Galilean_Moons-800.jpg',
+  'https://bomarkdown.pages.dev/assets/preview/jupiter.jpg',
+  'https://bomarkdown.com/assets/preview/jupiter.jpg'
+]);
+
 // Older edited welcome copies keep their source. Preview only the original example.
 function welcomeMarkdown(source) {
   return source.replace('```markdown\n![Jupiter and its moons](images/jupiter.jpg)\n```',
-    '![Jupiter and its moons](images/jupiter.jpg)').replace('On desktop, Bo Markdown turns', 'Bo Markdown turns');
+    '![Jupiter and its moons](images/jupiter.jpg)')
+    .replace('![Jupiter and its moons](images/jupiter.jpg)', `![Jupiter and its moons](${jupiterOriginal})`)
+    .replace('On desktop, Bo Markdown turns', 'Bo Markdown turns');
 }
 
 function resolveSrc(src) {
-  if (src === 'images/jupiter.jpg' && docBaseUrl && typeof welcomePath === 'string' &&
-      docBaseUrl === window.api.pathToFileUrl(welcomePath)) return new URL(src, location.href).href;
   if (!src || !docBaseUrl) return src;
   // 已是绝对 URL（http(s):、file:、data: 等）或协议相对路径时不处理
   if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) return src;
@@ -232,6 +240,8 @@ const inlineArithmetic = {
   renderer(token) { return renderMath(token.raw, false); }
 };
 
+// Never nest the original-image link inside an author-supplied Markdown link.
+let renderingLink = false;
 marked.use({
   breaks: true,
   gfm: true,
@@ -250,16 +260,25 @@ marked.use({
       return `<pre><code class="hljs">${highlighted}</code></pre>\n`;
     },
     image(token) {
-      const safeSrc = safeUrl(resolveSrc(token.href || ''), 'image');
+      const bundled = jupiterImages.has(token.href);
+      const path = bundled ? new URL('images/jupiter.jpg', location.href).href : resolveSrc(token.href || '');
+      const safeSrc = safeUrl(path, 'image');
       const alt = escapeAttr(token.text || '');
       if (!safeSrc) return alt;
       const src = escapeAttr(safeSrc);
       const title = token.title ? ` title="${escapeAttr(token.title)}"` : '';
-      return `<img src="${src}" alt="${alt}"${title}>`;
+      const image = `<img src="${src}" alt="${alt}"${title}>`;
+      return bundled && !renderingLink ? `<a href="${jupiterOriginal}">${image}</a>` : image;
     },
     link(token) {
       const href = safeUrl(token.href || '', 'link');
-      const text = this.parser.parseInline(token.tokens || []);
+      let text;
+      renderingLink = true;
+      try {
+        text = this.parser.parseInline(token.tokens || []);
+      } finally {
+        renderingLink = false;
+      }
       if (!href) return text;
       const title = token.title ? ` title="${escapeAttr(token.title)}"` : '';
       return `<a href="${escapeAttr(href)}"${title}>${text}</a>`;

@@ -55,7 +55,7 @@ console.log(magnification(800, 20)); // 40
 
 Use a description inside square brackets and the image path in parentheses.
 
-![Jupiter and its moons](images/jupiter.jpg)
+![Jupiter and its moons](https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/1/150260main_image_feature_592_ys_full.jpg)
 
 *Jupiter and its four largest moons. [Image credit: NASA](https://science.nasa.gov/resource/family-portrait-of-the-jovian-system/).*
 
