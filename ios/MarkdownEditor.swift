@@ -5,12 +5,22 @@ import WebKit
 
 @main
 struct MarkdownEditorApp: App {
+    @AppStorage("interfaceLanguage") private var preference = ""
+
     var body: some Scene {
-        WindowGroup { LibraryView() }
+        WindowGroup {
+            let language = InterfaceLanguage(preference: preference)
+            LibraryView(language: language, preference: $preference)
+                .environment(\.locale, language.locale)
+                .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
+        }
     }
 }
 
 struct LibraryView: View {
+    let language: InterfaceLanguage
+    @Binding var preference: String
+    @State private var choosingLanguage = false
     @AppStorage("lastFile") private var lastFile = ""
     @State private var renameTarget: URL?
     @State private var newName = ""
@@ -46,6 +56,10 @@ struct LibraryView: View {
 
     private var compact: Bool { sizeClass == .compact }
 
+    private func resizeDelta(_ value: DragGesture.Value) -> CGFloat {
+        language.isRTL ? -value.translation.width : value.translation.width
+    }
+
     var body: some View {
         GeometryReader { geometry in
             let width = min(max(200, sidebarWidth + drag), geometry.size.width * (compact ? 0.86 : 0.45))
@@ -68,7 +82,7 @@ struct LibraryView: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            Button("重命名", systemImage: "pencil") {
+                            Button(language("Rename"), systemImage: "pencil") {
                                 newName = url.deletingPathExtension().lastPathComponent
                                 renameTarget = url
                             }
@@ -94,9 +108,14 @@ struct LibraryView: View {
                     }
                     .safeAreaInset(edge: .top) {
                         HStack {
-                            Text(UIDevice.current.userInterfaceIdiom == .pad ? LocalizedStringKey("iPad 文档") : LocalizedStringKey("本机文档")).font(.headline)
+                            Text(language(UIDevice.current.userInterfaceIdiom == .pad ? "On My iPad" : "On My iPhone"))
+                                .font(.headline)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.8)
                             Spacer()
-                            Button("隐藏", systemImage: "sidebar.left") { sidebarVisible = false }
+                            Button(language("Language"), systemImage: "globe") { choosingLanguage = true }
+                                .labelStyle(.iconOnly)
+                            Button(language("Hide sidebar"), systemImage: "sidebar.leading") { sidebarVisible = false }
                                 .labelStyle(.iconOnly)
                         }.padding().background(.bar)
                     }
@@ -106,9 +125,9 @@ struct LibraryView: View {
                             .frame(width: 20).frame(maxHeight: .infinity)
                             .contentShape(Rectangle())
                             .gesture(DragGesture(coordinateSpace: .global)
-                                .updating($drag) { value, state, _ in state = value.translation.width }
+                                .updating($drag) { value, state, _ in state = resizeDelta(value) }
                                 .onEnded { value in
-                                    let target = sidebarWidth + value.translation.width
+                                    let target = sidebarWidth + resizeDelta(value)
                                     if target < 145 { sidebarVisible = false }
                                     else { sidebarWidth = min(max(200, target), geometry.size.width * (compact ? 0.86 : 0.45)) }
                                 })
@@ -138,20 +157,52 @@ struct LibraryView: View {
             do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
             if editing { attempt { try save() } }
         }
+        .sheet(isPresented: $choosingLanguage) {
+            NavigationStack {
+                List {
+                    languageRow("", name: language("System default"))
+                    ForEach(InterfaceLanguage.supported, id: \.self) { code in
+                        languageRow(code, name: InterfaceLanguage.nativeName(code))
+                    }
+                }
+                .navigationTitle(language("Language"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(language("Cancel")) { choosingLanguage = false }
+                    }
+                }
+            }
+        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, UTType(filenameExtension: "md") ?? .text, UTType(filenameExtension: "markdown") ?? .text]) { result in
             attempt { try importCopy(result.get()) }
         }
         .onOpenURL { url in
             if url.isFileURL { attempt { try importCopy(url) } }
         }
-        .alert("重命名", isPresented: Binding(get: { renameTarget != nil }, set: { if !$0 { renameTarget = nil } }), presenting: renameTarget) { url in
-            TextField("文件名", text: $newName)
-            Button("取消", role: .cancel) {}
-            Button("重命名") { attempt { try rename(url) } }
+        .alert(language("Rename"), isPresented: Binding(get: { renameTarget != nil }, set: { if !$0 { renameTarget = nil } }), presenting: renameTarget) { url in
+            TextField(language("File name"), text: $newName)
+            Button(language("Cancel"), role: .cancel) {}
+            Button(language("Rename")) { attempt { try rename(url) } }
         }
-        .alert("文档操作失败", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-            Button("好") { errorMessage = nil }
+        .alert(language("Document error"), isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+            Button(language("OK")) { errorMessage = nil }
         } message: { Text(errorMessage ?? "") }
+    }
+
+    private func languageRow(_ code: String, name: String) -> some View {
+        Button {
+            preference = code
+            choosingLanguage = false
+        } label: {
+            HStack {
+                Text(verbatim: name).foregroundStyle(.primary)
+                Spacer()
+                if preference == code { Image(systemName: "checkmark") }
+            }
+            .contentShape(Rectangle())
+        }
+        .accessibilityAddTraits(preference == code ? .isSelected : [])
     }
 
     private var document: some View {
@@ -160,32 +211,36 @@ struct LibraryView: View {
                 if editing {
                     TextEditor(text: $text)
                         .font(.system(.body, design: .monospaced))
+                        .environment(\.layoutDirection, .leftToRight)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .padding(.horizontal, 12)
                         .focused($focused)
                         .onAppear { focused = true }
                 } else if text.isEmpty {
-                    ContentUnavailableView("空白文档", systemImage: "doc.text",
-                                           description: Text("轻点右上角的编辑按钮开始写作"))
+                    ContentUnavailableView(language("Empty document"), systemImage: "doc.text",
+                                           description: Text(language("Tap Edit to start writing.")))
                 } else {
-                    MarkdownPreview(source: text, welcome: current == welcomeURL).id(current)
+                    MarkdownPreview(source: text, welcome: current == welcomeURL, language: language.code)
+                        .id(current)
                 }
             }
             .navigationTitle(current?.deletingPathExtension().lastPathComponent ?? "Bo Markdown")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
-                    Button("文档侧栏", systemImage: "sidebar.left") {
+                    Button(language("Document sidebar"), systemImage: "sidebar.leading") {
                         focused = false
                         sidebarVisible.toggle()
                     }
                     Menu {
-                        Button("新建文档", systemImage: "square.and.pencil") {
-                            attempt { try create("未命名", content: "", edit: true) }
+                        Button(language("New document"), systemImage: "square.and.pencil") {
+                            attempt { try create(language("Untitled"), content: "", edit: true) }
                         }
-                        Button("导入副本", systemImage: "folder") { importing = true }
-                    } label: { Label("文档", systemImage: "folder") }
+                        Button(language("Import a copy"), systemImage: "folder") { importing = true }
+                        Divider()
+                        Button(language("Language"), systemImage: "globe") { choosingLanguage = true }
+                    } label: { Label(language("Documents"), systemImage: "folder") }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if let current, !editing {
@@ -197,8 +252,8 @@ struct LibraryView: View {
                             editing.toggle()
                         }
                     } label: {
-                        if editing { Text("预览") }
-                        else { Label("编辑", systemImage: "square.and.pencil") }
+                        if editing { Text(language("Preview")) }
+                        else { Label(language("Edit"), systemImage: "square.and.pencil") }
                     }
                 }
             }
@@ -272,7 +327,7 @@ struct LibraryView: View {
         let title = DocumentNames.title(content)
         let fallback = DocumentNames.clean(name[...])
         let base = title.isEmpty ? fallback : title
-        let url = DocumentNames.available(base.isEmpty ? "未命名" : base, in: folder)
+        let url = DocumentNames.available(base.isEmpty ? language("Untitled") : base, in: folder)
         try Data(content.utf8).write(to: url, options: .withoutOverwriting)
         try refresh()
         try open(url)
@@ -331,6 +386,7 @@ private struct FileRow: View {
 struct MarkdownPreview: UIViewRepresentable {
     let source: String
     let welcome: Bool
+    let language: String
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -345,7 +401,9 @@ struct MarkdownPreview: UIViewRepresentable {
     }
 
     func updateUIView(_ view: WKWebView, context: Context) {
-        guard !context.coordinator.hasSource || context.coordinator.source != source else { return }
+        guard !context.coordinator.hasSource || context.coordinator.source != source ||
+                context.coordinator.language != language else { return }
+        context.coordinator.language = language
         context.coordinator.hasSource = true
         context.coordinator.welcome = welcome
         context.coordinator.source = source
@@ -355,6 +413,7 @@ struct MarkdownPreview: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         var source = ""
         var ready = false
+        var language = "en"
         var hasSource = false
         var welcome = false
 
@@ -364,8 +423,8 @@ struct MarkdownPreview: UIViewRepresentable {
         }
 
         func render(_ view: WKWebView) {
-            view.callAsyncJavaScript("await renderPreview(source, welcome); return true",
-                                     arguments: ["source": source, "welcome": welcome], in: nil, in: .page) { result in
+            view.callAsyncJavaScript("await renderPreview(source, welcome, language); return true",
+                                     arguments: ["source": source, "welcome": welcome, "language": language], in: nil, in: .page) { result in
                 if case .failure = result {
                     view.callAsyncJavaScript("document.body.innerText = source", arguments: ["source": self.source],
                                              in: nil, in: .page, completionHandler: nil)

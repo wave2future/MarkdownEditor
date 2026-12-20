@@ -12,8 +12,15 @@ function loadMermaid() {
   return loading;
 }
 
-async function renderPreview(source, welcome) {
+async function renderPreview(source, welcome, lang = 'en') {
+  const root = document.documentElement;
+  root.lang = welcome ? 'en' : lang;
+  root.dir = !welcome && /^(ar|he)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
   document.body.innerHTML = marked.parse(welcome ? welcomeMarkdown(source) : source);
+  // Markdown may mix languages independently of the app's interface.
+  for (const node of document.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,td,th')) {
+    node.dir = 'auto';
+  }
   const blocks = document.querySelectorAll('pre > code.language-mermaid');
   if (!blocks.length) return;
   const engine = await loadMermaid().catch(() => null);

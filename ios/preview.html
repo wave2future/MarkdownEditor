@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,6 +15,10 @@ body.markdown-body {padding: 8px 20px 44px; font-size: 17px; overflow-wrap:anywh
 .markdown-body table {display:block; overflow:auto; max-width:100%}
 .markdown-body th,.markdown-body td {white-space:nowrap; padding:6px 10px}
 .markdown-body pre {overflow-wrap:normal}
+.markdown-body :is(pre,code,.katex,.katex-display) {direction:ltr; unicode-bidi:isolate}
+.markdown-body pre {text-align:left}
+.markdown-body :is(ul,ol) {padding-left:0; padding-inline-start:2em}
+.markdown-body blockquote:dir(rtl) {border-right:4px solid #d0d7de; border-left:none}
 @media (prefers-color-scheme:dark) {
  body.markdown-body {color:#eeeef2; background:#000}
  .markdown-body pre,.markdown-body code,.markdown-body th {background:#202124}

@@ -9,12 +9,14 @@
 /* Begin PBXBuildFile section */
 		15FE9AD5E0C17C887BFD1A34 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0DEF525E0D0F3982B907226 /* Assets.xcassets */; };
 		32C6FFAA1C7C499DC64B7542 /* DocumentNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */; };
+		C7318CCA8ED333C97BAAB58F /* InterfaceLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7318CCA8ED333C97BAAB58E /* InterfaceLanguage.swift */; };
 		861727684DD451994DF63815 /* MarkdownEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90D03655D2603CDE7411146 /* MarkdownEditor.swift */; };
 		B0EE4AAAF250D8A389680042 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF5E3AD5CA8376F3B6177D01 /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DocumentNames.swift; sourceTree = "<group>"; };
+		C7318CCA8ED333C97BAAB58E /* InterfaceLanguage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InterfaceLanguage.swift; sourceTree = "<group>"; };
 		22E0869A5CCC669641919190 /* bundle-preview.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "bundle-preview.sh"; sourceTree = "<group>"; };
 		266BB8640F1FA98BFDE1EC2A /* MarkdownEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkdownEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9035A4FF2419D604707A0CEB /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -62,6 +64,7 @@
 				CF29EB6C548C9D5AFDE84C22 /* preview.html */,
 				22E0869A5CCC669641919190 /* bundle-preview.sh */,
 				18F2BD04E49F10C180AAA4D7 /* DocumentNames.swift */,
+				C7318CCA8ED333C97BAAB58E /* InterfaceLanguage.swift */,
 				9035A4FF2419D604707A0CEB /* Info.plist */,
 			);
 			sourceTree = "<group>";
@@ -111,6 +114,35 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				"zh-Hant",
+				ja,
+				ko,
+				fr,
+				de,
+				es,
+				"pt-BR",
+				it,
+				ru,
+				hi,
+				id,
+				vi,
+				tr,
+				ar,
+				th,
+				pl,
+				nl,
+				uk,
+				ms,
+				sv,
+				da,
+				nb,
+				fi,
+				cs,
+				ro,
+				hu,
+				he,
+				el,
 			);
 			mainGroup = 743450A2B65261AE9AD8BA07;
 			minimizedProjectReferenceProxies = 0;
@@ -164,6 +196,7 @@
 			files = (
 				861727684DD451994DF63815 /* MarkdownEditor.swift in Sources */,
 				32C6FFAA1C7C499DC64B7542 /* DocumentNames.swift in Sources */,
+				C7318CCA8ED333C97BAAB58F /* InterfaceLanguage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
