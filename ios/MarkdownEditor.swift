@@ -94,7 +94,7 @@ struct LibraryView: View {
                     }
                     .safeAreaInset(edge: .top) {
                         HStack {
-                            Text("本机文档").font(.headline)
+                            Text(UIDevice.current.userInterfaceIdiom == .pad ? LocalizedStringKey("iPad 文档") : LocalizedStringKey("本机文档")).font(.headline)
                             Spacer()
                             Button("隐藏", systemImage: "sidebar.left") { sidebarVisible = false }
                                 .labelStyle(.iconOnly)
