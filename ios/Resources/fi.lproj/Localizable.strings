@@ -18,3 +18,7 @@
 "Language" = "Kieli";
 "System default" = "Järjestelmän kieli";
 "Export image (JPG)" = "Vie JPG-muodossa";
+"Save to Photos" = "Tallenna Kuviin";
+"Saved to Photos" = "Tallennettu Kuviin";
+"Allow adding photos in Settings." = "Salli kuvien lisääminen Asetuksissa.";
+"Settings" = "Asetukset";

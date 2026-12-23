@@ -18,3 +18,7 @@
 "Language" = "言語";
 "System default" = "システム設定に従う";
 "Export image (JPG)" = "画像としてエクスポート (JPG)";
+"Save to Photos" = "写真に保存";
+"Saved to Photos" = "写真に保存しました";
+"Allow adding photos in Settings." = "設定で写真の追加を許可してください。";
+"Settings" = "設定";

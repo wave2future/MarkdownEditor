@@ -18,3 +18,7 @@
 "Language" = "语言";
 "System default" = "跟随系统";
 "Export image (JPG)" = "导出图片 (JPG)";
+"Save to Photos" = "保存到相册";
+"Saved to Photos" = "已保存到相册";
+"Allow adding photos in Settings." = "请在设置中允许添加照片。";
+"Settings" = "设置";

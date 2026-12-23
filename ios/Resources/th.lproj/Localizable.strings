@@ -18,3 +18,7 @@
 "Language" = "ภาษา";
 "System default" = "ภาษาของระบบ";
 "Export image (JPG)" = "ส่งออกเป็น JPG";
+"Save to Photos" = "บันทึกลงในรูปภาพ";
+"Saved to Photos" = "บันทึกลงในรูปภาพแล้ว";
+"Allow adding photos in Settings." = "อนุญาตให้เพิ่มรูปภาพในการตั้งค่า";
+"Settings" = "การตั้งค่า";

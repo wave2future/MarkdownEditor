@@ -18,3 +18,7 @@
 "Language" = "Idioma";
 "System default" = "Idioma del sistema";
 "Export image (JPG)" = "Exportar JPG";
+"Save to Photos" = "Guardar en Fotos";
+"Saved to Photos" = "Imagen guardada en Fotos";
+"Allow adding photos in Settings." = "Permite añadir fotos en Ajustes.";
+"Settings" = "Configuración";

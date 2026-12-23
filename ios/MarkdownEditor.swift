@@ -2,6 +2,7 @@ import SwiftUI
 import CryptoKit
 import UniformTypeIdentifiers
 import WebKit
+import Photos
 
 @main
 struct MarkdownEditorApp: App {
@@ -30,6 +31,8 @@ struct LibraryView: View {
     @State private var text = ""
     @State private var editing = false
     @State private var sharedImage: SharedImage?
+    @State private var savedToPhotos = false
+    @State private var needsPhotoAccess = false
     @State private var exporting = false
     @State private var importing = false
     @State private var errorMessage: String?
@@ -190,6 +193,15 @@ struct LibraryView: View {
             Button(language("Cancel"), role: .cancel) {}
             Button(language("Rename")) { attempt { try rename(url) } }
         }
+        .alert(language("Saved to Photos"), isPresented: $savedToPhotos) {
+            Button(language("OK"), role: .cancel) {}
+        }
+        .alert(language("Allow adding photos in Settings."), isPresented: $needsPhotoAccess) {
+            Button(language("Settings")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            Button(language("Cancel"), role: .cancel) {}
+        }
         .alert(language("Document error"), isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button(language("OK")) { errorMessage = nil }
         } message: { Text(errorMessage ?? "") }
@@ -243,17 +255,12 @@ struct LibraryView: View {
                             attempt { try create(language("Untitled"), content: "", edit: true) }
                         }
                         Button(language("Import a copy"), systemImage: "folder") { importing = true }
-                        Button(language("Export image (JPG)"), systemImage: "photo") {
-                            guard let current else { return }
-                            focused = false
-                            exporting = true
-                            Task { @MainActor [text, language, welcome = current == welcomeURL] in
-                                defer { exporting = false }
-                                do {
-                                    let url = try await ImageExporter().export(text, welcome: welcome,
-                                        language: language.code, name: current.deletingPathExtension().lastPathComponent)
-                                    sharedImage = SharedImage(id: url)
-                                } catch { errorMessage = error.localizedDescription }
+                        Group {
+                            Button(language("Save to Photos"), systemImage: "photo.badge.plus") {
+                                exportImage(toPhotos: true)
+                            }
+                            Button(language("Export image (JPG)"), systemImage: "photo") {
+                                exportImage(toPhotos: false)
                             }
                         }.disabled(current == nil || text.isEmpty || exporting)
                         Divider()
@@ -275,6 +282,33 @@ struct LibraryView: View {
                     }
                 }
             }
+        }
+    }
+
+    private func exportImage(toPhotos: Bool) {
+        guard let current, !exporting else { return }
+        focused = false
+        exporting = true
+        Task { @MainActor [text, language, welcome = current == welcomeURL] in
+            defer { exporting = false }
+            do {
+                if toPhotos {
+                    let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+                    guard status == .authorized || status == .limited else {
+                        needsPhotoAccess = true
+                        return
+                    }
+                }
+                let url = try await ImageExporter().export(text, welcome: welcome,
+                    language: language.code, name: current.deletingPathExtension().lastPathComponent)
+                if toPhotos {
+                    defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                    try await ImageExporter.saveToPhotos(url)
+                    savedToPhotos = true
+                } else {
+                    sharedImage = SharedImage(id: url)
+                }
+            } catch { errorMessage = error.localizedDescription }
         }
     }
 
@@ -474,6 +508,13 @@ private struct SharedImage: Identifiable, UIViewControllerRepresentable {
 
 @MainActor
 private final class ImageExporter: NSObject, WKNavigationDelegate {
+    static func saveToPhotos(_ url: URL) async throws {
+        try await PHPhotoLibrary.shared().performChanges {
+            let request = PHAssetCreationRequest.forAsset()
+            request.addResource(with: .photo, fileURL: url, options: nil)
+        }
+    }
+
     private var loading: CheckedContinuation<Void, Error>?
 
     func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) {
