@@ -29,6 +29,8 @@ struct LibraryView: View {
     @State private var current: URL?
     @State private var text = ""
     @State private var editing = false
+    @State private var sharedImage: SharedImage?
+    @State private var exporting = false
     @State private var importing = false
     @State private var errorMessage: String?
     @Environment(\.scenePhase) private var phase
@@ -177,6 +179,9 @@ struct LibraryView: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, UTType(filenameExtension: "md") ?? .text, UTType(filenameExtension: "markdown") ?? .text]) { result in
             attempt { try importCopy(result.get()) }
         }
+        .sheet(item: $sharedImage) { item in
+            item.onDisappear { try? FileManager.default.removeItem(at: item.id.deletingLastPathComponent()) }
+        }
         .onOpenURL { url in
             if url.isFileURL { attempt { try importCopy(url) } }
         }
@@ -238,6 +243,19 @@ struct LibraryView: View {
                             attempt { try create(language("Untitled"), content: "", edit: true) }
                         }
                         Button(language("Import a copy"), systemImage: "folder") { importing = true }
+                        Button(language("Export image (JPG)"), systemImage: "photo") {
+                            guard let current else { return }
+                            focused = false
+                            exporting = true
+                            Task { @MainActor [text, language, welcome = current == welcomeURL] in
+                                defer { exporting = false }
+                                do {
+                                    let url = try await ImageExporter().export(text, welcome: welcome,
+                                        language: language.code, name: current.deletingPathExtension().lastPathComponent)
+                                    sharedImage = SharedImage(id: url)
+                                } catch { errorMessage = error.localizedDescription }
+                            }
+                        }.disabled(current == nil || text.isEmpty || exporting)
                         Divider()
                         Button(language("Language"), systemImage: "globe") { choosingLanguage = true }
                     } label: { Label(language("Documents"), systemImage: "folder") }
@@ -443,5 +461,76 @@ struct MarkdownPreview: UIViewRepresentable {
                 decisionHandler(action.request.url?.isFileURL == true ? .allow : .cancel)
             }
         }
+    }
+}
+
+private struct SharedImage: Identifiable, UIViewControllerRepresentable {
+    let id: URL
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [id], applicationActivities: nil)
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+@MainActor
+private final class ImageExporter: NSObject, WKNavigationDelegate {
+    private var loading: CheckedContinuation<Void, Error>?
+
+    func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) {
+        loading?.resume()
+        loading = nil
+    }
+
+    func webView(_ view: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        loading?.resume(throwing: error)
+        loading = nil
+    }
+
+    func webView(_ view: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        webView(view, didFail: navigation, withError: error)
+    }
+
+    func export(_ source: String, welcome: Bool, language: String, name: String) async throws -> URL {
+        let view = WKWebView(frame: CGRect(x: 0, y: 0, width: 640, height: 64))
+        view.overrideUserInterfaceStyle = .light
+        view.navigationDelegate = self
+        let root = Bundle.main.bundleURL.appendingPathComponent("Preview")
+        try await withCheckedThrowingContinuation { continuation in
+            loading = continuation
+            view.loadFileURL(root.appendingPathComponent("preview.html"), allowingReadAccessTo: root)
+        }
+        // Use the result-bearing callback. The completion-less overload returns Void.
+        let result: Any = try await withCheckedThrowingContinuation { continuation in
+            view.callAsyncJavaScript("return await renderForJpeg(source, welcome, language)",
+                arguments: ["source": source, "welcome": welcome, "language": language], in: nil, in: .page) {
+                continuation.resume(with: $0)
+            }
+        }
+        guard let metrics = result as? [NSNumber], metrics.count == 3,
+              metrics.allSatisfy({ $0.doubleValue.isFinite && $0.doubleValue > 0 }) else {
+            throw CocoaError(.coderReadCorrupt)
+        }
+        // WKWebView's PDF renderer includes offscreen content at arbitrary resolution.
+        let config = WKPDFConfiguration()
+        let rect = CGRect(x: 0, y: 0, width: metrics[0].doubleValue, height: metrics[1].doubleValue)
+        config.rect = rect
+        let data = try await view.pdf(configuration: config)
+        guard let provider = CGDataProvider(data: data as CFData),
+              let pdf = CGPDFDocument(provider), let page = pdf.page(at: 1) else { throw CocoaError(.fileWriteUnknown) }
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = true
+        format.scale = metrics[2].doubleValue
+        let jpeg = UIGraphicsImageRenderer(size: rect.size, format: format).jpegData(withCompressionQuality: 0.94) { ctx in
+            UIColor.white.setFill()
+            ctx.fill(rect)
+            ctx.cgContext.translateBy(x: 0, y: rect.height)
+            ctx.cgContext.scaleBy(x: 1, y: -1)
+            ctx.cgContext.drawPDFPage(page)
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appendingPathComponent(name).appendingPathExtension("jpg")
+        try jpeg.write(to: url)
+        return url
     }
 }

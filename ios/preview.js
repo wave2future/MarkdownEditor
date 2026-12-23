@@ -45,3 +45,17 @@ async function renderPreview(source, welcome, lang = 'en') {
     }
   }
 }
+
+// Both mobile clients render an independent copy of the current editor text.
+async function renderForJpeg(source, welcome, language) {
+  document.body.classList.add('image-export');
+  await renderPreview(source, welcome, language);
+  await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
+  document.body.offsetHeight;
+  await document.fonts.ready;
+  const { scrollWidth, scrollHeight } = document.documentElement;
+  const scale = Math.min(2, 16000 / Math.max(scrollWidth, scrollHeight),
+    Math.sqrt(12000000 / (scrollWidth * scrollHeight)));
+  if (scale < 0.5) throw new Error('Document too large for JPG');
+  return [scrollWidth, scrollHeight, scale];
+}

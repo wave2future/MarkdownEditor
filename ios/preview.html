@@ -20,11 +20,11 @@ body.markdown-body {padding: 8px 20px 44px; font-size: 17px; overflow-wrap:anywh
 .markdown-body :is(ul,ol) {padding-left:0; padding-inline-start:2em}
 .markdown-body blockquote:dir(rtl) {border-right:4px solid #d0d7de; border-left:none}
 @media (prefers-color-scheme:dark) {
- body.markdown-body {color:#eeeef2; background:#000}
- .markdown-body pre,.markdown-body code,.markdown-body th {background:#202124}
- .markdown-body a {color:#80bfff}
- .markdown-body blockquote {color:#bbc1cb}
- .markdown-body :is(td,th,h1,h2,blockquote) {border-color:#42434a}
+ body.markdown-body:not(.image-export) {color:#eeeef2; background:#000}
+ .markdown-body:not(.image-export) pre,.markdown-body:not(.image-export) code,.markdown-body:not(.image-export) th {background:#202124}
+ .markdown-body:not(.image-export) a {color:#80bfff}
+ .markdown-body:not(.image-export) blockquote {color:#bbc1cb}
+ .markdown-body:not(.image-export) :is(td,th,h1,h2,blockquote) {border-color:#42434a}
 }
 .mermaid-diagram { display:block; width:100%; max-height:420px; object-fit:contain; margin:1em auto; }
 </style>

@@ -62,3 +62,10 @@ body.markdown-body {
     font-family: "Cascadia Code", Consolas, Menlo, var(--print-cjk), monospace;
   }
 }
+
+/* A static image has no horizontal scroll controls. */
+body.image-export { background: white; overflow-wrap: anywhere; }
+body.image-export pre, body.image-export pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+body.image-export table { display: table; }
+body.image-export :is(th, td) { white-space: normal; }
+body.image-export :is(pre, table, .katex-display) { overflow: visible; }
