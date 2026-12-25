@@ -57,3 +57,18 @@ dimensions and order. Upload the iPad files at 2064 × 2752. Use the single
 iPhone Duo group for both open landscape (01, 04, 05 at 2853 × 2007) and
 closed portrait (02, 03 at 1398 × 2034). The archive is a local export
 and does not track App Store Connect upload status.
+
+## macOS build 5
+
+Xcode uploaded Bo Markdown 2.2.3 (5) to 6849707922 at 21:03:08 Eastern
+on December 24, 2026. The receipt in dist/mas-fix/dist/store/mac5-upload.log
+has SHA-256 `631ed16415df6a534f367773bc4644da926ac3b1d26957cd5de76d7c262b2123`.
+Electron symbol upload warnings remain. The archive and installer are
+local files under dist/mas-fix/dist/store and are separate from source.
+
+An independent GitHub fetch verified annotated tag `v2.2.3-build.5` and
+branch `release/v2.2.3-build.5` at `bbf31840345d0211027d90e3c02f61e8497d641c`,
+including the MAS version and build number. There are no gitlinks.
+Restore with `git fetch origin --tags` and
+`git worktree add --detach ../bo-mac5 v2.2.3-build.5`, then use the
+archive procedure above.
