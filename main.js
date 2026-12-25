@@ -465,7 +465,9 @@ function buildMenu() {
 }
 
 // ---- 单实例：再次双击 .md 文件时复用已打开的窗口 ----
-const gotLock = app.requestSingleInstanceLock();
+// Finder routes documents through open-file. Chromium's lock can fail
+// after a crash leaves a SingletonCookie in the MAS sandbox.
+const gotLock = process.mas || app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {

@@ -3,9 +3,9 @@ const { build } = require('../../package.json')
 module.exports = {
   ...build,
   appId: 'com.zmlkit.markdowneditor',
-  buildVersion: '3',
+  buildVersion: '5',
   extraMetadata: { version: '2.2.3' },
   directories: { output: 'dist/store/pkg' },
-  mac: { ...build.mac, target: ['mas'] },
+  mac: { ...build.mac, target: ['mas'], extendInfo: { ElectronTeamID: 'WWT3T9JUN6' } },
   mas: { identity: null }
 }
